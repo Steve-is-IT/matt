@@ -1,17 +1,18 @@
 import { listings } from '../lib/listings';
-import { SPOTLIGHT_ID, FEATURED_IDS } from '../lib/listings/sample';
+import { SPOTLIGHT_ID, MANUAL_LISTINGS } from '../lib/listings/content';
+import { asset } from '../lib/asset';
 import { factsLine, fmtPrice } from '../lib/listings/search';
 import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
 
 /** One spotlighted listing for a page header. Opens the listing detail on the same page. */
 export async function FeaturedHome({ id = SPOTLIGHT_ID, tag = 'FEATURED HOME' }: { id?: string; tag?: string } = {}) {
-  const l = (await listings.get(id)) ?? (await listings.get(FEATURED_IDS[0]));
+  const l = (await listings.get(id)) ?? (MANUAL_LISTINGS[0] ?? null);
   if (!l) return null;
   return (
     <a className="fhome" href={`#listing-${l.id}`}>
       <div className="fhome__img">
-        {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
+        {l.photos[0] ? <img src={asset(l.photos[0])} alt="" /> : <PhotoSlot label={l.photoHint} />}
         <span className="fhome__tag">{tag}</span>
         {l.sample && <span className="listing__sample">SAMPLE</span>}
       </div>

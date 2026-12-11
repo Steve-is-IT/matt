@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { buildMap } from '../../lib/geo';
 import { TOWNS, ST_NAME, type StateKey } from '../../lib/data';
 import { PageHero } from '../../components/PageHero';
+import { COPY, hero } from '../../lib/copy';
 import { TownFinder } from '../../components/TownFinder';
 import { Listings } from '../../components/Listings';
 import { Section, Faq, CtaBand, JumpNav } from '../../components/Blocks';
@@ -17,9 +18,7 @@ export default function TownsPage() {
   return (
     <main>
       <PageHero
-        eyebrow="TOWN GUIDES"
-        title="Sixteen towns, three states, one corner of the mountains."
-        lede="Murphy sits where North Carolina, Georgia and Tennessee meet. Every town here is within about an hour of the others, but each one feels different."
+        {...hero(COPY.towns)}
         aside={<TownMatch />}
       >
         <JumpNav items={[['Map', 'towns'], ['North Carolina', 'towns-nc'], ['Georgia', 'towns-ga'], ['Tennessee', 'towns-tn'], ['Listings', 'listings'], ['FAQ', 'faq']]} />

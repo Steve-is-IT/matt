@@ -1,10 +1,11 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Listing } from '../lib/listings';
 import { factsLine, fmtPrice } from '../lib/listings/search';
 import { askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
+import { asset } from '../lib/asset';
 
 const FEATURE_LABEL: Record<string, string> = {
   lakefront: 'Lakefront', 'lake-access': 'Lake access', views: 'Mountain views', creek: 'Creek', river: 'River frontage',
@@ -13,6 +14,8 @@ const FEATURE_LABEL: Record<string, string> = {
 
 export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [n, setN] = useState(0);
+  const count = l.photos.length;
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
@@ -36,7 +39,14 @@ export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClo
       <div className="ldetail__inner">
         <button type="button" className="ldetail__x" onClick={onClose} aria-label="Close">×</button>
         <div className="ldetail__img">
-          {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
+          {count ? <img src={asset(l.photos[n % count])} alt={`${l.title}, photo ${(n % count) + 1} of ${count}`} /> : <PhotoSlot label={l.photoHint} />}
+          {count > 1 && (
+            <div className="ldetail__nav">
+              <button type="button" aria-label="Previous photo" onClick={() => setN((x) => (x - 1 + count) % count)}>‹</button>
+              <span>{(n % count) + 1} / {count}</span>
+              <button type="button" aria-label="Next photo" onClick={() => setN((x) => (x + 1) % count)}>›</button>
+            </div>
+          )}
           <span className="listing__tag">{l.tag}</span>
           {l.sample && <span className="listing__sample">SAMPLE</span>}
         </div>

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { PageHero } from '../../components/PageHero';
+import { COPY, hero } from '../../lib/copy';
 import { Listings } from '../../components/Listings';
 import { Section, Cards, Checklist, CtaBand, Note, Faq, JumpNav } from '../../components/Blocks';
 import { FeaturedHome } from '../../components/FeaturedHome';
+import { LAKES_ID } from '../../lib/listings/content';
 import { LeadForm } from '../../components/LeadForm';
 import { NAME_FIELDS } from '../../lib/leadFields';
 
@@ -21,10 +23,8 @@ export default function LakesLandPage() {
   return (
     <main>
       <PageHero
-        eyebrow="LAKES, RIVERS & ACREAGE"
-        title="Lake homes and land, with the fine print explained."
-        lede="Waterfront and acreage are what bring most people to these mountains. Both come with rules and quirks that are easy to miss from a listing photo."
-        aside={<FeaturedHome id="s-hiwassee-dock" tag="FEATURED LAKEFRONT" />}
+        {...hero(COPY.lakesLand)}
+        aside={<FeaturedHome id={LAKES_ID} tag="FEATURED LAKEFRONT" />}
       >
         <JumpNav items={[['The lakes', 'lakes'], ['Lake rules', 'lake-rules'], ['Land checklist', 'land'], ['Listings', 'listings'], ['Land search', 'land-search'], ['FAQ', 'faq']]} />
       </PageHero>

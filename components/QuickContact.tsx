@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
+import { COPY } from '../lib/copy';
+import { asset } from '../lib/asset';
 
 const digits = (s: string | null) => (s ? s.replace(/[^\d+]/g, '') : '');
 
@@ -9,7 +11,7 @@ export function QuickContact() {
   const tel = digits(SITE.agentPhone);
   return (
     <div className="qcard">
-      <div className="qcard__photo"><PhotoSlot label="Headshot of Matt" /></div>
+      <div className="qcard__photo">{COPY.about.headshot ? <img src={asset(COPY.about.headshot)} alt="Matt Nicholson" /> : <PhotoSlot label="Headshot of Matt" />}</div>
       <div className="qcard__body">
         <span className="qcard__name">Matt Nicholson</span>
         <span className="qcard__role">Broker · The Poltrock Team<br />RE/MAX Mountain Properties</span>

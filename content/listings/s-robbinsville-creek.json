@@ -1,0 +1,28 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "cabin",
+  "tag": "CABIN",
+  "price": 365000,
+  "title": "Creekside cabin near Nantahala",
+  "town": "Robbinsville",
+  "county": "Graham Co.",
+  "state": "NC",
+  "zip": "28771",
+  "beds": 2,
+  "baths": 1,
+  "sqft": 1050,
+  "acres": 0.8,
+  "features": [
+    "creek",
+    "str-ok"
+  ],
+  "meta": [
+    "GRAVEL ROAD",
+    "WELL + SEPTIC",
+    "CREEK FRONTAGE"
+  ],
+  "description": "Small cabin set beside a rushing creek, minutes from the Nantahala and Lake Santeetlah. Covered deck over the water and a stone fire pit.",
+  "photos": [],
+  "photoHint": "Cabin beside a creek"
+}

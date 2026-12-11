@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '../../components/PageHero';
+import { COPY, hero } from '../../lib/copy';
 import { Listings } from '../../components/Listings';
 import { FeaturedHome } from '../../components/FeaturedHome';
 import { MortgageCalc } from '../../components/Calculators';
@@ -16,9 +17,7 @@ export default function BuyPage() {
   return (
     <main>
       <PageHero
-        eyebrow="BUYING IN THE MOUNTAINS"
-        title="Buy a home, cabin or land in the mountains."
-        lede="Mountain property has its own checklist: wells, septic, steep roads, survey lines and lake rules. I walk you through all of it before you sign anything."
+        {...hero(COPY.buy)}
         aside={<FeaturedHome />}
       >
         <JumpNav items={[['Listings', 'listings'], ['Showings', 'showings'], ['Payments', 'payments'], ['Alerts', 'alerts'], ['First-time & relocating', 'guides'], ['How it works', 'process'], ['FAQ', 'faq']]} />

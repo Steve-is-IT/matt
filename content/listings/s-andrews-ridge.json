@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "land",
+  "tag": "22 ACRES",
+  "price": 198000,
+  "title": "Ridge-top acreage with creek",
+  "town": "Andrews",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28901",
+  "acres": 22.1,
+  "features": [
+    "views",
+    "creek"
+  ],
+  "meta": [
+    "GRAVEL ROAD",
+    "PERC TESTED",
+    "POWER AT ROAD"
+  ],
+  "description": "Wooded tract climbing to a cleared knoll with long-range views toward the Snowbirds. A year-round creek runs along the lower line. Perc test on file and power at the road.",
+  "photos": [],
+  "photoHint": "Wooded acreage near Andrews"
+}

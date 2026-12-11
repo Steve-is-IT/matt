@@ -1,0 +1,28 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "cabin",
+  "tag": "CABIN",
+  "price": 299000,
+  "title": "A-frame in the Snowbirds",
+  "town": "Andrews",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28901",
+  "beds": 2,
+  "baths": 1.5,
+  "sqft": 980,
+  "acres": 1.1,
+  "features": [
+    "views",
+    "str-ok"
+  ],
+  "meta": [
+    "GRAVEL ROAD",
+    "WELL + SEPTIC",
+    "HOT TUB"
+  ],
+  "description": "Updated A-frame with a big deck, hot tub and winter views. Steady short-term rental history.",
+  "photos": [],
+  "photoHint": "A-frame cabin in the woods"
+}

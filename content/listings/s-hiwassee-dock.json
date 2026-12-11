@@ -1,0 +1,32 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "lake",
+  "tag": "LAKEFRONT",
+  "price": 689000,
+  "title": "Hiwassee Lake, covered dock",
+  "town": "Murphy",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28906",
+  "lake": "Hiwassee Lake",
+  "beds": 3,
+  "baths": 3,
+  "sqft": 2240,
+  "acres": 0.9,
+  "features": [
+    "lakefront",
+    "dock",
+    "views",
+    "fiber",
+    "paved-road"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "YEAR-ROUND WATER",
+    "FIBER"
+  ],
+  "description": "Main-channel frontage with a covered two-slip dock and year-round water. Open living room facing the lake, primary suite on the main level, and a finished lower level that walks out to the shoreline path.",
+  "photos": [],
+  "photoHint": "Lakefront home on Hiwassee"
+}

@@ -1,0 +1,30 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "lake",
+  "tag": "LAKE VIEW",
+  "price": 825000,
+  "title": "Lake Santeetlah view home",
+  "town": "Robbinsville",
+  "county": "Graham Co.",
+  "state": "NC",
+  "zip": "28771",
+  "lake": "Lake Santeetlah",
+  "beds": 4,
+  "baths": 3.5,
+  "sqft": 3100,
+  "acres": 2.1,
+  "features": [
+    "views",
+    "lake-access",
+    "paved-road"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "LAKE ACCESS",
+    "GENERATOR"
+  ],
+  "description": "Timber-frame home above Lake Santeetlah with layered views to the Unicois. Great room with a stone fireplace, two primary suites and a lake access trail.",
+  "photos": [],
+  "photoHint": "Timber-frame home above Santeetlah"
+}

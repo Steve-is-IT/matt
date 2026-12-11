@@ -1,0 +1,29 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "cabin",
+  "tag": "CABIN",
+  "price": 419000,
+  "title": "Log cabin with mountain views",
+  "town": "Murphy",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28906",
+  "beds": 2,
+  "baths": 2,
+  "sqft": 1480,
+  "acres": 1.6,
+  "features": [
+    "views",
+    "paved-road",
+    "str-ok"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "WELL + SEPTIC",
+    "WRAPAROUND PORCH"
+  ],
+  "description": "Full-scribe log cabin with a wraparound porch, stone fireplace and a long-range view west. Paved access and a level parking pad. Used as a weekend rental by the current owners.",
+  "photos": [],
+  "photoHint": "Log cabin, long-range view"
+}

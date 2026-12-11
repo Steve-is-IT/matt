@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Brand, Nav } from './Nav';
+import { COPY } from '../lib/copy';
 import type { Fill } from '../lib/scene';
 import { runListingSearch, askMatt } from '../lib/listings/bus';
 import { PRICE_BANDS } from '../lib/listings/search';
@@ -51,12 +52,10 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
       </header>
 
       <div className="hero__copy">
-        <span className="eyebrow eyebrow--brown hero__towns">MURPHY · ANDREWS · HAYESVILLE · ROBBINSVILLE</span>
-        <h1>Mountain homes in Western North Carolina.</h1>
-        <p className="hero__lede hero__lede--d">
-          Lake houses, cabins and land across Cherokee, Clay and Graham counties, with North Georgia and East Tennessee a short drive away.
-        </p>
-        <p className="hero__lede hero__lede--m">Lake houses, cabins and land around Murphy, Andrews and Hayesville.</p>
+        <span className="eyebrow eyebrow--brown hero__towns">{COPY.home.eyebrow}</span>
+        <h1>{COPY.home.title}</h1>
+        <p className="hero__lede hero__lede--d">{COPY.home.lede}</p>
+        <p className="hero__lede hero__lede--m">{COPY.home.ledeMobile || COPY.home.lede}</p>
       </div>
 
       <div className="hero__bottom">

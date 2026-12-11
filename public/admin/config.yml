@@ -1,0 +1,198 @@
+# Site admin (Sveltia CMS). Matt signs in with a GitHub personal access token;
+# every save is a commit by his own GitHub account, and the site redeploys itself.
+backend:
+  name: github
+  repo: Steve-is-IT/matt
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://steve-is-it.github.io/matt/
+display_url: https://steve-is-it.github.io/matt/
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: listings
+    label: Listings
+    label_singular: Listing
+    description: Homes and land Matt adds by hand. Turn off sample listings in Site settings once real ones are in.
+    folder: content/listings
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{title}}"
+    summary: "{{title}} · {{town}}"
+    sortable_fields: [title, price, town]
+    fields:
+      - { name: title, label: Title, widget: string, hint: "Short headline, e.g. Lake Chatuge cove cottage" }
+      - name: status
+        label: Status
+        widget: select
+        default: active
+        options: [{ label: Active, value: active }, { label: Pending, value: pending }, { label: Sold (hidden), value: sold }]
+      - name: cat
+        label: Type
+        widget: select
+        options: [{ label: Lakefront / lake, value: lake }, { label: Land, value: land }, { label: Cabin, value: cabin }, { label: Home, value: home }]
+      - { name: price, label: Price, widget: number, value_type: int, min: 0 }
+      - { name: tag, label: Photo badge, widget: string, required: false, hint: "Short label on the photo, e.g. LAKEFRONT or 22 ACRES. Leave blank to use the type." }
+      - { name: photos, label: Photos, widget: image, multiple: true, required: false, hint: "First photo is the cover. Landscape photos look best." }
+      - { name: description, label: Description, widget: text }
+      - { name: address, label: Street address, widget: string, required: false }
+      - name: town
+        label: Town
+        widget: select
+        options:
+              - { label: "Murphy, NC", value: "Murphy" }
+              - { label: "Andrews, NC", value: "Andrews" }
+              - { label: "Hayesville, NC", value: "Hayesville" }
+              - { label: "Brasstown, NC", value: "Brasstown" }
+              - { label: "Blairsville, GA", value: "Blairsville" }
+              - { label: "Young Harris, GA", value: "Young Harris" }
+              - { label: "Hiawassee, GA", value: "Hiawassee" }
+              - { label: "Blue Ridge, GA", value: "Blue Ridge" }
+              - { label: "McCaysville, GA", value: "McCaysville" }
+              - { label: "Ellijay, GA", value: "Ellijay" }
+              - { label: "Copperhill, TN", value: "Copperhill" }
+              - { label: "Ducktown, TN", value: "Ducktown" }
+              - { label: "Benton, TN", value: "Benton" }
+              - { label: "Tellico Plains, TN", value: "Tellico Plains" }
+              - { label: "Robbinsville, NC", value: "Robbinsville" }
+              - { label: "Marble, NC", value: "Marble" }
+      - { name: county, label: County, widget: string, hint: "e.g. Cherokee Co." }
+      - name: state
+        label: State
+        widget: select
+        default: NC
+        options: [NC, GA, TN]
+      - { name: zip, label: ZIP, widget: string, required: false }
+      - { name: lake, label: Lake, widget: string, required: false, hint: "Only for lake property, e.g. Hiwassee Lake" }
+      - { name: beds, label: Bedrooms, widget: number, value_type: int, min: 0, required: false }
+      - { name: baths, label: Bathrooms, widget: number, value_type: float, min: 0, step: 0.5, required: false }
+      - { name: sqft, label: Square feet, widget: number, value_type: int, min: 0, required: false }
+      - { name: acres, label: Acres, widget: number, value_type: float, min: 0, step: 0.1 }
+      - name: features
+        label: Features (used by search filters)
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Lakefront, value: lakefront }
+          - { label: Lake access, value: lake-access }
+          - { label: Dock, value: dock }
+          - { label: Mountain views, value: views }
+          - { label: Creek, value: creek }
+          - { label: River frontage, value: river }
+          - { label: Barn, value: barn }
+          - { label: Fiber internet, value: fiber }
+          - { label: Paved road, value: paved-road }
+          - { label: Short-term rental OK, value: str-ok }
+      - { name: meta, label: Quick facts line, widget: list, required: false, hint: "Two or three short facts, e.g. PAVED ROAD, WELL + SEPTIC" }
+      - { name: listingFirm, label: Listing firm (courtesy of), widget: string, required: false, hint: "Required when the listing belongs to another brokerage" }
+      - { name: mlsId, label: MLS number, widget: string, required: false }
+      - { name: photoHint, label: Placeholder text when there is no photo, widget: string, required: false }
+      - { name: sample, label: Sample listing (not real), widget: boolean, default: false }
+
+  - name: featured
+    label: Featured homes
+    files:
+      - name: featured
+        label: Featured homes
+        file: content/featured.json
+        format: json
+        fields:
+          - { name: buyHeader, label: Featured home on the Buy page header, widget: relation, collection: listings, value_field: "{{slug}}", search_fields: [title, town], display_fields: ["{{title}} · {{town}}"] }
+          - { name: lakesHeader, label: Featured lakefront on the Lakes & Land header, widget: relation, collection: listings, value_field: "{{slug}}", search_fields: [title, town], display_fields: ["{{title}} · {{town}}"] }
+          - { name: homePage, label: Featured on the home page (up to 3), widget: relation, collection: listings, multiple: true, max: 3, value_field: "{{slug}}", search_fields: [title, town], display_fields: ["{{title}} · {{town}}"] }
+
+  - name: pages
+    label: Page wording
+    files:
+      - name: home
+        label: Home page
+        file: content/pages/home.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+          - { name: ledeMobile, label: Shorter intro for phones, widget: string, required: false }
+      - name: buy
+        label: Buy
+        file: content/pages/buy.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+      - name: sell
+        label: Sell
+        file: content/pages/sell.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+      - name: towns
+        label: Towns
+        file: content/pages/towns.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+      - name: lakes-land
+        label: Lakes & Land
+        file: content/pages/lakes-land.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+      - name: about
+        label: About
+        file: content/pages/about.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+          - { name: bioHeading, label: Story heading, widget: string }
+          - { name: story, label: Matt's story (blank line between paragraphs), widget: text }
+          - { name: photo, label: Story photo, widget: image, required: false }
+          - { name: headshot, label: Headshot (header card), widget: image, required: false }
+      - name: contact
+        label: Contact
+        file: content/pages/contact.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: settings
+        label: Contact details and settings
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: agentPhone, label: Matt's cell, widget: string }
+          - { name: agentEmail, label: Matt's email, widget: string, required: false }
+          - { name: ncLicense, label: NC license number, widget: string, required: false }
+          - { name: firmPhone, label: Office phone, widget: string }
+          - { name: officeAddress, label: Office street address, widget: string }
+          - { name: officeCityZip, label: Office city, state and ZIP, widget: string }
+          - { name: officeHours, label: Office hours, widget: string, required: false }
+          - { name: defaultListingFirm, label: Default listing firm (courtesy of), widget: string, required: false }
+          - { name: taxRatesUpdated, label: Tax rates last checked (date shown on the home page), widget: string, required: false }
+          - { name: showSampleListings, label: Show sample listings, widget: boolean, hint: "Turn off once real listings are in." }

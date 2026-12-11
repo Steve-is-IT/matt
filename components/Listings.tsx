@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { listings as provider, type Listing, type ListingQuery, type ListingCat, type SortKey } from '../lib/listings';
-import { FEATURED_IDS } from '../lib/listings/sample';
+import { FEATURED_IDS } from '../lib/listings/content';
+import { asset } from '../lib/asset';
 import { PRICE_BANDS, factsLine, fmtPrice } from '../lib/listings/search';
 import { onListingSearch, askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
@@ -145,7 +146,7 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
       </form>
 
       <div className="lstatus" role="status" aria-live="polite">
-        {provider.isSample && <span className="sample-note">SAMPLE LISTINGS · Live listings will come from the team&rsquo;s Lofty IDX feed.</span>}
+        {provider.isSample && <span className="sample-note">INCLUDES SAMPLE LISTINGS · Live listings will come from the team&rsquo;s Lofty IDX feed.</span>}
         {searching && results && (
           <span className="lstatus__count">
             {list.length} {list.length === 1 ? 'match' : 'matches'}{describe(q) ? ` for ${describe(q)}` : ''}
@@ -169,7 +170,7 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
         {visible.map((l) => (
           <article key={l.id} className="listing" onClick={() => openListing(l)}>
             <div className="listing__img">
-              {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
+              {l.photos[0] ? <img src={asset(l.photos[0])} alt="" loading="lazy" /> : <PhotoSlot label={l.photoHint} />}
               <span className="listing__tag">{l.tag}</span>
               {l.sample && <span className="listing__sample">SAMPLE</span>}
             </div>

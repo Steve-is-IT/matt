@@ -1,0 +1,31 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "lake",
+  "tag": "LAKE ACCESS",
+  "price": 545000,
+  "title": "Lake Chatuge cove cottage",
+  "town": "Hayesville",
+  "county": "Clay Co.",
+  "state": "NC",
+  "zip": "28904",
+  "lake": "Lake Chatuge",
+  "beds": 3,
+  "baths": 2,
+  "sqft": 1720,
+  "acres": 0.6,
+  "features": [
+    "lake-access",
+    "dock",
+    "fiber",
+    "paved-road"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "COMMUNITY DOCK",
+    "FIBER"
+  ],
+  "description": "Cottage a short walk from a deeded community dock on a quiet Chatuge cove. Updated kitchen, screened porch and a detached workshop.",
+  "photos": [],
+  "photoHint": "Cottage on a Chatuge cove"
+}

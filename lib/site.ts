@@ -6,18 +6,25 @@
  * (GA rule 520-1-.09, TN rule 1260-02-.12, NCREC advertising rules). The firm
  * name must be shown at the same size or larger than the agent's name.
  */
+import settings from '../content/settings.json';
+
+/** Empty fields in the admin mean "not filled in yet" and show as placeholders. */
+const v = (x: unknown) => (typeof x === 'string' && x.trim() ? x.trim() : null);
+
 export const SITE = {
   agentName: 'Matt Nicholson',
   firmName: 'RE/MAX Mountain Properties',
   teamName: 'The Poltrock Team',
-  firmPhone: '(828) 557-2270' as string | null, // thepoltrockteam.com footer
-  agentPhone: '(309) 242-7200' as string | null, // Matt's mobile (from Steve)
-  agentEmail: null as string | null, // used by the mobile Email button
-  ncLicense: null as string | null, // [LICENSE #]
-  officeAddress: '1900 W US Highway 64' as string | null, // RE/MAX Mountain Properties - The Poltrock Team (thepoltrockteam.com, remax.com)
-  officeCityZip: 'Murphy, NC 28906',
-  listingFirm: null as string | null, // [LISTING FIRM] — per listing once IDX is live
-  taxRatesUpdated: null as string | null, // [DATE] for the Compare the States disclaimer
+  firmPhone: v(settings.firmPhone) as string | null,
+  agentPhone: v(settings.agentPhone) as string | null,
+  agentEmail: v(settings.agentEmail) as string | null,
+  ncLicense: v(settings.ncLicense) as string | null,
+  officeAddress: v(settings.officeAddress) as string | null,
+  officeCityZip: v(settings.officeCityZip) ?? 'Murphy, NC 28906',
+  officeHours: v(settings.officeHours) as string | null,
+  showSampleListings: settings.showSampleListings !== false,
+  listingFirm: v(settings.defaultListingFirm) as string | null,
+  taxRatesUpdated: v(settings.taxRatesUpdated) as string | null,
   teamSiteUrl: 'https://thepoltrockteam.com',
   /** Lofty IDX (The Poltrock Team, Matt as assigned agent). Fill in when the team admin provides them. */
   idx: {

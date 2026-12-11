@@ -1,5 +1,6 @@
 import { SPOTS } from '../lib/data';
-import { SAMPLE_LISTINGS } from '../lib/listings/sample';
+import { MANUAL_LISTINGS, FEATURED_IDS } from '../lib/listings/content';
+import { asset } from '../lib/asset';
 import { PhotoSlot } from './Ph';
 
 const CARD_W = 280;
@@ -15,7 +16,7 @@ export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobil
     const ay = s.by + 44;
     return { d: `M${s.x} ${s.y} V${ay} H${ax}`, ax, ay };
   });
-  const first = SAMPLE_LISTINGS[0];
+  const first = MANUAL_LISTINGS.find((l) => l.id === FEATURED_IDS[0]) ?? MANUAL_LISTINGS[0];
   return (
     <section id="whats-here" className="whats" aria-labelledby="whats-h">
       {/* Desktop */}
@@ -69,14 +70,16 @@ export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobil
               <span className="offer__a" aria-hidden="true">→</span>
             </a>
           ))}
-          <a href={`#listing-${first.id}`} className="mini-listing">
-            <div className="mini-listing__img"><PhotoSlot label={first.photoHint} /></div>
-            <div className="mini-listing__body">
-              <span className="mini-listing__price">${first.price.toLocaleString('en-US')}</span>
-              <span className="mini-listing__title">{first.title}</span>
-              <span className="mini-listing__loc">Murphy, NC · 3 bd · 3 ba</span>
-            </div>
-          </a>
+          {first && (
+            <a href={`#listing-${first.id}`} className="mini-listing">
+              <div className="mini-listing__img">{first.photos[0] ? <img src={asset(first.photos[0])} alt="" loading="lazy" /> : <PhotoSlot label={first.photoHint} />}</div>
+              <div className="mini-listing__body">
+                <span className="mini-listing__price">${first.price.toLocaleString('en-US')}</span>
+                <span className="mini-listing__title">{first.title}</span>
+                <span className="mini-listing__loc">{[`${first.town}, ${first.state}`, first.beds && `${first.beds} bd`, first.baths && `${first.baths} ba`, !first.beds && `${first.acres} ac`].filter(Boolean).join(' · ')}</span>
+              </div>
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "land",
+  "tag": "12 ACRES",
+  "price": 239000,
+  "title": "River-bottom acreage",
+  "town": "Brasstown",
+  "county": "Clay Co.",
+  "state": "NC",
+  "zip": "28902",
+  "acres": 12.3,
+  "features": [
+    "river",
+    "paved-road"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "RIVER FRONTAGE",
+    "POWER ON SITE"
+  ],
+  "description": "Flat, open river bottom along the Hiwassee River near the Folk School. Fertile ground, power on site and paved road frontage.",
+  "photos": [],
+  "photoHint": "River-bottom field near Brasstown"
+}

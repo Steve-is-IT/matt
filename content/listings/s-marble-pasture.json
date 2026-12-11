@@ -1,0 +1,24 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "land",
+  "tag": "6 ACRES",
+  "price": 129000,
+  "title": "Pasture and woods with barn",
+  "town": "Marble",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28905",
+  "acres": 6.4,
+  "features": [
+    "barn",
+    "paved-road"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "WELL ON SITE"
+  ],
+  "description": "Mostly cleared, gently rolling pasture with a sound three-stall barn and an existing well. Ready for a home site, horses or a garden.",
+  "photos": [],
+  "photoHint": "Pasture with barn near Marble"
+}

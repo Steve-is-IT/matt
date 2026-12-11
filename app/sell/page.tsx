@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '../../components/PageHero';
+import { COPY, hero } from '../../lib/copy';
 import { ContactForm } from '../../components/ContactForm';
 import { NetProceedsCalc } from '../../components/Calculators';
 import { PhotoSlot } from '../../components/Ph';
@@ -11,9 +12,7 @@ export default function SellPage() {
   return (
     <main>
       <PageHero
-        eyebrow="SELLING"
-        title="Sell your mountain home or land."
-        lede="Buyers here come from Atlanta, Florida and all over. I price your place honestly, show it well, and make sure out-of-town buyers understand what they're getting."
+        {...hero(COPY.sell)}
         aside={<ContactForm mode="value" source="website-sell" heading="Request a home value" placeholder="Anything I should know? (acreage, updates, timing)" className="contact contact--card contact--hero" />}
       >
         <ul className="ticks phero__ticks">

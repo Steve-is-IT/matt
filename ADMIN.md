@@ -1,0 +1,50 @@
+# Editing the website
+
+The site has a simple admin at **https://steve-is-it.github.io/matt/admin/**
+(it moves to `yourdomain.com/admin/` once a custom domain is set).
+
+From there Matt can:
+- add, edit or remove listings, with photos
+- pick the featured home (Buy page header), the featured lakefront (Lakes & Land header)
+  and the three homes on the home page
+- change page headlines and intros, his story and photos on the About page
+- update his phone, email, license number and office details
+- turn off the sample listings once real ones are in
+
+Every save goes live by itself in about two minutes.
+
+## One-time setup (Steve)
+1. Repo **Settings → Collaborators → Add people**: add Matt's GitHub username with
+   **Write** access. Matt accepts the email invite.
+
+## One-time setup (Matt)
+1. Make a free account at github.com if you don't have one, and accept Steve's invite.
+2. Go to **github.com → your photo → Settings → Developer settings → Personal access
+   tokens → Tokens (classic) → Generate new token (classic)**.
+   - Note: `Website admin`
+   - Expiration: 1 year (you'll repeat this step when it expires)
+   - Scope: check **repo** only
+   - Click **Generate token** and copy it. GitHub only shows it once.
+3. Open the admin link above, click **Sign In Using Access Token**, and paste it.
+   The browser remembers you, so you only do this once per computer.
+
+Keep the token private, like a password. If it ever leaks, delete it on the same
+GitHub page and make a new one.
+
+## Everyday editing
+- **Add a listing:** Listings → New Listing. Fill in title, type, price, town, county,
+  acres and a description, add photos (the first one is the cover), then **Save**.
+  If the listing belongs to another brokerage, fill in **Listing firm**: the site shows
+  "Listing courtesy of" on it, which IDX rules require.
+- **Sold or pending:** open the listing and change **Status**. Sold listings are hidden.
+- **Feature a home:** Featured homes → pick from the drop-downs → Save.
+- **Change wording:** Page wording → pick the page → edit → Save. Keep headlines short.
+- **Contact details:** Site settings.
+- **Sample listings:** when your real listings are in, Site settings → turn off
+  **Show sample listings**, or delete the sample entries.
+
+## Good to know
+- Changes appear on the site about two minutes after you save. Refresh the page to see them.
+- A listing missing its title, type, price or town is left off the site (nothing breaks).
+- Photos: landscape JPGs around 2000 px wide look best and load fast.
+- Your saves show in the site's history under your own GitHub name.

@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "land",
+  "tag": "48 ACRES",
+  "price": 412000,
+  "title": "Hunting tract with ridge and hollow",
+  "town": "Murphy",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28906",
+  "acres": 48,
+  "features": [
+    "creek",
+    "views"
+  ],
+  "meta": [
+    "DEEDED ACCESS",
+    "SPRING",
+    "ADJOINS NATIONAL FOREST"
+  ],
+  "description": "Mixed hardwood tract adjoining national forest, with a spring-fed branch, food-plot clearings and a ridge-top building site.",
+  "photos": [],
+  "photoHint": "Hardwood ridge and hollow"
+}

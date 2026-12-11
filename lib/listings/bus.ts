@@ -1,5 +1,6 @@
 'use client';
 import type { ListingQuery } from './types';
+import { BASE_PATH } from '../asset';
 
 // Lets the hero search, chips, Town Finder and "What's here" cards drive the listings section.
 const EVT = 'mn:listings-query';
@@ -14,12 +15,19 @@ export function onListingSearch(fn: (q: ListingQuery) => void) {
 }
 
 const MSG = 'mn:contact-prefill';
+let listeners = 0;
+/** Prefill the contact form on this page, or open the contact page with the message when there isn't one. */
 export function askMatt(message: string) {
+  if (!listeners) {
+    window.location.href = `${BASE_PATH}/contact/?msg=${encodeURIComponent(message)}`;
+    return;
+  }
   window.dispatchEvent(new CustomEvent<string>(MSG, { detail: message }));
   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
 }
 export function onAskMatt(fn: (m: string) => void) {
   const h = (e: Event) => fn((e as CustomEvent<string>).detail);
   window.addEventListener(MSG, h);
-  return () => window.removeEventListener(MSG, h);
+  listeners++;
+  return () => { window.removeEventListener(MSG, h); listeners--; };
 }

@@ -1,12 +1,17 @@
-# Matt Nicholson Real Estate: home page
+# Matt Nicholson Real Estate
 
-Next.js 15 (App Router, static export) build of the design handoff
-"Home Page.dc.html". Approved "Card" callout style only.
+Next.js 15 (App Router, static export) site for Matt Nicholson, The Poltrock Team at
+RE/MAX Mountain Properties. Pages: home, Buy, Sell, Towns (+16 town guides), Lakes & Land,
+About, Contact, Privacy. Content editing: see [ADMIN.md](ADMIN.md).
 
 ## Run
     npm install
     npm run dev        # http://localhost:3000
     npm run build      # static site in out/
+
+`npm run dev` and `npm run build` first run `scripts/build-content.mjs` (collects
+`content/listings/*.json`) and `scripts/copy-admin.mjs` (copies the admin editor into
+`public/admin/`).
 
 ## Deploy (GitHub Pages)
 `.github/workflows/deploy-pages.yml` builds and publishes on every push to `main`.
@@ -20,19 +25,30 @@ The site then lives at `https://steve-is-it.github.io/matt/`.
 3. Optional: rename `public/CNAME.example` to `public/CNAME` with the domain inside.
 The workflow picks up the new base path by itself.
 
+## Content (edited in the admin at `/admin/`)
+- `content/listings/*.json`: listings entered by hand (file name = listing id). Sample
+  listings have `"sample": true` and hide when "Show sample listings" is off.
+- `content/featured.json`: featured home on Buy, featured lakefront on Lakes & Land,
+  up to three on the home page.
+- `content/pages/*.json`: page headlines and intros, Matt's story and photos.
+- `content/settings.json`: phones, email, license #, office details, sample switch.
+- `public/uploads/`: photos uploaded in the admin.
+A listing missing its title, type, price or town is skipped with a build warning
+instead of breaking the site.
+
 ## Listings
-`lib/listings/` is the data layer. `index.ts` picks the source: sample listings
-(`sample.ts`, all marked SAMPLE on the page) until `SITE.idx.feedUrl` is set, then
-the Lofty IDX provider (map Lofty's fields in `fromLofty`). Search, filters, sort,
+`lib/listings/` is the data layer. `index.ts` picks the source: the admin's listings
+until `SITE.idx.feedUrl` is set, then the Lofty IDX provider (map Lofty's fields in
+`fromLofty`), which shows the admin's listings first and IDX results after. Search, filters, sort,
 "show more", detail pop-ups (`#listing-<id>` links) and "Ask Matt about this" all
 work against either source. Hero search, quick chips, Town Finder and the
 "What's here" cards all drive the same search.
 
 ## Where things live
-- `lib/site.ts`: phones, license #, office address, listing firm, tax-rate date,
-  Lofty IDX feed / search page URLs and the lead webhook. Anything left `null` shows on the page
-  as a highlighted [PLACEHOLDER].
-- `lib/data.ts`: towns, sample listings, tax rates, "What's here" callouts.
+- `lib/site.ts`: reads `content/settings.json`; also holds the Lofty IDX feed / search
+  page URLs and the lead webhook. Anything left empty shows on the page as a highlighted
+  [PLACEHOLDER].
+- `lib/data.ts`: towns, tax rates, "What's here" callouts. `lib/townGuides.ts`: town guide copy.
 - `lib/geo.ts`: Town Finder map, built at build time from us-atlas counties-10m
   (no runtime fetch).
 - `lib/scene.ts`, `lib/sceneMarkup.ts`: hero ridges and the ridge-to-lake

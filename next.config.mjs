@@ -11,5 +11,7 @@ const nextConfig = {
   basePath,
   images: { unoptimized: true },
   trailingSlash: true,
+  // Lets content paths like /uploads/photo.jpg work under the GitHub Pages base path.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 export default nextConfig;

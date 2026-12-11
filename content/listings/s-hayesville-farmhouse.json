@@ -1,0 +1,29 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "home",
+  "tag": "HOME",
+  "price": 489000,
+  "title": "Farmhouse with mountain views",
+  "town": "Hayesville",
+  "county": "Clay Co.",
+  "state": "NC",
+  "zip": "28904",
+  "beds": 4,
+  "baths": 3,
+  "sqft": 2600,
+  "acres": 3.2,
+  "features": [
+    "views",
+    "paved-road",
+    "fiber"
+  ],
+  "meta": [
+    "PAVED ROAD",
+    "FIBER",
+    "DETACHED GARAGE"
+  ],
+  "description": "Newer farmhouse on a level lot with views of the Tusquittee range, ten minutes to the Hayesville square. Detached two-car garage and a fenced garden.",
+  "photos": [],
+  "photoHint": "Farmhouse with mountain views"
+}

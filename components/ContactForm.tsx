@@ -19,6 +19,10 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
   const msgRef = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'preview' | 'error'>('idle');
   useEffect(() => {
+    const m = new URLSearchParams(window.location.search).get('msg');
+    if (listen && m && msgRef.current && !msgRef.current.value) msgRef.current.value = m.slice(0, 500);
+  }, [listen]);
+  useEffect(() => {
     if (!listen) return;
     return onAskMatt((m) => {
       if (msgRef.current) {

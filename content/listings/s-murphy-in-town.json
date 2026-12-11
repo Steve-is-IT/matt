@@ -1,0 +1,28 @@
+{
+  "sample": true,
+  "status": "active",
+  "cat": "home",
+  "tag": "HOME",
+  "price": 279000,
+  "title": "Walk-to-downtown bungalow",
+  "town": "Murphy",
+  "county": "Cherokee Co.",
+  "state": "NC",
+  "zip": "28906",
+  "beds": 3,
+  "baths": 2,
+  "sqft": 1350,
+  "acres": 0.3,
+  "features": [
+    "paved-road",
+    "fiber"
+  ],
+  "meta": [
+    "CITY WATER + SEWER",
+    "FIBER",
+    "SIDEWALKS"
+  ],
+  "description": "Renovated bungalow a few blocks from downtown Murphy and the Riverwalk. New roof, heat pump and a fenced back yard.",
+  "photos": [],
+  "photoHint": "Bungalow near downtown Murphy"
+}

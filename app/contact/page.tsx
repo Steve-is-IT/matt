@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '../../components/PageHero';
+import { COPY, hero } from '../../lib/copy';
 import { ContactForm } from '../../components/ContactForm';
 import { Ph } from '../../components/Ph';
 import { SITE, PH } from '../../lib/site';
@@ -15,10 +16,8 @@ export default function ContactPage() {
   return (
     <main>
       <PageHero
-        eyebrow="CONTACT"
-        title="Call, text, or send a note."
-        lede="Matt answers the same day. If you're out of town, a quick video tour can save you a trip."
-        aside={<ContactForm source="website-contact" className="contact contact--card contact--hero" />}
+        {...hero(COPY.contact)}
+        aside={<ContactForm source="website-contact" listen className="contact contact--card contact--hero" />}
       >
         <div className="qlinks">
           {tel && <a className="btn btn--orange" href={`tel:${tel}`}>Call {SITE.agentPhone}</a>}
@@ -36,7 +35,7 @@ export default function ContactPage() {
             <span className="eyebrow eyebrow--brown">THE OFFICE</span>
             <h3>RE/MAX Mountain Properties</h3>
             <p>{SITE.officeAddress}<br />{SITE.officeCityZip}</p>
-            <p className="officecard__hours">Office hours: <mark className="ph">[OFFICE HOURS]</mark></p>
+            <p className="officecard__hours">Office hours: {SITE.officeHours ?? <mark className="ph">[OFFICE HOURS]</mark>}</p>
             <a className="btn btn--line" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`RE/MAX Mountain Properties ${SITE.officeAddress} ${SITE.officeCityZip}`)}`}>Get directions →</a>
           </div>
         </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero } from '../../components/PageHero';
+import { COPY, hero, paragraphs } from '../../lib/copy';
+import { asset } from '../../lib/asset';
 import { PhotoSlot, Ph } from '../../components/Ph';
 import { Section, Cards, CtaBand, Reviews, JumpNav } from '../../components/Blocks';
 import { QuickContact } from '../../components/QuickContact';
@@ -13,27 +15,18 @@ export default function AboutPage() {
   return (
     <main>
       <PageHero
-        eyebrow="ABOUT MATT"
-        title="Based in Murphy. Out on the roads most days."
-        lede="A broker on The Poltrock Team at RE/MAX Mountain Properties, helping people buy and sell homes, cabins, lake property and land in the far western corner of North Carolina."
+        {...hero(COPY.about)}
         aside={<QuickContact />}
       >
         <JumpNav items={[['My story', 'bio'], ['What to expect', 'expect'], ['Areas', 'areas'], ['Reviews', 'reviews'], ['Credentials', 'credentials']]} />
       </PageHero>
       <section className="split" id="bio" aria-labelledby="bio-h">
-        <div className="split__photo"><PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" /></div>
+        <div className="split__photo">{COPY.about.photo ? <img src={asset(COPY.about.photo)} alt="Matt Nicholson" /> : <PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" />}</div>
         <div className="split__copy">
           <span className="eyebrow eyebrow--brown">HI, I&rsquo;M MATT</span>
-          <h2 id="bio-h">A broker who knows the back roads.</h2>
-          <p>
-            I&rsquo;m Matt Nicholson, a broker on The Poltrock Team at RE/MAX Mountain Properties in Murphy. I live here, and I spend my days driving the
-            same roads my clients will drive to get home.
-          </p>
-          <p>
-            Buying in the mountains means more than finding a pretty view. I&rsquo;ll pull the plat, walk the property line, find the well head, and ask the
-            questions about roads and septic that out-of-town buyers don&rsquo;t know to ask. And you&rsquo;ll always hear back from me the same day.
-          </p>
-          <p><mark className="ph">[MATT&rsquo;S STORY: how he came to Murphy, what he did before real estate, what he does on a day off]</mark></p>
+          <h2 id="bio-h">{COPY.about.bioHeading}</h2>
+          {paragraphs(COPY.about.story).map((t, i) => <p key={i}>{t}</p>)}
+          {paragraphs(COPY.about.story).length < 3 && <p><mark className="ph">[MATT&rsquo;S STORY: how he came to Murphy, what he did before real estate, what he does on a day off]</mark></p>}
         </div>
       </section>
       <Section id="expect" tone="card" eyebrow="WORKING TOGETHER" title="What you can count on">
