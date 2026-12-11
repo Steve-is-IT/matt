@@ -1,0 +1,13 @@
+{
+  "name": "Nantahala National Forest game lands",
+  "cats": [
+    "hunting"
+  ],
+  "state": "NC",
+  "county": "Cherokee",
+  "town": "Andrews",
+  "lat": 35.25,
+  "lon": -83.85,
+  "blurb": "Much of the national forest around Andrews, Robbinsville and Hayesville is open game land for deer, turkey and bear. Check seasons, permits and maps with NC Wildlife.",
+  "url": "https://www.ncwildlife.gov/hunting/where-hunt-shoot/game-lands-maps/mountain-game-land-maps"
+}

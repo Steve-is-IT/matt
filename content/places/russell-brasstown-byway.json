@@ -1,0 +1,16 @@
+{
+  "name": "Russell-Brasstown Scenic Byway",
+  "cats": [
+    "drives"
+  ],
+  "state": "GA",
+  "county": "Towns",
+  "town": "Young Harris",
+  "lat": 34.83,
+  "lon": -83.79,
+  "blurb": "A 40-mile loop over the Blue Ridge between Brasstown Bald and Helen, with waterfalls and Appalachian Trail crossings along the way.",
+  "url": "https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/russell-brasstown-national-scenic-byway",
+  "season": [
+    "fall"
+  ]
+}

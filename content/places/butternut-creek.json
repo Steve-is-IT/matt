@@ -1,0 +1,13 @@
+{
+  "name": "Butternut Creek Golf Course",
+  "cats": [
+    "golf"
+  ],
+  "state": "GA",
+  "county": "Union",
+  "town": "Blairsville",
+  "lat": 34.85,
+  "lon": -83.95,
+  "blurb": "A public 18-hole mountain course in Blairsville.",
+  "url": "https://exploregeorgia.org/blairsville/golf/golf-courses/butternut-creek-golf-course"
+}

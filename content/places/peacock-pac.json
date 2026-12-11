@@ -1,0 +1,16 @@
+{
+  "name": "Peacock Performing Arts Center",
+  "cats": [
+    "arts"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Hayesville",
+  "lat": 35.046,
+  "lon": -83.82,
+  "blurb": "Community theater, concerts and touring shows in Hayesville.",
+  "url": "https://www.thepeacocknc.org",
+  "season": [
+    "winter"
+  ]
+}

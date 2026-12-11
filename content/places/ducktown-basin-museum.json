@@ -1,0 +1,17 @@
+{
+  "name": "Ducktown Basin Museum",
+  "cats": [
+    "history",
+    "family"
+  ],
+  "state": "TN",
+  "county": "Polk",
+  "town": "Ducktown",
+  "lat": 35.035,
+  "lon": -84.385,
+  "blurb": "Copper-mining history at the Burra Burra Mine state historic site, with mine buildings and an overlook of the old pit.",
+  "url": "https://ducktownbasinmuseum.com/",
+  "season": [
+    "winter"
+  ]
+}

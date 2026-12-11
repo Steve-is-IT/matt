@@ -1,0 +1,16 @@
+{
+  "name": "Ocoee River rafting",
+  "cats": [
+    "rivers"
+  ],
+  "state": "TN",
+  "county": "Polk",
+  "town": "Benton",
+  "lat": 35.08,
+  "lon": -84.5,
+  "blurb": "Some of the most popular whitewater in the country on dam-release days, with dozens of licensed outfitters along US 64.",
+  "url": "https://www.fs.usda.gov/r08/cherokee/recreation/ocoee-river",
+  "season": [
+    "summer"
+  ]
+}

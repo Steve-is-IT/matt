@@ -1,0 +1,13 @@
+{
+  "name": "Chatuge Shores Golf Course",
+  "cats": [
+    "golf"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Hayesville",
+  "lat": 35.02,
+  "lon": -83.78,
+  "blurb": "A public 18-hole course near the lake with mountain views.",
+  "url": "https://www.pga.com/play/nc/hayesville/chatuge-shores-golf-course/0139410"
+}

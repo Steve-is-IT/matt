@@ -1,0 +1,18 @@
+{
+  "name": "Joyce Kilmer Memorial Forest",
+  "cats": [
+    "hiking",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Graham",
+  "town": "Robbinsville",
+  "lat": 35.36,
+  "lon": -83.93,
+  "blurb": "One of the largest stands of old-growth forest in the East: an easy two-mile loop among tulip poplars hundreds of years old.",
+  "url": "https://www.fs.usda.gov/r08/northcarolina/recreation/joyce-kilmer-memorial-forest",
+  "featured": true,
+  "season": [
+    "spring"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Bald River Falls",
+  "cats": [
+    "hiking",
+    "family"
+  ],
+  "state": "TN",
+  "county": "Monroe",
+  "town": "Tellico Plains",
+  "lat": 35.31,
+  "lon": -84.18,
+  "blurb": "A 90-foot waterfall right beside the road in the Cherokee National Forest. Check the Forest Service page for road and bridge work.",
+  "url": "https://www.fs.usda.gov/r08/cherokee/recreation/bald-river-falls",
+  "season": [
+    "spring"
+  ]
+}

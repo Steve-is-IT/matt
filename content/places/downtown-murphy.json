@@ -1,0 +1,15 @@
+{
+  "name": "Downtown Murphy and the River Walk",
+  "cats": [
+    "towns",
+    "hiking",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Cherokee",
+  "town": "Murphy",
+  "lat": 35.088,
+  "lon": -84.034,
+  "blurb": "The Cherokee County seat, where the Hiwassee and Valley rivers meet. Shops and restaurants downtown, and a paved River Walk along the water.",
+  "url": "https://townofmurphync.com/community/page/murphy-riverwalk"
+}

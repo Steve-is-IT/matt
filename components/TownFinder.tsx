@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { MapGeo } from '../lib/geo';
-import { TOWNS, ST_NAME, FIPS, type StateKey } from '../lib/data';
+import { TOWNS, ST_NAME, FIPS, areaKey, type StateKey } from '../lib/data';
 import { PhotoSlot } from './Ph';
 import { runListingSearch } from '../lib/listings/bus';
 
@@ -162,7 +162,7 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
             </span>
             <div className="townpanel__ctas">
               <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch(town.st === 'NC' ? { town: town.name } : { text: town.name }); }}>Homes in {town.name}</a>
-              <Link className="btn btn--ghost" href={`/towns/${town.slug}/`}>Town guide →</Link>
+              <Link className="btn btn--ghost" href={`/things-to-do/?area=${areaKey(town.county, town.st)}`}>Things to do nearby →</Link>
             </div>
           </div>
         </article>

@@ -1,0 +1,15 @@
+{
+  "name": "Fontana Lake and Dam",
+  "cats": [
+    "lakes",
+    "history",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Graham",
+  "town": "Fontana Dam",
+  "lat": 35.45,
+  "lon": -83.81,
+  "blurb": "The tallest dam east of the Rockies, with a visitor center, the Appalachian Trail crossing on top, and a huge lake bordered by the Smokies.",
+  "url": "https://www.nps.gov/places/fontana-dam.htm"
+}

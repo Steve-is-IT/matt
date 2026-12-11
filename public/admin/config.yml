@@ -101,6 +101,63 @@ collections:
       - { name: photoHint, label: Placeholder text when there is no photo, widget: string, required: false }
       - { name: sample, label: Sample listing (not real), widget: boolean, default: false }
 
+  - name: places
+    label: Things to Do
+    label_singular: Place
+    description: Places on the Things to Do page. Turn on "Matt's pick" to put a place in the Don't Miss list at the top (the first nine picks show there).
+    folder: content/places
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{name}}"
+    summary: "{{name}} · {{town}}, {{state}}"
+    sortable_fields: [name, town, state]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - name: cats
+        label: Categories (the first one sets the map dot color)
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Lakes, value: lakes }
+          - { label: Rivers & whitewater, value: rivers }
+          - { label: Fishing, value: fishing }
+          - { label: Hiking & waterfalls, value: hiking }
+          - { label: Scenic drives, value: drives }
+          - { label: Hunting, value: hunting }
+          - { label: Small towns, value: towns }
+          - { label: Food & orchards, value: food }
+          - { label: Arts & music, value: arts }
+          - { label: Festivals, value: festivals }
+          - { label: Family days, value: family }
+          - { label: History, value: history }
+          - { label: Train rides, value: trains }
+          - { label: Golf, value: golf }
+          - { label: Casino, value: casinos }
+      - { name: blurb, label: Short description, widget: text, hint: "One or two sentences." }
+      - { name: url, label: Official website, widget: string, required: false, hint: "Full address starting with https://" }
+      - { name: town, label: Nearest town, widget: string }
+      - { name: county, label: County, widget: string, hint: "Just the name, e.g. Cherokee" }
+      - name: state
+        label: State
+        widget: select
+        default: NC
+        options: [NC, GA, TN]
+      - { name: lat, label: Latitude, widget: number, value_type: float, step: 0.001, hint: "From Google Maps: right-click the spot and click the numbers to copy them. The first number is latitude (about 35)." }
+      - { name: lon, label: Longitude, widget: number, value_type: float, step: 0.001, hint: "The second number, a negative one (about -84)." }
+      - { name: when, label: When (for events), widget: string, required: false, hint: "e.g. First weekend in October" }
+      - name: season
+        label: Best seasons (shows it in A Year at a Glance)
+        widget: select
+        multiple: true
+        required: false
+        options: [{ label: Spring, value: spring }, { label: Summer, value: summer }, { label: Fall, value: fall }, { label: Winter, value: winter }]
+      - { name: photo, label: Photo, widget: image, required: false, hint: "Optional. Landscape photos you have the rights to use." }
+      - { name: featured, label: "Matt's pick (Don't Miss list)", widget: boolean, default: false, required: false }
+
   - name: featured
     label: Featured homes
     files:
@@ -110,7 +167,6 @@ collections:
         format: json
         fields:
           - { name: buyHeader, label: Featured home on the Buy page header, widget: relation, collection: listings, value_field: "{{slug}}", search_fields: [title, town], display_fields: ["{{title}} · {{town}}"] }
-          - { name: lakesHeader, label: Featured lakefront on the Lakes & Land header, widget: relation, collection: listings, value_field: "{{slug}}", search_fields: [title, town], display_fields: ["{{title}} · {{town}}"] }
           - { name: homePage, label: Featured on the home page (up to 3), widget: relation, collection: listings, multiple: true, max: 3, value_field: "{{slug}}", search_fields: [title, town], display_fields: ["{{title}} · {{town}}"] }
 
   - name: pages
@@ -141,17 +197,9 @@ collections:
           - { name: eyebrow, label: Small label above the headline, widget: string }
           - { name: title, label: Headline, widget: string }
           - { name: lede, label: Intro sentence, widget: text }
-      - name: towns
-        label: Towns
-        file: content/pages/towns.json
-        format: json
-        fields:
-          - { name: eyebrow, label: Small label above the headline, widget: string }
-          - { name: title, label: Headline, widget: string }
-          - { name: lede, label: Intro sentence, widget: text }
-      - name: lakes-land
-        label: Lakes & Land
-        file: content/pages/lakes-land.json
+      - name: things-to-do
+        label: Things to Do
+        file: content/pages/things-to-do.json
         format: json
         fields:
           - { name: eyebrow, label: Small label above the headline, widget: string }

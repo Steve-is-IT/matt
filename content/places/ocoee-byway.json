@@ -1,0 +1,16 @@
+{
+  "name": "Ocoee Scenic Byway (US 64)",
+  "cats": [
+    "drives"
+  ],
+  "state": "TN",
+  "county": "Polk",
+  "town": "Benton",
+  "lat": 35.09,
+  "lon": -84.55,
+  "blurb": "The first National Forest Scenic Byway, following the Ocoee River gorge past lakes, dams and overlooks.",
+  "url": "https://www.fs.usda.gov/r08/cherokee/recreation/ocoee-river",
+  "season": [
+    "fall"
+  ]
+}

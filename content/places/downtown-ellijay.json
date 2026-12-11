@@ -1,0 +1,14 @@
+{
+  "name": "Downtown Ellijay",
+  "cats": [
+    "towns",
+    "food"
+  ],
+  "state": "GA",
+  "county": "Gilmer",
+  "town": "Ellijay",
+  "lat": 34.695,
+  "lon": -84.482,
+  "blurb": "A courthouse-square downtown surrounded by orchards and wineries, and the closest mountain town to Atlanta.",
+  "url": "https://www.exploregeorgia.org/city/ellijay"
+}

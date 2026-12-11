@@ -1,0 +1,17 @@
+{
+  "name": "Fields of the Wood",
+  "cats": [
+    "family",
+    "history"
+  ],
+  "state": "NC",
+  "county": "Cherokee",
+  "town": "Murphy",
+  "lat": 35.06,
+  "lon": -84.18,
+  "blurb": "A free hillside park west of Murphy, known for the Ten Commandments spelled out in giant letters and a long climb to the top for the view.",
+  "url": "https://www.ourstate.com/fields-of-the-wood",
+  "season": [
+    "winter"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Crane Creek Vineyards",
+  "cats": [
+    "food"
+  ],
+  "state": "GA",
+  "county": "Towns",
+  "town": "Young Harris",
+  "lat": 34.93,
+  "lon": -83.83,
+  "blurb": "A family-run vineyard with a tasting room and patio near Young Harris.",
+  "url": "https://exploregeorgia.org/young-harris/food-drink/wineries-breweries-distilleries/crane-creek-vineyards"
+}

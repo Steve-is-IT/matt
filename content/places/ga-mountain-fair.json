@@ -1,0 +1,18 @@
+{
+  "name": "Georgia Mountain Fair",
+  "cats": [
+    "festivals",
+    "family"
+  ],
+  "state": "GA",
+  "county": "Towns",
+  "town": "Hiawassee",
+  "lat": 34.95,
+  "lon": -83.76,
+  "blurb": "A classic mountain fair at the fairgrounds on Lake Chatuge: rides, music, crafts and a pioneer village. The fairgrounds host concerts most of the summer.",
+  "url": "https://georgiamountainfairgrounds.com/localevents",
+  "when": "Late summer (check dates)",
+  "season": [
+    "summer"
+  ]
+}

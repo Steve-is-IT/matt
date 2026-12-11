@@ -1,0 +1,19 @@
+{
+  "name": "Festival on the Square",
+  "cats": [
+    "festivals",
+    "towns",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Hayesville",
+  "lat": 35.047,
+  "lon": -83.818,
+  "blurb": "Crafts, food and live music around the historic courthouse square.",
+  "url": "https://www.blueridgeheritage.com/destinations/festival-on-the-square",
+  "when": "July",
+  "season": [
+    "summer"
+  ]
+}

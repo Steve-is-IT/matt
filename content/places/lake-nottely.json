@@ -1,0 +1,17 @@
+{
+  "name": "Lake Nottely",
+  "cats": [
+    "lakes",
+    "fishing"
+  ],
+  "state": "GA",
+  "county": "Union",
+  "town": "Blairsville",
+  "lat": 34.92,
+  "lon": -84.09,
+  "blurb": "A TVA lake west of Blairsville with coves, marinas and good striper fishing.",
+  "url": "https://lakeinfo.tva.gov/web/sites/nottely.htm",
+  "season": [
+    "summer"
+  ]
+}

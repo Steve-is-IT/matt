@@ -1,0 +1,17 @@
+{
+  "name": "Cherohala Skyway",
+  "cats": [
+    "drives"
+  ],
+  "state": "NC",
+  "county": "Graham",
+  "town": "Robbinsville",
+  "lat": 35.35,
+  "lon": -84,
+  "blurb": "A National Scenic Byway climbing above 5,000 feet between Robbinsville and Tellico Plains, with overlooks the whole way. Great in fall color.",
+  "url": "https://fs.usda.gov/r08/cherokee/recreation/cherohala-skyway",
+  "featured": true,
+  "season": [
+    "fall"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "John C. Campbell Folk School",
+  "cats": [
+    "arts",
+    "history"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Brasstown",
+  "lat": 35.03,
+  "lon": -83.96,
+  "blurb": "A craft school founded in 1925. Week-long and weekend classes in everything from blacksmithing to weaving, plus a craft shop, gardens and Friday night concerts.",
+  "url": "https://www.folkschool.org",
+  "featured": true,
+  "season": [
+    "winter"
+  ]
+}

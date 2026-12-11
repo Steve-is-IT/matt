@@ -152,7 +152,7 @@ export default function BuyPage() {
         </Note>
       </Section>
 
-      <CtaBand title="Tell me what you're looking for." text="I'll send listings that fit, including ones that haven't hit the internet yet." primary={['Contact Matt', '/contact/']} secondary={['Explore the towns', '/towns/']} />
+      <CtaBand title="Tell me what you're looking for." text="I'll send listings that fit, including ones that haven't hit the internet yet." primary={['Contact Matt', '/contact/']} secondary={['Things to do here', '/things-to-do/']} />
     </main>
   );
 }

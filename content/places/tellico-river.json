@@ -1,0 +1,17 @@
+{
+  "name": "Tellico River trout",
+  "cats": [
+    "fishing",
+    "rivers"
+  ],
+  "state": "TN",
+  "county": "Monroe",
+  "town": "Tellico Plains",
+  "lat": 35.33,
+  "lon": -84.21,
+  "blurb": "A favorite stocked trout stream running through the national forest along the Tellico River Road.",
+  "url": "https://fs.usda.gov/r08/cherokee/recreation/tellico-river-0",
+  "season": [
+    "spring"
+  ]
+}

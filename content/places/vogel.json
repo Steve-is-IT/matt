@@ -1,0 +1,16 @@
+{
+  "name": "Vogel State Park",
+  "cats": [
+    "hiking",
+    "family",
+    "lakes"
+  ],
+  "state": "GA",
+  "county": "Union",
+  "town": "Blairsville",
+  "lat": 34.765,
+  "lon": -83.925,
+  "blurb": "One of Georgia’s oldest state parks: a mountain lake with a beach, cabins, camping, and trails from an easy lake loop to a full-day ridge hike.",
+  "url": "https://gastateparks.org/Vogel",
+  "featured": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Blairsville town square",
+  "cats": [
+    "towns"
+  ],
+  "state": "GA",
+  "county": "Union",
+  "town": "Blairsville",
+  "lat": 34.876,
+  "lon": -83.958,
+  "blurb": "The Union County seat, with a historic courthouse square and quick access to the Appalachian Trail.",
+  "url": "https://appalachiantrail.org/explore/communities/blairsville-union-county/"
+}

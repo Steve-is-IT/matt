@@ -1,0 +1,17 @@
+{
+  "name": "Brasstown Bald",
+  "cats": [
+    "hiking",
+    "family"
+  ],
+  "state": "GA",
+  "county": "Towns",
+  "town": "Young Harris",
+  "lat": 34.874,
+  "lon": -83.81,
+  "blurb": "The highest point in Georgia. A steep paved path (or seasonal shuttle) leads to an observation deck with views into four states.",
+  "url": "https://fs.usda.gov/r08/chattahoochee-oconee/recreation/brasstown-bald-visitor-information-center",
+  "season": [
+    "fall"
+  ]
+}

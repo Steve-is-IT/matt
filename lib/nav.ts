@@ -1,7 +1,6 @@
 export const NAV = [
   ['Buy', '/buy/'],
   ['Sell', '/sell/'],
-  ['Towns', '/towns/'],
-  ['Lakes & Land', '/lakes-land/'],
+  ['Things to Do', '/things-to-do/'],
   ['About', '/about/'],
 ] as const;

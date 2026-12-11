@@ -1,0 +1,17 @@
+{
+  "name": "Carters Lake",
+  "cats": [
+    "lakes",
+    "fishing"
+  ],
+  "state": "GA",
+  "county": "Gilmer",
+  "town": "Ellijay",
+  "lat": 34.62,
+  "lon": -84.66,
+  "blurb": "A deep, clear Corps of Engineers lake with an undeveloped shoreline, campgrounds and boat ramps.",
+  "url": "https://www.recreation.gov/gateways/443",
+  "season": [
+    "summer"
+  ]
+}

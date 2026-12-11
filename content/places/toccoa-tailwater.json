@@ -1,0 +1,18 @@
+{
+  "name": "Toccoa River trout",
+  "cats": [
+    "fishing",
+    "rivers"
+  ],
+  "state": "GA",
+  "county": "Fannin",
+  "town": "Blue Ridge",
+  "lat": 34.88,
+  "lon": -84.29,
+  "blurb": "Cold water released from Blue Ridge Dam makes the Toccoa a year-round trout river, with guides and tubing outfitters nearby.",
+  "url": "https://www.blueridgemountains.com/things-to-do/outdoors/fishing",
+  "season": [
+    "spring",
+    "winter"
+  ]
+}

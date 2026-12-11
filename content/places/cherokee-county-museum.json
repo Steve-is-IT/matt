@@ -1,0 +1,14 @@
+{
+  "name": "Cherokee County Historical Museum",
+  "cats": [
+    "history",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Cherokee",
+  "town": "Murphy",
+  "lat": 35.087,
+  "lon": -84.031,
+  "blurb": "Cherokee artifacts, pioneer life and local history in downtown Murphy.",
+  "url": "https://www.cherokeecounty-nc.gov/Directory.aspx?DID=27"
+}

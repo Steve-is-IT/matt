@@ -1,0 +1,18 @@
+{
+  "name": "Blue Ridge Scenic Railway",
+  "cats": [
+    "trains",
+    "family"
+  ],
+  "state": "GA",
+  "county": "Fannin",
+  "town": "Blue Ridge",
+  "lat": 34.864,
+  "lon": -84.324,
+  "blurb": "A vintage train ride along the Toccoa River from downtown Blue Ridge to McCaysville and back, with seasonal fall-color and holiday trips.",
+  "url": "https://brscenic.com/",
+  "featured": true,
+  "season": [
+    "fall"
+  ]
+}

@@ -32,6 +32,9 @@ export const TOWNS: Town[] = RAW.map(([name, st, county, lon, lat, elev, atl, fm
   slug: name.toLowerCase().replace(/\s+/g, '-'),
 }));
 
+/** URL-friendly area id for a county, e.g. cherokee-nc. */
+export const areaKey = (county: string, st: string) => county.replace(/ Co\.?$/, '').toLowerCase().replace(/[^a-z]+/g, '-') + '-' + st.toLowerCase();
+
 export const ST_NAME: Record<StateKey, string> = { NC: 'North Carolina', GA: 'Georgia', TN: 'Tennessee' };
 export const FIPS: Record<StateKey, string> = { NC: '37', GA: '13', TN: '47' };
 

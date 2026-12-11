@@ -17,7 +17,3 @@ const first = MANUAL_LISTINGS.find((l) => l.status !== 'sold')?.id ?? '';
 export const FEATURED_IDS: string[] = (featured.homePage ?? []).filter(has);
 /** The one home spotlighted in the Buy page header. */
 export const SPOTLIGHT_ID: string = has(featured.buyHeader) ? featured.buyHeader : first;
-/** The listing shown in the Lakes & Land header. */
-export const LAKES_ID: string = has(featured.lakesHeader)
-  ? featured.lakesHeader
-  : MANUAL_LISTINGS.find((l) => l.cat === 'lake')?.id ?? SPOTLIGHT_ID;

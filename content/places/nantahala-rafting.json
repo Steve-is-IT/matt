@@ -1,0 +1,17 @@
+{
+  "name": "Nantahala River rafting",
+  "cats": [
+    "rivers",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Swain",
+  "town": "Bryson City",
+  "lat": 35.33,
+  "lon": -83.59,
+  "blurb": "Cold, clear whitewater in the Nantahala Gorge, about an hour from Murphy. Guided trips and rentals from the Nantahala Outdoor Center.",
+  "url": "https://noc.com/nantahala-rafting/",
+  "season": [
+    "summer"
+  ]
+}

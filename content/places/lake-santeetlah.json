@@ -1,0 +1,17 @@
+{
+  "name": "Lake Santeetlah",
+  "cats": [
+    "lakes",
+    "fishing"
+  ],
+  "state": "NC",
+  "county": "Graham",
+  "town": "Robbinsville",
+  "lat": 35.36,
+  "lon": -83.87,
+  "blurb": "A quiet lake with most of its shoreline in national forest. Cheoah Point has a beach, boat ramp and campground.",
+  "url": "https://www.fs.usda.gov/r08/northcarolina/recreation/cheoah-point-recreation-area",
+  "season": [
+    "summer"
+  ]
+}

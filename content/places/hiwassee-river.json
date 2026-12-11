@@ -1,0 +1,18 @@
+{
+  "name": "Hiwassee Scenic River",
+  "cats": [
+    "rivers",
+    "fishing",
+    "family"
+  ],
+  "state": "TN",
+  "county": "Polk",
+  "town": "Reliance",
+  "lat": 35.2,
+  "lon": -84.5,
+  "blurb": "Gentle Class I-II water, perfect for tubing and canoeing near Reliance, plus some of the best trout fishing in Tennessee.",
+  "url": "https://fs.usda.gov/r08/cherokee/recreation/hiwassee-river-0",
+  "season": [
+    "summer"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Fires Creek and Leatherwood Falls",
+  "cats": [
+    "hiking",
+    "fishing",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Hayesville",
+  "lat": 35.08,
+  "lon": -83.86,
+  "blurb": "A rugged national forest valley north of Hayesville with an easy walk to Leatherwood Falls, picnic spots, trout water and longer rim trails.",
+  "url": "https://fs.usda.gov/r08/northcarolina/recreation/fires-creek-recreation-area"
+}

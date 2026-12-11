@@ -1,0 +1,14 @@
+{
+  "name": "Downtown Blue Ridge",
+  "cats": [
+    "towns",
+    "food"
+  ],
+  "state": "GA",
+  "county": "Fannin",
+  "town": "Blue Ridge",
+  "lat": 34.864,
+  "lon": -84.324,
+  "blurb": "The busiest downtown in the area: shops, galleries, restaurants and breweries a short walk from the train depot.",
+  "url": "https://www.blueridgemountains.com/"
+}

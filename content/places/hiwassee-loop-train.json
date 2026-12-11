@@ -1,0 +1,14 @@
+{
+  "name": "Hiwassee Loop train ride",
+  "cats": [
+    "trains",
+    "family"
+  ],
+  "state": "TN",
+  "county": "Polk",
+  "town": "Delano",
+  "lat": 35.22,
+  "lon": -84.56,
+  "blurb": "A scenic excursion through the Hiwassee River Gorge, including the famous loop where the train crosses over itself.",
+  "url": "https://tvrail.com/pages/hiwassee-loop"
+}

@@ -16,12 +16,36 @@ const LAKES: [string, number, number, 'l' | 'r'][] = [
 ];
 
 export type MapGeo = ReturnType<typeof buildMap>;
+type Ext = [[number, number], [number, number]];
+const HOME_EXT: Ext = [[-84.74, 34.64], [-83.46, 35.47]];
 
 export function buildMap() {
+  return makeMap(HOME_EXT).geo;
+}
+
+/** Things to Do map: a little wider than the home map so every place fits, plus each place's x/y on it. */
+export function buildPlaceMap(places: { id: string; lon: number; lat: number }[]) {
+  const { geo, proj } = makeMap([[-84.72, 34.58], [-83.52, 35.5]]);
+  const r1 = (n: number) => +n.toFixed(1);
+  const pts: { id: string; x: number; y: number }[] = [];
+  for (const p of places) {
+    let [x, y] = proj([p.lon, p.lat])!;
+    // Nudge places that share a spot (a festival in its own town square) so both dots show.
+    for (let k = 1; pts.some((q) => Math.hypot(q.x - x, q.y - y) < 9) && k < 12; k++) {
+      const a = k * 2.4;
+      x += Math.cos(a) * 9;
+      y += Math.sin(a) * 9;
+    }
+    pts.push({ id: p.id, x: r1(Math.min(MAP_W - 8, Math.max(8, x))), y: r1(Math.min(MAP_H - 8, Math.max(8, y))) });
+  }
+  return { geo, pts };
+}
+
+function makeMap(ext: Ext) {
   const file = path.join(process.cwd(), 'node_modules/us-atlas/counties-10m.json');
   const us = JSON.parse(readFileSync(file, 'utf8')) as Topology<{ counties: GeometryCollection<{ name: string }>; states: GeometryCollection }>;
   const W = MAP_W, H = MAP_H;
-  const proj = geoMercator().fitExtent([[0, 0], [W, H]], { type: 'MultiPoint', coordinates: [[-84.74, 34.64], [-83.46, 35.47]] });
+  const proj = geoMercator().fitExtent([[0, 0], [W, H]], { type: 'MultiPoint', coordinates: ext });
   const gp = geoPath(proj);
   const r1 = (n: number) => +n.toFixed(1);
   const ok = (id: string) => ['13', '37', '47', '45'].includes(id.slice(0, 2));
@@ -53,11 +77,12 @@ export function buildMap() {
   const sl = (name: string, lon: number, lat: number, fill: string, o: number, size: number) => { const [x, y] = proj([lon, lat])!; return { name, x: r1(x), y: r1(y), fill, o, size }; };
   const states = [sl('NORTH CAROLINA', -83.86, 35.44, '#F1EBDF', 0.9, 15), sl('TENNESSEE', -84.55, 35.42, '#D6C7A8', 0.55, 13), sl('GEORGIA', -84.0, 34.68, '#D6C7A8', 0.55, 13)];
   const towns = TOWNS.map((t) => { const [x, y] = proj([t.lon, t.lat])!; return { name: t.name, x: r1(x), y: r1(y) }; });
-  return {
+  const geo = {
     counties, labels, cmesh, smesh, rings, lakes, states, towns,
     scale: `M${r1(-s10)} -4V0H0V-4M${r1(-s10 / 2)} -2V0`,
     topo: topo(2.6, [[100, 100, 8, 18, 1.5], [540, 170, 9, 17, 1.3], [460, 470, 10, 20, 1.6], [120, 450, 7, 18, 1.2]]),
   };
+  return { geo, proj };
 }
 
 export const countyKey = (st: StateKey, county: string) => FIPS[st] + '-' + county.replace(' Co.', '');

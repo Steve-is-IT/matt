@@ -1,0 +1,14 @@
+{
+  "name": "Cooper’s Creek WMA",
+  "cats": [
+    "hunting",
+    "fishing"
+  ],
+  "state": "GA",
+  "county": "Union",
+  "town": "Blairsville",
+  "lat": 34.76,
+  "lon": -84.06,
+  "blurb": "A large wildlife management area in the Chattahoochee National Forest, with seasonal hunts and stocked trout streams.",
+  "url": "https://georgiawildlife.com/coopers-creek-wma"
+}

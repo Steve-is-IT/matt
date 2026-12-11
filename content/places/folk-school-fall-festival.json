@@ -1,0 +1,19 @@
+{
+  "name": "Folk School Fall Festival",
+  "cats": [
+    "festivals",
+    "arts",
+    "family"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Brasstown",
+  "lat": 35.031,
+  "lon": -83.958,
+  "blurb": "More than 200 craftspeople, demonstrations, music and dancing on the Folk School campus.",
+  "url": "https://www.folkschool.org",
+  "when": "First weekend in October",
+  "season": [
+    "fall"
+  ]
+}

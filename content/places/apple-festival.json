@@ -1,0 +1,19 @@
+{
+  "name": "Georgia Apple Festival",
+  "cats": [
+    "festivals",
+    "food",
+    "family"
+  ],
+  "state": "GA",
+  "county": "Gilmer",
+  "town": "Ellijay",
+  "lat": 34.69,
+  "lon": -84.48,
+  "blurb": "Ellijay’s biggest weekend: hundreds of craft booths, apples by the bushel and a parade, in the heart of apple country.",
+  "url": "https://georgiaapplefestival.org",
+  "when": "Two weekends in mid-October",
+  "season": [
+    "fall"
+  ]
+}

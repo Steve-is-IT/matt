@@ -1,0 +1,14 @@
+{
+  "name": "McCaysville and Copperhill",
+  "cats": [
+    "towns",
+    "family"
+  ],
+  "state": "GA",
+  "county": "Fannin",
+  "town": "McCaysville",
+  "lat": 34.985,
+  "lon": -84.372,
+  "blurb": "Twin river towns on the Georgia-Tennessee line. Stand in two states at once downtown, then catch the train back to Blue Ridge.",
+  "url": "https://exploregeorgia.org/mccaysville/visitors-services/cities-towns/mccaysville"
+}

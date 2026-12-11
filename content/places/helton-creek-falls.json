@@ -1,0 +1,17 @@
+{
+  "name": "Helton Creek Falls",
+  "cats": [
+    "hiking",
+    "family"
+  ],
+  "state": "GA",
+  "county": "Union",
+  "town": "Blairsville",
+  "lat": 34.753,
+  "lon": -83.892,
+  "blurb": "A short, easy walk to two waterfalls south of Blairsville. A favorite for kids.",
+  "url": "https://fs.usda.gov/r08/chattahoochee-oconee/recreation/helton-creek-falls",
+  "season": [
+    "spring"
+  ]
+}

@@ -5,8 +5,8 @@ The site has a simple admin at **https://steve-is-it.github.io/matt/admin/**
 
 From there Matt can:
 - add, edit or remove listings, with photos
-- pick the featured home (Buy page header), the featured lakefront (Lakes & Land header)
-  and the three homes on the home page
+- pick the featured home (Buy page header) and the three homes on the home page
+- add, edit or remove places on the Things to Do page, and choose his picks
 - change page headlines and intros, his story and photos on the About page
 - update his phone, email, license number and office details
 - turn off the sample listings once real ones are in
@@ -38,6 +38,12 @@ GitHub page and make a new one.
   "Listing courtesy of" on it, which IDX rules require.
 - **Sold or pending:** open the listing and change **Status**. Sold listings are hidden.
 - **Feature a home:** Featured homes → pick from the drop-downs → Save.
+- **Things to Do:** Things to Do → New Place (or open one). Pick one or more
+  categories (the first sets the dot color on the map), write a sentence or two, paste
+  the official website, and set the location: in Google Maps, right-click the spot and
+  click the numbers to copy them; the first is Latitude, the second (negative) is
+  Longitude. Turn on **Matt's pick** to put it in the Don't Miss list at the top
+  (the first nine picks show). Add **Best seasons** to list it under A Year at a Glance.
 - **Change wording:** Page wording → pick the page → edit → Save. Keep headlines short.
 - **Contact details:** Site settings.
 - **Sample listings:** when your real listings are in, Site settings → turn off
@@ -46,5 +52,6 @@ GitHub page and make a new one.
 ## Good to know
 - Changes appear on the site about two minutes after you save. Refresh the page to see them.
 - A listing missing its title, type, price or town is left off the site (nothing breaks).
+  The same goes for a place missing its name, category, county, state or location.
 - Photos: landscape JPGs around 2000 px wide look best and load fast.
 - Your saves show in the site's history under your own GitHub name.

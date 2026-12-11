@@ -1,0 +1,18 @@
+{
+  "name": "Lake Chatuge",
+  "cats": [
+    "lakes",
+    "fishing"
+  ],
+  "state": "NC",
+  "county": "Clay",
+  "town": "Hayesville",
+  "lat": 35,
+  "lon": -83.79,
+  "blurb": "A TVA lake shared by Hayesville and Hiawassee, ringed by mountain views. Boating, swimming beaches, marinas and fishing.",
+  "url": "https://lakeinfo.tva.gov/web/sites/chatuge.htm",
+  "featured": true,
+  "season": [
+    "summer"
+  ]
+}

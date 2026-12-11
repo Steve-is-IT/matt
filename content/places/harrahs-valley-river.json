@@ -1,0 +1,16 @@
+{
+  "name": "Harrah’s Cherokee Valley River Casino",
+  "cats": [
+    "casinos"
+  ],
+  "state": "NC",
+  "county": "Cherokee",
+  "town": "Murphy",
+  "lat": 35.1,
+  "lon": -83.98,
+  "blurb": "Casino, hotel, spa and restaurants just outside Murphy, run by the Eastern Band of Cherokee Indians with Caesars.",
+  "url": "https://www.caesars.com/harrahs-cherokee-valley-river",
+  "season": [
+    "winter"
+  ]
+}

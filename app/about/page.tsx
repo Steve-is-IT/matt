@@ -6,7 +6,7 @@ import { PhotoSlot, Ph } from '../../components/Ph';
 import { Section, Cards, CtaBand, Reviews, JumpNav } from '../../components/Blocks';
 import { QuickContact } from '../../components/QuickContact';
 import Link from 'next/link';
-import { TOWNS } from '../../lib/data';
+import { TOWNS, areaKey } from '../../lib/data';
 import { SITE, PH } from '../../lib/site';
 
 export const metadata: Metadata = { title: 'About Matt' };
@@ -43,8 +43,8 @@ export default function AboutPage() {
       </Section>
       <Section id="areas" eyebrow="WHERE I WORK" title="Areas I serve">
         <div className="tags tags--links">
-          {TOWNS.filter((t) => t.st === 'NC').map((t) => <Link key={t.slug} href={`/towns/${t.slug}/`}>{t.name}</Link>)}
-          <Link href="/lakes-land/">Hiwassee, Chatuge, Santeetlah and Fontana lakes</Link>
+          {TOWNS.filter((t) => t.st === 'NC').map((t) => <Link key={t.slug} href={`/things-to-do/?area=${areaKey(t.county, t.st)}`}>{t.name}</Link>)}
+          <Link href="/things-to-do/?cat=lakes">Hiwassee, Chatuge, Santeetlah and Fontana lakes</Link>
         </div>
         <p className="sect__body">Cherokee, Clay and Graham counties in North Carolina. Buying in North Georgia or East Tennessee? I&rsquo;ll introduce you to a trusted agent there.</p>
       </Section>

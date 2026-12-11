@@ -1,8 +1,8 @@
 # Matt Nicholson Real Estate
 
 Next.js 15 (App Router, static export) site for Matt Nicholson, The Poltrock Team at
-RE/MAX Mountain Properties. Pages: home, Buy, Sell, Towns (+16 town guides), Lakes & Land,
-About, Contact, Privacy. Content editing: see [ADMIN.md](ADMIN.md).
+RE/MAX Mountain Properties. Pages: home, Buy, Sell, Things to Do, About,
+Contact, Privacy. Content editing: see [ADMIN.md](ADMIN.md).
 
 ## Run
     npm install
@@ -28,8 +28,11 @@ The workflow picks up the new base path by itself.
 ## Content (edited in the admin at `/admin/`)
 - `content/listings/*.json`: listings entered by hand (file name = listing id). Sample
   listings have `"sample": true` and hide when "Show sample listings" is off.
-- `content/featured.json`: featured home on Buy, featured lakefront on Lakes & Land,
-  up to three on the home page.
+- `content/places/*.json`: the Things to Do page (name, categories, town, county,
+  state, lat/lon, blurb, official link, optional when/season/photo, `featured` for
+  the Don't Miss list). Collected into `lib/generated/places.json` at build time;
+  an entry missing its name, category, county, state or location is skipped.
+- `content/featured.json`: featured home on Buy, up to three on the home page.
 - `content/pages/*.json`: page headlines and intros, Matt's story and photos.
 - `content/settings.json`: phones, email, license #, office details, sample switch.
 - `public/uploads/`: photos uploaded in the admin.
@@ -48,7 +51,7 @@ work against either source. Hero search, quick chips, Town Finder and the
 - `lib/site.ts`: reads `content/settings.json`; also holds the Lofty IDX feed / search
   page URLs and the lead webhook. Anything left empty shows on the page as a highlighted
   [PLACEHOLDER].
-- `lib/data.ts`: towns, tax rates, "What's here" callouts. `lib/townGuides.ts`: town guide copy.
+- `lib/data.ts`: towns, tax rates, "What's here" callouts.
 - `lib/geo.ts`: Town Finder map, built at build time from us-atlas counties-10m
   (no runtime fetch).
 - `lib/scene.ts`, `lib/sceneMarkup.ts`: hero ridges and the ridge-to-lake

@@ -1,0 +1,19 @@
+{
+  "name": "Arts in the Park",
+  "cats": [
+    "festivals",
+    "arts"
+  ],
+  "state": "GA",
+  "county": "Fannin",
+  "town": "Blue Ridge",
+  "lat": 34.865,
+  "lon": -84.322,
+  "blurb": "A big outdoor arts and crafts show in downtown Blue Ridge, held twice a year by the Blue Ridge Mountains Arts Association.",
+  "url": "https://www.blueridgemountains.com/events/fall-arts-in-the-park/",
+  "when": "Late May and mid-October",
+  "season": [
+    "spring",
+    "fall"
+  ]
+}
