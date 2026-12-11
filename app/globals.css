@@ -657,3 +657,36 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 }
 .phero ~ .listings { padding-bottom: 56px; gap: 28px; }
 @media (max-width: 640px) { .phero ~ .listings { padding: 32px 18px 40px; } }
+
+/* Inner page header with a right-hand panel (Buy: featured home, Sell: home value form) */
+.phero--aside { padding-bottom: 100px; }
+.phero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; padding: 0 var(--padx); }
+.phero__grid .phero__copy { padding: 20px 0 0; max-width: none; }
+.phero__aside { position: relative; z-index: 2; }
+.phero__ticks { margin-top: 2px; }
+.contact--hero { padding: 26px 26px 22px; gap: 10px; box-shadow: 0 24px 50px rgba(10, 16, 8, 0.22); }
+.contact--hero input, .contact--hero textarea { padding: 12px 14px; }
+.fhome { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--hair); border-radius: 22px; overflow: hidden; color: var(--ink); text-decoration: none; box-shadow: 0 24px 50px rgba(10, 16, 8, 0.22); transition: transform 0.2s ease; }
+.fhome:hover { color: var(--ink); transform: translateY(-3px); }
+.fhome__img { position: relative; height: 210px; }
+.fhome__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fhome__tag { position: absolute; left: 14px; top: 14px; background: var(--orange); color: var(--ink); padding: 6px 10px; border-radius: 999px; font: 500 10px var(--monof); letter-spacing: 0.08em; }
+.fhome__body { padding: 18px 22px 18px; display: flex; flex-direction: column; gap: 4px; }
+.fhome__price { font-weight: 800; font-size: 30px; letter-spacing: -0.03em; }
+.fhome__title { font-weight: 700; font-size: 18px; }
+.fhome__loc { font-size: 14.5px; color: var(--body); }
+.fhome__facts { font-size: 14.5px; color: var(--body); padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--hair); }
+.fhome__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.fhome__courtesy { font: 500 9.5px var(--monof); color: var(--muted); letter-spacing: 0.04em; }
+.fhome__go { font-weight: 700; color: var(--green); font-size: 14.5px; }
+@media (max-width: 900px) {
+  .phero__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .phero--aside { padding-bottom: 72px; }
+}
+@media (max-width: 640px) {
+  .phero__grid { padding: 0 12px; }
+  .phero__grid .phero__copy { padding: 18px 6px 0; }
+  .phero--aside { padding-bottom: 56px; }
+  .contact--hero { padding: 22px 18px; }
+  .fhome__img { height: 180px; }
+}

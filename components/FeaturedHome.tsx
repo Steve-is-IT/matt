@@ -1,0 +1,30 @@
+import { listings } from '../lib/listings';
+import { SPOTLIGHT_ID, FEATURED_IDS } from '../lib/listings/sample';
+import { factsLine, fmtPrice } from '../lib/listings/search';
+import { SITE, PH } from '../lib/site';
+import { Ph, PhotoSlot } from './Ph';
+
+/** One spotlighted listing for a page header. Opens the listing detail on the same page. */
+export async function FeaturedHome() {
+  const l = (await listings.get(SPOTLIGHT_ID)) ?? (await listings.get(FEATURED_IDS[0]));
+  if (!l) return null;
+  return (
+    <a className="fhome" href={`#listing-${l.id}`}>
+      <div className="fhome__img">
+        {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
+        <span className="fhome__tag">FEATURED HOME</span>
+        {l.sample && <span className="listing__sample">SAMPLE</span>}
+      </div>
+      <div className="fhome__body">
+        <span className="fhome__price">{fmtPrice(l.price)}</span>
+        <span className="fhome__title">{l.title}</span>
+        <span className="fhome__loc">{l.town}, {l.state} · {l.county}</span>
+        <span className="fhome__facts">{factsLine(l)}</span>
+        <span className="fhome__row">
+          <span className="fhome__courtesy">COURTESY OF <Ph value={l.listingFirm ?? SITE.listingFirm} label={PH.listingFirm} /></span>
+          <span className="fhome__go">View details →</span>
+        </span>
+      </div>
+    </a>
+  );
+}

@@ -21,3 +21,5 @@ export const SAMPLE_LISTINGS: Listing[] = [
 
 /** The three shown before anyone searches (matches the design). */
 export const FEATURED_IDS = ['s-hiwassee-dock', 's-andrews-ridge', 's-murphy-log-cabin'];
+/** The single home spotlighted in the Buy page header. */
+export const SPOTLIGHT_ID = 's-santeetlah-view';

@@ -14,27 +14,16 @@ export default function SellPage() {
         eyebrow="SELLING"
         title="Sell your mountain home or land."
         lede="Buyers here come from Atlanta, Florida and all over. I price your place honestly, show it well, and make sure out-of-town buyers understand what they're getting."
+        aside={<ContactForm mode="value" source="website-sell" heading="Request a home value" placeholder="Anything I should know? (acreage, updates, timing)" className="contact contact--card contact--hero" />}
       >
-        <JumpNav items={[['Home value', 'value'], ['Net sheet', 'net'], ['Marketing', 'marketing'], ['Prep', 'prep'], ['Timeline', 'timeline'], ['Recently sold', 'sold'], ['FAQ', 'faq']]} />
+        <ul className="ticks phero__ticks">
+          <li>A real price range from sales that actually compare: view, road, acreage and water</li>
+          <li>What buyers are paying now, and how long homes are taking to sell</li>
+          <li>Free, with no pressure to list</li>
+        </ul>
+        <JumpNav items={[['Net sheet', 'net'], ['Marketing', 'marketing'], ['Prep', 'prep'], ['Timeline', 'timeline'], ['Recently sold', 'sold'], ['FAQ', 'faq']]} />
       </PageHero>
 
-      <section className="split" id="value" aria-labelledby="value-h">
-        <div className="split__copy">
-          <span className="eyebrow eyebrow--brown">WHAT&rsquo;S IT WORTH?</span>
-          <h2 id="value-h">Get a real home value, not a robot estimate.</h2>
-          <p>
-            Online estimates struggle in the mountains: one house has a long-range view and a paved road, the next has neither. I&rsquo;ll look at recent sales
-            that actually compare, walk the property if you like, and send you a price range with the reasoning behind it.
-          </p>
-          <ul className="ticks">
-            <li>Comparable sales with view, road, acreage and water accounted for</li>
-            <li>What buyers are paying right now, and how long homes are taking to sell</li>
-            <li>A short list of fixes worth making, and ones that aren&rsquo;t</li>
-          </ul>
-          <p>No cost, and no pressure to list.</p>
-        </div>
-        <ContactForm mode="value" source="website-sell" heading="Request a home value" placeholder="Anything I should know? (acreage, updates, timing)" className="contact contact--card" />
-      </section>
 
       <Section id="net" tone="card" eyebrow="WHAT WILL YOU WALK AWAY WITH?" title="Seller net sheet" intro="A rough estimate of what you keep after the mortgage payoff and costs of sale. In North Carolina the seller pays the excise (revenue stamp) tax and usually the deed preparation.">
         <NetProceedsCalc />
@@ -112,7 +101,7 @@ export default function SellPage() {
         <Reviews />
       </Section>
 
-      <CtaBand title="Thinking about selling?" text="Start with a free, no-pressure home value. You'll get a range and the reasoning behind it." primary={['Request a home value', '#value']} secondary={['Contact Matt', '/contact/']} />
+      <CtaBand title="Thinking about selling?" text="Start with a free, no-pressure home value. You'll get a range and the reasoning behind it." primary={['Request a home value', '#contact']} secondary={['Contact Matt', '/contact/']} />
     </main>
   );
 }

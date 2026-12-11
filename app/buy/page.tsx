@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero } from '../../components/PageHero';
 import { Listings } from '../../components/Listings';
+import { FeaturedHome } from '../../components/FeaturedHome';
 import { MortgageCalc } from '../../components/Calculators';
 import { LeadForm } from '../../components/LeadForm';
 import { NAME_FIELDS } from '../../lib/leadFields';
@@ -18,6 +19,7 @@ export default function BuyPage() {
         eyebrow="BUYING IN THE MOUNTAINS"
         title="Buy a home, cabin or land in the mountains."
         lede="Mountain property has its own checklist: wells, septic, steep roads, survey lines and lake rules. I walk you through all of it before you sign anything."
+        aside={<FeaturedHome />}
       >
         <JumpNav items={[['Listings', 'listings'], ['Showings', 'showings'], ['Payments', 'payments'], ['Alerts', 'alerts'], ['First-time & relocating', 'guides'], ['How it works', 'process'], ['FAQ', 'faq']]} />
       </PageHero>
