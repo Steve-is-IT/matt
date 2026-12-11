@@ -1,0 +1,84 @@
+import { SPOTS } from '../lib/data';
+import { SAMPLE_LISTINGS } from '../lib/listings/sample';
+import { PhotoSlot } from './Ph';
+
+const CARD_W = 280;
+
+/**
+ * "What's here": illustrated ridge-to-lake scene with the approved Card callouts.
+ * Desktop (≥1000px) scales the 1280×1300 stage with the viewport via container units;
+ * smaller screens get the cropped scene and a list, per the mobile frame.
+ */
+export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobileSvg: string }) {
+  const leaders = SPOTS.map((s) => {
+    const ax = s.side === 'r' ? s.bx - 6 : s.bx + CARD_W + 6;
+    const ay = s.by + 44;
+    return { d: `M${s.x} ${s.y} V${ay} H${ax}`, ax, ay };
+  });
+  const first = SAMPLE_LISTINGS[0];
+  return (
+    <section id="whats-here" className="whats" aria-labelledby="whats-h">
+      {/* Desktop */}
+      <div className="whats__stage">
+        <svg className="whats__art" viewBox="0 0 1280 1300" aria-hidden="true" dangerouslySetInnerHTML={{ __html: desktopSvg }} />
+        <div className="whats__intro">
+          <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
+          <h2 id="whats-h">From the ridgetops down to the water.</h2>
+          <p>Long views, open land, cabins in the woods and four TVA lakes, all within an easy drive of Murphy.</p>
+        </div>
+        <svg className="whats__art whats__leaders" viewBox="0 0 1280 1300" aria-hidden="true">
+          {leaders.map((l, i) => (
+            <g key={i}>
+              <path d={l.d} stroke="#FBF8F2" strokeOpacity=".85" strokeWidth="1.5" fill="none" strokeLinejoin="round" />
+              <circle cx={l.ax} cy={l.ay} r="3.5" fill="#FBF8F2" />
+            </g>
+          ))}
+        </svg>
+        {SPOTS.map((s) => (
+          <span key={s.title + '-m'} className="whats__marker" style={{ ['--x' as string]: s.x, ['--y' as string]: s.y }} aria-hidden="true" />
+        ))}
+        {SPOTS.map((s) => (
+          <a key={s.title} href={s.href} className="callout" style={{ ['--x' as string]: s.bx, ['--y' as string]: s.by }}>
+            <span className="callout__label">{s.label}</span>
+            <span className="callout__title">{s.title}</span>
+            <span className="callout__desc">{s.desc}</span>
+            <span className="callout__foot">
+              <span>{s.link}</span>
+              <span className="callout__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {/* Mobile / tablet */}
+      <div className="whats__mobile">
+        <div className="whats__crop">
+          <svg viewBox="420 300 860 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mobileSvg }} />
+          <div className="whats__mintro">
+            <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
+            <h2>From the ridgetops down to the water.</h2>
+          </div>
+        </div>
+        <div className="whats__list">
+          {SPOTS.map((s, i) => (
+            <a key={s.title} href={s.href} className="offer">
+              <span>
+                <span className="offer__n">0{i + 1}</span>
+                <span className="offer__t">{s.title}</span>
+              </span>
+              <span className="offer__a" aria-hidden="true">→</span>
+            </a>
+          ))}
+          <a href={`#listing-${first.id}`} className="mini-listing">
+            <div className="mini-listing__img"><PhotoSlot label={first.photoHint} /></div>
+            <div className="mini-listing__body">
+              <span className="mini-listing__price">${first.price.toLocaleString('en-US')}</span>
+              <span className="mini-listing__title">{first.title}</span>
+              <span className="mini-listing__loc">Murphy, NC · 3 bd · 3 ba</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

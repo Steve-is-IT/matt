@@ -1,0 +1,76 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import type { Listing } from '../lib/listings';
+import { factsLine, fmtPrice } from '../lib/listings/search';
+import { askMatt } from '../lib/listings/bus';
+import { SITE, PH } from '../lib/site';
+import { Ph, PhotoSlot } from './Ph';
+
+const FEATURE_LABEL: Record<string, string> = {
+  lakefront: 'Lakefront', 'lake-access': 'Lake access', views: 'Mountain views', creek: 'Creek', river: 'River frontage',
+  barn: 'Barn', fiber: 'Fiber internet', 'paved-road': 'Paved road', 'str-ok': 'Short-term rental friendly', dock: 'Dock',
+};
+
+export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, []);
+
+  const ask = () => {
+    onClose();
+    askMatt(`I'd like to know more about "${l.title}" in ${l.town} (${fmtPrice(l.price)}).`);
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      className="ldetail"
+      aria-labelledby="ld-title"
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}
+    >
+      <div className="ldetail__inner">
+        <button type="button" className="ldetail__x" onClick={onClose} aria-label="Close">×</button>
+        <div className="ldetail__img">
+          {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
+          <span className="listing__tag">{l.tag}</span>
+          {l.sample && <span className="listing__sample">SAMPLE</span>}
+        </div>
+        <div className="ldetail__body">
+          <div className="ldetail__top">
+            <div>
+              <span className="listing__price">{fmtPrice(l.price)}</span>
+              <h3 id="ld-title">{l.title}</h3>
+              <span className="listing__loc">{l.address ? `${l.address}, ` : ''}{l.town}, {l.state} {l.zip} · {l.county}</span>
+            </div>
+          </div>
+          <dl className="ldetail__facts">
+            {l.beds != null && <div><dt>BEDS</dt><dd>{l.beds}</dd></div>}
+            {l.baths != null && <div><dt>BATHS</dt><dd>{l.baths}</dd></div>}
+            {l.sqft != null && <div><dt>SQ FT</dt><dd>{l.sqft.toLocaleString('en-US')}</dd></div>}
+            <div><dt>ACRES</dt><dd>{l.acres}</dd></div>
+            {l.lake && <div className="ldetail__wide"><dt>LAKE</dt><dd>{l.lake}</dd></div>}
+          </dl>
+          <p className="ldetail__desc">{l.description}</p>
+          <ul className="ldetail__features">
+            {l.features.map((f) => <li key={f}>{FEATURE_LABEL[f] ?? f}</li>)}
+          </ul>
+          <span className="listing__meta">{l.meta.join(' · ')}</span>
+          <div className="ldetail__ctas">
+            <button type="button" className="btn btn--orange" onClick={ask}>Ask Matt about this property</button>
+            <button type="button" className="btn btn--line" onClick={ask}>Schedule a showing</button>
+          </div>
+          <span className="listing__courtesy">
+            LISTING COURTESY OF <Ph value={l.listingFirm ?? SITE.listingFirm} label={PH.listingFirm} />
+            {l.mlsId ? ` · MLS #${l.mlsId}` : ''} · {factsLine(l).toUpperCase()}
+          </span>
+          {l.sample && <span className="sample-note">Sample listing for layout and testing. Not a real property.</span>}
+        </div>
+      </div>
+    </dialog>
+  );
+}
