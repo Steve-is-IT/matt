@@ -27,13 +27,15 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: #dcd6ca; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: var(--green); }
 a:hover { color: var(--rust); }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 h1, h2, h3 { margin: 0; }
+.page { max-width: 1280px; margin: 0 auto; background: var(--cream); box-shadow: 0 0 0 1px rgba(31, 42, 28, 0.06), 0 10px 40px rgba(31, 42, 28, 0.12); overflow-x: clip; }
+@media (max-width: 1280px) { .page { box-shadow: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Visible placeholder marker: bracketed values that still need real data */
