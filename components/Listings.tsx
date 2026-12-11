@@ -29,8 +29,18 @@ function describe(q: ListingQuery) {
   return bits.join(' · ');
 }
 
-export function Listings() {
-  const [q, setQ] = useState<ListingQuery>({ cat: 'all', sort: 'featured' });
+type Props = {
+  /** Starting query, e.g. { town: 'Andrews' } on a town page. */
+  initial?: ListingQuery;
+  /** Show every match instead of the three featured cards when nothing is filtered. */
+  browse?: boolean;
+  eyebrow?: string;
+  heading?: string;
+};
+
+export function Listings({ initial, browse, eyebrow, heading = 'Homes and land for sale' }: Props = {}) {
+  const base: ListingQuery = useMemo(() => ({ cat: 'all', sort: 'featured', ...initial }), [initial]);
+  const [q, setQ] = useState<ListingQuery>(base);
   const [text, setText] = useState('');
   const [results, setResults] = useState<Listing[] | null>(null);
   const [all, setAll] = useState<Listing[]>([]);
@@ -39,7 +49,7 @@ export function Listings() {
   const [err, setErr] = useState(false);
   const seq = useRef(0);
 
-  const searching = !isEmpty(q);
+  const searching = !!browse || !isEmpty(q);
 
   // Run the query against the provider (sample data now, Lofty later).
   useEffect(() => {
@@ -82,7 +92,7 @@ export function Listings() {
   const band = PRICE_BANDS.findIndex((b) => b.min === q.minPrice && b.max === q.maxPrice);
   const set = (patch: Partial<ListingQuery>) => setQ((p) => ({ ...p, ...patch }));
   const submitText = (e: React.FormEvent) => { e.preventDefault(); set({ text: text.trim() || undefined, town: undefined }); };
-  const clear = () => { setText(''); setQ({ cat: 'all', sort: 'featured' }); };
+  const clear = () => { setText(''); setQ(base); };
 
   const openListing = (l: Listing) => {
     setOpen(l);
@@ -97,8 +107,8 @@ export function Listings() {
     <section className="listings" id="listings" aria-labelledby="listings-h">
       <div className="listings__head">
         <div className="listings__title">
-          <span className="eyebrow eyebrow--orange">{searching ? 'SEARCH' : 'FEATURED'}</span>
-          <h2 id="listings-h">Homes and land for sale</h2>
+          <span className="eyebrow eyebrow--orange">{eyebrow ?? (searching ? 'SEARCH' : 'FEATURED')}</span>
+          <h2 id="listings-h">{heading}</h2>
         </div>
         <div className="pilltabs" role="tablist" aria-label="Filter listings">
           {TABS.map(([k, label]) => (

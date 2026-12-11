@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { SITE, PH } from '../lib/site';
 import { Ph } from './Ph';
+import { NAV } from '../lib/nav';
 
 export function Footer() {
   return (
@@ -15,12 +17,18 @@ export function Footer() {
           <mark className="ph">[RE/MAX LOGO]</mark> · <mark className="ph">[EHO]</mark> · <mark className="ph">[REALTOR®]</mark>
         </span>
       </div>
+      <nav className="footer__nav" aria-label="Footer">
+        <Link href="/">Home</Link>
+        {NAV.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        <Link href="/contact/">Contact</Link>
+        <Link href="/privacy/">Privacy</Link>
+      </nav>
       <p>
         Matt Nicholson, Broker, NC License <Ph value={SITE.ncLicense} label={PH.ncLicense} /> · <Ph value={SITE.agentPhone} label={PH.agentPhone} />. The
         Poltrock Team at RE/MAX Mountain Properties, <Ph value={SITE.officeAddress} label={PH.officeAddress} />, {SITE.officeCityZip} · Office{' '}
         <Ph value={SITE.firmPhone} label={PH.firmPhone} />. Each office independently owned and operated. Licensed in North Carolina; Georgia and Tennessee
         buyers are served through referral partners. Some or all listings may not belong to this firm. Equal Housing Opportunity. Map and illustrations are
-        schematic. <a href={SITE.privacyUrl}>Privacy</a> · <a href={SITE.teamSiteUrl}>The Poltrock Team</a>
+        schematic. <Link href="/privacy/">Privacy</Link> · <a href={SITE.teamSiteUrl}>The Poltrock Team</a>
       </p>
     </footer>
   );

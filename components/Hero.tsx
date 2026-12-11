@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Brand, Nav } from './Nav';
 import type { Fill } from '../lib/scene';
 import { runListingSearch, askMatt } from '../lib/listings/bus';
 import { PRICE_BANDS } from '../lib/listings/search';
@@ -11,19 +12,12 @@ const MODES = [
   ['value', "What's my home worth?"],
 ] as const;
 const PRICES = PRICE_BANDS.map((b) => b.label);
-const NAV = [
-  ['Buy', '#listings'],
-  ['Sell', '#about'],
-  ['Towns', '#towns'],
-  ['Lakes & Land', '#whats-here'],
-  ['About', '#about'],
-] as const;
+
 
 export function Hero({ ridges }: { ridges: Fill[] }) {
   const [mode, setMode] = useState<(typeof MODES)[number][0]>('buy');
   const [q, setQ] = useState('');
   const [price, setPrice] = useState(PRICES[0]);
-  const [menu, setMenu] = useState(false);
 
   const search = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,25 +46,8 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
       </svg>
 
       <header className="hero__head">
-        <a href="#" className="brand" aria-label="Matt Nicholson, RE/MAX Mountain Properties, home">
-          <span className="brand__name">Matt Nicholson</span>
-          <span className="brand__rule" aria-hidden="true" />
-          <span className="brand__firm">RE/MAX Mountain Properties</span>
-          <span className="brand__team">THE POLTROCK TEAM</span>
-        </a>
-        <button className="menu-btn" aria-expanded={menu} aria-controls="site-nav" onClick={() => setMenu((m) => !m)}>
-          {menu ? 'Close' : 'Menu'}
-        </button>
-        <nav id="site-nav" className={`nav ${menu ? 'nav--open' : ''}`} aria-label="Main">
-          {NAV.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setMenu(false)}>
-              {label}
-            </a>
-          ))}
-          <a className="nav__cta" href="#contact" onClick={() => setMenu(false)}>
-            Contact Matt
-          </a>
-        </nav>
+        <Brand />
+        <Nav />
       </header>
 
       <div className="hero__copy">

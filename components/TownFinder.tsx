@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import type { MapGeo } from '../lib/geo';
 import { TOWNS, ST_NAME, FIPS, type StateKey } from '../lib/data';
 import { PhotoSlot } from './Ph';
@@ -161,7 +162,7 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
             </span>
             <div className="townpanel__ctas">
               <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch(town.st === 'NC' ? { town: town.name } : { text: town.name }); }}>Homes in {town.name}</a>
-              <a className="btn btn--ghost" href={`#town-${town.slug}`} title="Town guide pages are not built yet">Town guide →</a>
+              <Link className="btn btn--ghost" href={`/towns/${town.slug}/`}>Town guide →</Link>
             </div>
           </div>
         </article>

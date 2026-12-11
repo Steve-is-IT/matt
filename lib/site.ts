@@ -19,7 +19,6 @@ export const SITE = {
   listingFirm: null as string | null, // [LISTING FIRM] — per listing once IDX is live
   taxRatesUpdated: null as string | null, // [DATE] for the Compare the States disclaimer
   teamSiteUrl: 'https://thepoltrockteam.com',
-  privacyUrl: '#',
   /** Lofty IDX (The Poltrock Team, Matt as assigned agent). Fill in when the team admin provides them. */
   idx: {
     /** JSON listings feed (via a small proxy that holds the Lofty key). null = sample listings. */
