@@ -156,8 +156,8 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
               <div><dt>TO ATLANTA</dt><dd>{town.atl}</dd></div>
               <div><dt>TO MURPHY</dt><dd>{town.fm === '—' ? 'Home base' : town.fm}</dd></div>
             </dl>
-            <span className="townpanel__tn" style={{ opacity: town.st === 'TN' ? 1 : 0 }} aria-hidden={town.st !== 'TN'}>
-              Tennessee buyers: I&rsquo;ll connect you with a Tennessee agent I trust.
+            <span className="townpanel__tn" style={{ opacity: town.st !== 'NC' ? 1 : 0 }} aria-hidden={town.st === 'NC'}>
+              {town.st === 'NC' ? '\u00a0' : `${ST_NAME[town.st]} buyers: I\u2019ll connect you with a ${ST_NAME[town.st]} agent I trust.`}
             </span>
             <div className="townpanel__ctas">
               <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch(town.st === 'NC' ? { town: town.name } : { text: town.name }); }}>Homes in {town.name}</a>

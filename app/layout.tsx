@@ -6,6 +6,8 @@ const sans = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600
 const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
+  // Keep the site out of search engines until it is approved and launched.
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   title: 'Matt Nicholson | RE/MAX Mountain Properties | Murphy, NC Real Estate',
   description:
     'Mountain homes, cabins, lake houses and land in Western North Carolina (Cherokee, Clay and Graham counties), with North Georgia and East Tennessee next door. Matt Nicholson, The Poltrock Team at RE/MAX Mountain Properties.',

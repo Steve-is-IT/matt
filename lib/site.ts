@@ -10,11 +10,11 @@ export const SITE = {
   agentName: 'Matt Nicholson',
   firmName: 'RE/MAX Mountain Properties',
   teamName: 'The Poltrock Team',
-  firmPhone: null as string | null, // [FIRM PHONE]
-  agentPhone: null as string | null, // [AGENT PHONE]  e.g. '(828) 555-0100'
+  firmPhone: '(828) 557-2270' as string | null, // thepoltrockteam.com footer
+  agentPhone: '(309) 242-7200' as string | null, // Matt's mobile (from Steve)
   agentEmail: null as string | null, // used by the mobile Email button
   ncLicense: null as string | null, // [LICENSE #]
-  officeAddress: null as string | null, // [OFFICE ADDRESS] street line; city/ZIP below
+  officeAddress: '1900 W US Highway 64' as string | null, // RE/MAX Mountain Properties - The Poltrock Team (thepoltrockteam.com, remax.com)
   officeCityZip: 'Murphy, NC 28906',
   listingFirm: null as string | null, // [LISTING FIRM] — per listing once IDX is live
   taxRatesUpdated: null as string | null, // [DATE] for the Compare the States disclaimer
