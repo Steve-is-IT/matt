@@ -78,3 +78,39 @@ export function CtaBand({ title, text, primary, secondary }: { title: string; te
 export function Note({ children, tone = 'light' }: { children: React.ReactNode; tone?: 'light' | 'dark' }) {
   return <p className={`note note--${tone}`}>{children}</p>;
 }
+
+export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  return (
+    <div className="faq">
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/** Review slots: real reviews only, from clients who agreed to be quoted. */
+export function Reviews({ count = 3 }: { count?: number }) {
+  return (
+    <div className="cards cards--3">
+      {Array.from({ length: count }, (_, i) => (
+        <figure key={i} className="card review">
+          <span className="review__stars" aria-hidden="true">★★★★★</span>
+          <blockquote><mark className="ph">[CLIENT REVIEW {i + 1}: a real quote, used with permission]</mark></blockquote>
+          <figcaption><mark className="ph">[FIRST NAME, TOWN]</mark></figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export function JumpNav({ items }: { items: [string, string][] }) {
+  return (
+    <nav className="jump" aria-label="On this page">
+      {items.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+    </nav>
+  );
+}
