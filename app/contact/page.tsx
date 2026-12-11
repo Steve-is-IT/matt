@@ -3,6 +3,7 @@ import { PageHero } from '../../components/PageHero';
 import { ContactForm } from '../../components/ContactForm';
 import { Ph } from '../../components/Ph';
 import { SITE, PH } from '../../lib/site';
+import { Section, Steps, Faq } from '../../components/Blocks';
 
 export const metadata: Metadata = { title: 'Contact Matt' };
 
@@ -13,18 +14,52 @@ export default function ContactPage() {
   const office = digits(SITE.firmPhone);
   return (
     <main>
-      <PageHero eyebrow="CONTACT" title="Call, text, or send a note." lede="Matt answers the same day. If you're out of town, a quick video tour can save you a trip." />
-      <section className="split" aria-label="Contact details and form">
-        <div className="split__copy">
-          <dl className="facts facts--stack">
+      <PageHero
+        eyebrow="CONTACT"
+        title="Call, text, or send a note."
+        lede="Matt answers the same day. If you're out of town, a quick video tour can save you a trip."
+        aside={<ContactForm source="website-contact" className="contact contact--card contact--hero" />}
+      >
+        <div className="qlinks">
+          {tel && <a className="btn btn--orange" href={`tel:${tel}`}>Call {SITE.agentPhone}</a>}
+          {tel && <a className="btn btn--line" href={`sms:${tel}`}>Text Matt</a>}
+        </div>
+      </PageHero>
+      <Section eyebrow="DETAILS" title="Phone, email and office">
+        <div className="contactgrid">
+          <dl className="facts facts--stack facts--2">
             <div><dt>MATT&rsquo;S CELL (CALL OR TEXT)</dt><dd>{tel ? <a href={`tel:${tel}`}>{SITE.agentPhone}</a> : <Ph value={null} label={PH.agentPhone} />}</dd></div>
             <div><dt>OFFICE</dt><dd>{office ? <a href={`tel:${office}`}>{SITE.firmPhone}</a> : <Ph value={null} label={PH.firmPhone} />}</dd></div>
             <div><dt>EMAIL</dt><dd>{SITE.agentEmail ? <a href={`mailto:${SITE.agentEmail}`}>{SITE.agentEmail}</a> : <mark className="ph">[AGENT EMAIL]</mark>}</dd></div>
-            <div><dt>OFFICE ADDRESS</dt><dd>The Poltrock Team, RE/MAX Mountain Properties<br />{SITE.officeAddress}<br />{SITE.officeCityZip}</dd></div>
           </dl>
+          <div className="officecard">
+            <span className="eyebrow eyebrow--brown">THE OFFICE</span>
+            <h3>RE/MAX Mountain Properties</h3>
+            <p>{SITE.officeAddress}<br />{SITE.officeCityZip}</p>
+            <p className="officecard__hours">Office hours: <mark className="ph">[OFFICE HOURS]</mark></p>
+            <a className="btn btn--line" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`RE/MAX Mountain Properties ${SITE.officeAddress} ${SITE.officeCityZip}`)}`}>Get directions →</a>
+          </div>
         </div>
-        <ContactForm source="website-contact" className="contact contact--card" />
-      </section>
+      </Section>
+      <Section tone="card" eyebrow="WHAT HAPPENS NEXT" title="After you reach out">
+        <Steps
+          items={[
+            { title: 'Matt replies the same day', text: 'By call, text or email, whichever you prefer.' },
+            { title: 'A quick conversation', text: 'What you want, your timing, and any questions about the area or the process.' },
+            { title: 'A plan', text: 'Listings that fit, a home value, or a showing schedule. No pressure either way.' },
+          ]}
+        />
+      </Section>
+      <Section eyebrow="QUESTIONS" title="Good to know">
+        <Faq
+          items={[
+            { q: 'Do you work weekends?', a: 'Yes. Showings and calls on weekends are common here, especially for out-of-town buyers.' },
+            { q: 'Can we meet at the office?', a: 'Sure. Call or text ahead so Matt can make sure he is not out at a property.' },
+            { q: 'I live out of state. Can you still help?', a: 'Absolutely. Video tours, digital signatures and remote closings make it straightforward.' },
+            { q: 'Georgia or Tennessee property?', a: 'Matt is licensed in North Carolina and will connect you with a trusted agent across the line.' },
+          ]}
+        />
+      </Section>
     </main>
   );
 }

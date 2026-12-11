@@ -5,14 +5,14 @@ import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
 
 /** One spotlighted listing for a page header. Opens the listing detail on the same page. */
-export async function FeaturedHome() {
-  const l = (await listings.get(SPOTLIGHT_ID)) ?? (await listings.get(FEATURED_IDS[0]));
+export async function FeaturedHome({ id = SPOTLIGHT_ID, tag = 'FEATURED HOME' }: { id?: string; tag?: string } = {}) {
+  const l = (await listings.get(id)) ?? (await listings.get(FEATURED_IDS[0]));
   if (!l) return null;
   return (
     <a className="fhome" href={`#listing-${l.id}`}>
       <div className="fhome__img">
         {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
-        <span className="fhome__tag">FEATURED HOME</span>
+        <span className="fhome__tag">{tag}</span>
         {l.sample && <span className="listing__sample">SAMPLE</span>}
       </div>
       <div className="fhome__body">

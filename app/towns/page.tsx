@@ -5,7 +5,8 @@ import { TOWNS, ST_NAME, type StateKey } from '../../lib/data';
 import { PageHero } from '../../components/PageHero';
 import { TownFinder } from '../../components/TownFinder';
 import { Listings } from '../../components/Listings';
-import { Section } from '../../components/Blocks';
+import { Section, Faq, CtaBand, JumpNav } from '../../components/Blocks';
+import { TownMatch } from '../../components/TownMatch';
 
 export const metadata: Metadata = { title: 'Town guides' };
 
@@ -19,7 +20,10 @@ export default function TownsPage() {
         eyebrow="TOWN GUIDES"
         title="Sixteen towns, three states, one corner of the mountains."
         lede="Murphy sits where North Carolina, Georgia and Tennessee meet. Every town here is within about an hour of the others, but each one feels different."
-      />
+        aside={<TownMatch />}
+      >
+        <JumpNav items={[['Map', 'towns'], ['North Carolina', 'towns-nc'], ['Georgia', 'towns-ga'], ['Tennessee', 'towns-tn'], ['Listings', 'listings'], ['FAQ', 'faq']]} />
+      </PageHero>
       <TownFinder geo={geo} />
       {ORDER.map((st) => (
         <Section key={st} id={`towns-${st.toLowerCase()}`} tone={st === 'NC' ? 'cream' : 'card'} eyebrow={st === 'NC' ? 'WHERE MATT WORKS' : 'REFERRAL PARTNERS'} title={ST_NAME[st]}>
@@ -36,6 +40,17 @@ export default function TownsPage() {
         </Section>
       ))}
       <Listings />
+      <Section id="faq" eyebrow="QUESTIONS" title="Choosing a town">
+        <Faq
+          items={[
+            { q: 'Which towns are closest to Atlanta?', a: 'Ellijay and Blue Ridge are the shortest drives, then Blairsville and the Copper Basin towns. Murphy is about two hours from north Atlanta, depending on traffic.' },
+            { q: 'Where is the hospital and big shopping?', a: 'Murphy has the county hospital and the most shopping on the NC side. Blairsville, Blue Ridge and Ellijay cover North Georgia.' },
+            { q: 'What is winter like?', a: 'Mostly mild in the valleys, with a few snow and ice days each year. Steep, shaded and unpaved roads are where winter matters, so check the road before you buy up high.' },
+            { q: 'Can Matt help me in Georgia or Tennessee?', a: 'Matt is licensed in North Carolina. For Georgia and Tennessee he connects you with a trusted local agent and stays in touch through the search.' },
+          ]}
+        />
+      </Section>
+      <CtaBand title="Not sure where to start?" text="Tell Matt how you want to live, and he will suggest two or three towns worth a drive." primary={['Contact Matt', '/contact/']} secondary={['Buying guide', '/buy/']} />
     </main>
   );
 }

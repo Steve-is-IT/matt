@@ -7,6 +7,8 @@ import { PageHero } from '../../../components/PageHero';
 import { Listings } from '../../../components/Listings';
 import { Section, Cards, CtaBand, Note } from '../../../components/Blocks';
 import { PhotoSlot } from '../../../components/Ph';
+import { LeadForm } from '../../../components/LeadForm';
+import { NAME_FIELDS } from '../../../lib/leadFields';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -35,7 +37,32 @@ export default async function TownPage({ params }: Params) {
 
   return (
     <main>
-      <PageHero eyebrow={`${town.county.toUpperCase()} · ${ST_NAME[town.st].toUpperCase()}`} title={`${town.name}, ${town.st}`} lede={g.intro}>
+      <PageHero
+        eyebrow={`${town.county.toUpperCase()} · ${ST_NAME[town.st].toUpperCase()}`}
+        title={`${town.name}, ${town.st}`}
+        lede={g.intro}
+        aside={
+          nc ? (
+            <LeadForm
+              heading={`New listings in ${town.name}`}
+              text="Get homes and land here by email as soon as they hit the market."
+              source={`website-town-${slug}`}
+              submit="Start my alerts"
+              fields={[...NAME_FIELDS, { name: 'type', label: 'Looking for', type: 'select', options: ['Anything', 'Home', 'Cabin', 'Lakefront', 'Land'] }]}
+            />
+          ) : (
+            <LeadForm
+              tone="dark"
+              heading={`Looking in ${town.name}?`}
+              text={REFERRAL[town.st as 'GA' | 'TN']}
+              source={`website-town-${slug}`}
+              submit="Ask for an introduction"
+              done="Thanks. Matt will be in touch today with an introduction."
+              fields={[...NAME_FIELDS, { name: 'message', label: 'What are you looking for?', type: 'textarea', rows: 2 }]}
+            />
+          )
+        }
+      >
         <dl className="townstats">
           <div><dt>ELEVATION</dt><dd>{town.elev} ft</dd></div>
           <div><dt>TO ATLANTA</dt><dd>{town.atl}</dd></div>
@@ -43,20 +70,22 @@ export default async function TownPage({ params }: Params) {
         </dl>
       </PageHero>
 
-      {!nc && (
-        <div className="referral" role="note">
-          <span className="eyebrow eyebrow--orange">{ST_NAME[town.st].toUpperCase()} REFERRAL</span>
-          <p>{REFERRAL[town.st as 'GA' | 'TN']}</p>
-          <Link className="btn btn--orange" href="/contact/">Ask Matt for an introduction</Link>
-        </div>
-      )}
 
       <Section eyebrow="WHAT'S HERE" title={`Getting to know ${town.name}`}>
         <div className="townphoto"><PhotoSlot label={`${town.name}: downtown, the water, or the view from a nearby ridge`} /></div>
         <Cards items={g.highlights} />
       </Section>
 
-      <Section tone="card" eyebrow="LIVING HERE" title="Homes and land">
+      <Section tone="card" eyebrow="MARKET SNAPSHOT" title={`${town.name} real estate at a glance`} intro="Updated from MLS data once the listings feed is connected.">
+        <dl className="facts facts--4">
+          <div><dt>MEDIAN SALE PRICE</dt><dd><mark className="ph">[$—]</mark></dd></div>
+          <div><dt>HOMES FOR SALE</dt><dd><mark className="ph">[#]</mark></dd></div>
+          <div><dt>AVG. DAYS ON MARKET</dt><dd><mark className="ph">[#]</mark></dd></div>
+          <div><dt>PRICE PER SQ FT</dt><dd><mark className="ph">[$—]</mark></dd></div>
+        </dl>
+      </Section>
+
+      <Section eyebrow="LIVING HERE" title="Homes and land">
         <p className="sect__body">{g.livingHere}</p>
         <ul className="tags">{g.goodFor.map((x) => <li key={x}>{x}</li>)}</ul>
         <Note>Drive times are approximate. Matt can tell you what a given road is like in January.</Note>
