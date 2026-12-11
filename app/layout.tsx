@@ -1,0 +1,22 @@
+import type { Metadata, Viewport } from 'next';
+import { Schibsted_Grotesk, Geist_Mono } from 'next/font/google';
+import './globals.css';
+
+const sans = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800', '900'], variable: '--font-sans', display: 'swap' });
+const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+
+export const metadata: Metadata = {
+  title: 'Matt Nicholson | RE/MAX Mountain Properties | Murphy, NC Real Estate',
+  description:
+    'Mountain homes, cabins, lake houses and land in Western North Carolina (Cherokee, Clay and Graham counties), with North Georgia and East Tennessee next door. Matt Nicholson, The Poltrock Team at RE/MAX Mountain Properties.',
+};
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1F2A1C' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}

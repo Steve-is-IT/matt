@@ -1,0 +1,202 @@
+'use client';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { listings as provider, type Listing, type ListingQuery, type ListingCat, type SortKey } from '../lib/listings';
+import { FEATURED_IDS } from '../lib/listings/sample';
+import { PRICE_BANDS, factsLine, fmtPrice } from '../lib/listings/search';
+import { onListingSearch, askMatt } from '../lib/listings/bus';
+import { SITE, PH } from '../lib/site';
+import { Ph, PhotoSlot } from './Ph';
+import { ListingDetail } from './ListingDetail';
+
+type Cat = 'all' | ListingCat;
+const TABS: [Cat, string][] = [['all', 'All'], ['lake', 'Lakefront'], ['land', 'Land'], ['cabin', 'Cabins'], ['home', 'Homes']];
+const SORTS: [SortKey, string][] = [['featured', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['acres-desc', 'Most acreage']];
+const PAGE = 6;
+
+const isEmpty = (q: ListingQuery) =>
+  !q.text && (!q.cat || q.cat === 'all') && q.minPrice == null && q.maxPrice == null && !q.minAcres && !q.minBeds && !q.feature && !q.town;
+
+function describe(q: ListingQuery) {
+  const bits: string[] = [];
+  if (q.text) bits.push(`“${q.text}”`);
+  if (q.town) bits.push(q.town);
+  if (q.feature === 'views') bits.push('mountain views');
+  if (q.feature === 'lakefront') bits.push('lakefront');
+  if (q.minAcres) bits.push(`${q.minAcres}+ acres`);
+  if (q.minBeds) bits.push(`${q.minBeds}+ beds`);
+  const band = PRICE_BANDS.find((b) => b.min === q.minPrice && b.max === q.maxPrice && (b.min != null || b.max != null));
+  if (band) bits.push(band.label);
+  return bits.join(' · ');
+}
+
+export function Listings() {
+  const [q, setQ] = useState<ListingQuery>({ cat: 'all', sort: 'featured' });
+  const [text, setText] = useState('');
+  const [results, setResults] = useState<Listing[] | null>(null);
+  const [all, setAll] = useState<Listing[]>([]);
+  const [shown, setShown] = useState(PAGE);
+  const [open, setOpen] = useState<Listing | null>(null);
+  const [err, setErr] = useState(false);
+  const seq = useRef(0);
+
+  const searching = !isEmpty(q);
+
+  // Run the query against the provider (sample data now, Lofty later).
+  useEffect(() => {
+    const n = ++seq.current;
+    setErr(false);
+    provider
+      .search(q)
+      .then((r) => { if (n === seq.current) { setResults(r); setShown(PAGE); } })
+      .catch(() => { if (n === seq.current) { setErr(true); setResults([]); } });
+  }, [q]);
+  useEffect(() => { provider.search({}).then(setAll).catch(() => {}); }, []);
+
+  // External triggers: hero search, chips, Town Finder, "What's here" cards.
+  useEffect(() => onListingSearch((next) => { setText(next.text ?? ''); setQ({ cat: 'all', sort: 'featured', ...next }); }), []);
+
+  // #listings-<cat> (callouts) and #listing-<id> (shareable detail links).
+  const openFromHash = useCallback(async () => {
+    const h = window.location.hash;
+    const cat = /^#listings-(all|lake|land|cabin|home)$/.exec(h);
+    if (cat) { setQ({ cat: cat[1] as Cat, sort: 'featured' }); setText(''); document.getElementById('listings')?.scrollIntoView(); }
+    const one = /^#listing-([\w-]+)$/.exec(h);
+    if (one) { const l = await provider.get(one[1]); if (l) setOpen(l); }
+  }, []);
+  useEffect(() => {
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, [openFromHash]);
+
+  const list = useMemo(() => {
+    if (!results) return [];
+    if (searching) return results;
+    // Default view = the design's three featured cards.
+    const featured = FEATURED_IDS.map((id) => results.find((l) => l.id === id)).filter(Boolean) as Listing[];
+    return featured.length ? featured : results.slice(0, 3);
+  }, [results, searching]);
+  const visible = searching ? list.slice(0, shown) : list;
+  const counts = useMemo(() => Object.fromEntries(TABS.map(([k]) => [k, k === 'all' ? all.length : all.filter((l) => l.cat === k).length])), [all]);
+
+  const band = PRICE_BANDS.findIndex((b) => b.min === q.minPrice && b.max === q.maxPrice);
+  const set = (patch: Partial<ListingQuery>) => setQ((p) => ({ ...p, ...patch }));
+  const submitText = (e: React.FormEvent) => { e.preventDefault(); set({ text: text.trim() || undefined, town: undefined }); };
+  const clear = () => { setText(''); setQ({ cat: 'all', sort: 'featured' }); };
+
+  const openListing = (l: Listing) => {
+    setOpen(l);
+    history.replaceState(null, '', `#listing-${l.id}`);
+  };
+  const close = () => {
+    setOpen(null);
+    history.replaceState(null, '', '#listings');
+  };
+
+  return (
+    <section className="listings" id="listings" aria-labelledby="listings-h">
+      <div className="listings__head">
+        <div className="listings__title">
+          <span className="eyebrow eyebrow--orange">{searching ? 'SEARCH' : 'FEATURED'}</span>
+          <h2 id="listings-h">Homes and land for sale</h2>
+        </div>
+        <div className="pilltabs" role="tablist" aria-label="Filter listings">
+          {TABS.map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={k === (q.cat ?? 'all')} className={k === (q.cat ?? 'all') ? 'is-on' : ''} onClick={() => set({ cat: k })}>
+              {label}
+              {all.length > 0 && <span className="pilltabs__n">{counts[k]}</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <form className="lsearch" onSubmit={submitText} role="search" aria-label="Search listings">
+        <label className="sr-only" htmlFor="ls-text">Town, lake, ZIP or keyword</label>
+        <input id="ls-text" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Town, lake, ZIP or keyword" />
+        <label className="sr-only" htmlFor="ls-price">Price</label>
+        <select id="ls-price" value={band < 0 ? 0 : band} onChange={(e) => { const b = PRICE_BANDS[+e.target.value]; set({ minPrice: b.min, maxPrice: b.max }); }}>
+          {PRICE_BANDS.map((b, i) => <option key={b.label} value={i}>{b.label}</option>)}
+        </select>
+        <label className="sr-only" htmlFor="ls-beds">Bedrooms</label>
+        <select id="ls-beds" value={q.minBeds ?? 0} onChange={(e) => set({ minBeds: +e.target.value || undefined })}>
+          <option value={0}>Any beds</option>
+          {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}+ beds</option>)}
+        </select>
+        <label className="sr-only" htmlFor="ls-acres">Acreage</label>
+        <select id="ls-acres" value={q.minAcres ?? 0} onChange={(e) => set({ minAcres: +e.target.value || undefined })}>
+          <option value={0}>Any acreage</option>
+          {[1, 5, 10, 20].map((n) => <option key={n} value={n}>{n}+ acres</option>)}
+        </select>
+        <label className="sr-only" htmlFor="ls-sort">Sort</label>
+        <select id="ls-sort" value={q.sort ?? 'featured'} onChange={(e) => set({ sort: e.target.value as SortKey })}>
+          {SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+        <button type="submit">Search</button>
+      </form>
+
+      <div className="lstatus" role="status" aria-live="polite">
+        {provider.isSample && <span className="sample-note">SAMPLE LISTINGS · Live listings will come from the team&rsquo;s Lofty IDX feed.</span>}
+        {searching && results && (
+          <span className="lstatus__count">
+            {list.length} {list.length === 1 ? 'match' : 'matches'}{describe(q) ? ` for ${describe(q)}` : ''}
+            <button type="button" onClick={clear}>Clear</button>
+          </span>
+        )}
+      </div>
+
+      {err && <p className="lempty">Listings couldn&rsquo;t load right now. Please try again, or ask Matt directly.</p>}
+      {!err && results && list.length === 0 && (
+        <div className="lempty">
+          <p>Nothing matches that yet. New listings come up every week, and plenty sell before they&rsquo;re online.</p>
+          <div className="lempty__ctas">
+            <button type="button" onClick={clear}>Show all listings</button>
+            <button type="button" className="lempty__ask" onClick={() => askMatt(`I'm looking for: ${describe(q) || 'something specific'}. Can you let me know when something comes up?`)}>Ask Matt to watch for it</button>
+          </div>
+        </div>
+      )}
+
+      <div className="listings__grid">
+        {visible.map((l) => (
+          <article key={l.id} className="listing" onClick={() => openListing(l)}>
+            <div className="listing__img">
+              {l.photos[0] ? <img src={l.photos[0]} alt="" /> : <PhotoSlot label={l.photoHint} />}
+              <span className="listing__tag">{l.tag}</span>
+              {l.sample && <span className="listing__sample">SAMPLE</span>}
+            </div>
+            <div className="listing__body">
+              <span className="listing__price">{fmtPrice(l.price)}</span>
+              <h3 className="listing__title">
+                <a href={`#listing-${l.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); openListing(l); }}>{l.title}</a>
+              </h3>
+              <span className="listing__loc">{l.town}, {l.state} · {l.county}</span>
+              <span className="listing__facts">{factsLine(l)}</span>
+              <span className="listing__meta">{l.meta.join(' · ')}</span>
+              <span className="listing__courtesy">
+                LISTING COURTESY OF <Ph value={l.listingFirm ?? SITE.listingFirm} label={PH.listingFirm} />
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {searching && list.length > shown && (
+        <button type="button" className="lmore" onClick={() => setShown((s) => s + PAGE)}>
+          Show {Math.min(PAGE, list.length - shown)} more
+        </button>
+      )}
+
+      <div className="listings__foot">
+        <span>Get new listings by email as soon as they hit the market.</span>
+        {SITE.idx.searchPageUrl ? (
+          <a href={SITE.idx.searchPageUrl}>Search all homes →</a>
+        ) : (
+          <a href="#listings" onClick={(e) => { e.preventDefault(); setText(''); setQ({ cat: 'all', sort: 'price-asc', minPrice: 0 }); }}>
+            Search all homes →
+          </a>
+        )}
+      </div>
+
+      {open && <ListingDetail listing={open} onClose={close} />}
+    </section>
+  );
+}
