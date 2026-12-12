@@ -46,7 +46,7 @@ function makeMap(ext: Ext) {
   const us = JSON.parse(readFileSync(file, 'utf8')) as Topology<{ counties: GeometryCollection<{ name: string }>; states: GeometryCollection }>;
   const W = MAP_W, H = MAP_H;
   const proj = geoMercator().fitExtent([[0, 0], [W, H]], { type: 'MultiPoint', coordinates: ext });
-  const gp = geoPath(proj);
+  const gp = geoPath(proj).digits(1);
   const r1 = (n: number) => +n.toFixed(1);
   const ok = (id: string) => ['13', '37', '47', '45'].includes(id.slice(0, 2));
   const all = feature(us, us.objects.counties).features;
@@ -64,8 +64,11 @@ function makeMap(ext: Ext) {
     .filter((f) => LBL.includes(String(f.id).slice(0, 2) + '-' + f.properties!.name))
     .map((f) => { const c = gp.centroid(f); return { x: r1(c[0]), y: r1(c[1]), name: f.properties!.name.toUpperCase() + ' CO.' }; })
     .filter((l) => l.x > 40 && l.x < W - 40 && l.y > 30 && l.y < H - 40);
-  const cmesh = gp(mesh(us, us.objects.counties, (a, b) => a !== b && ok(String(a.id)) && String(a.id).slice(0, 2) === String(b.id).slice(0, 2))) ?? '';
-  const smesh = gp(mesh(us, us.objects.states, (a, b) => a !== b)) ?? '';
+  // Only borders between counties that are on screen: a mesh of the whole country is ~50 KB of path data.
+  const vis = new Set(feats.map((f) => String(f.id)));
+  const both = (a: { id?: string | number }, b: { id?: string | number }) => a !== b && vis.has(String(a.id)) && vis.has(String(b.id));
+  const cmesh = gp(mesh(us, us.objects.counties, (a, b) => both(a, b) && String(a.id).slice(0, 2) === String(b.id).slice(0, 2))) ?? '';
+  const smesh = gp(mesh(us, us.objects.counties, (a, b) => both(a, b) && String(a.id).slice(0, 2) !== String(b.id).slice(0, 2))) ?? '';
   const m = proj([-84.034, 35.087])!;
   const rpx = (mi: number) => Math.abs(proj([-84.034, 35.087 + mi / 69])![1] - m[1]);
   const rings = [15, 30].map((mi) => ({ cx: r1(m[0]), cy: r1(m[1]), r: r1(rpx(mi)), lx: r1(m[0] - rpx(mi) * 0.707), ly: r1(m[1] - rpx(mi) * 0.707), label: mi + ' MI' }));

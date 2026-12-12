@@ -40,7 +40,7 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
           <circle cx="990" cy="350" r="170" fill="#E9A866" opacity=".12" />
           <circle cx="990" cy="350" r="96" fill="#E3A35C" />
         </g>
-        <circle className="hero__sun--m" cx="760" cy="380" r="110" fill="#E3A35C" />
+        <circle className="hero__sun--m" cx="800" cy="455" r="100" fill="#E3A35C" />
         {ridges.map((r, i) => (
           <path key={i} d={r.d} fill={r.fill} />
         ))}

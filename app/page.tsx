@@ -1,6 +1,5 @@
 import { buildMap } from '../lib/geo';
 import { RIDGES } from '../lib/scene';
-import { sceneSvgInner } from '../lib/sceneSvg';
 import { Hero } from '../components/Hero';
 import { TownFinder } from '../components/TownFinder';
 import { WhatsHere } from '../components/WhatsHere';
@@ -15,7 +14,7 @@ export default function HomePage() {
       <main>
         <Hero ridges={RIDGES} />
         <TownFinder geo={geo} />
-        <WhatsHere desktopSvg={sceneSvgInner('d-')} mobileSvg={sceneSvgInner('m-')} />
+        <WhatsHere />
         <Listings />
         <CompareStates />
         <AboutContact />

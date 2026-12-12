@@ -6,7 +6,7 @@ export function FirmBar() {
   return (
     <div className="firmbar">
       <span>
-        RE/MAX MOUNTAIN PROPERTIES · THE POLTROCK TEAM · <Ph value={SITE.firmPhone} label={PH.firmPhone} />
+        RE/MAX MOUNTAIN PROPERTIES · <span className="firmbar__team">THE POLTROCK TEAM · </span><Ph value={SITE.firmPhone} label={PH.firmPhone} />
       </span>
       <span>
         MATT NICHOLSON · <Ph value={SITE.agentPhone} label={PH.agentPhone} /> · NC LIC. <Ph value={SITE.ncLicense} label={PH.ncLicense} />

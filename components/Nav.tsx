@@ -7,7 +7,7 @@ import { NAV } from '../lib/nav';
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Matt Nicholson, RE/MAX Mountain Properties, home">
+    <Link href="/" className="brand">
       <span className="brand__name">Matt Nicholson</span>
       <span className="brand__rule" aria-hidden="true" />
       <span className="brand__firm">RE/MAX Mountain Properties</span>

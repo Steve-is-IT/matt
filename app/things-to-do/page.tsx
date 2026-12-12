@@ -35,7 +35,7 @@ export default function ThingsToDoPage() {
             {picks.map((p, i) => (
               <li key={p.id} className="tpick">
                 {p.photo && <div className="tpick__img"><img src={asset(p.photo)} alt="" loading="lazy" /></div>}
-                <span className="tpick__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="tpick__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="tpick__cat" style={{ color: placeColor(p) }}>{CAT[p.cats[0]].label.toUpperCase()}</span>
                 <h3>{p.name}</h3>
                 <p className="tpick__where">{p.town ? `${p.town}, ${p.state}` : p.state}</p>

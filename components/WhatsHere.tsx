@@ -4,13 +4,15 @@ import { asset } from '../lib/asset';
 import { PhotoSlot } from './Ph';
 
 const CARD_W = 280;
+/** Part of the 1280×1300 scene shown on phones: trims the empty sky and the edges so the houses read bigger. */
+const VB = { x: 110, y: 90, w: 1060, h: 1060 };
 
 /**
  * "What's here": illustrated ridge-to-lake scene with the approved Card callouts.
  * Desktop (≥1000px) scales the 1280×1300 stage with the viewport via container units;
  * smaller screens get the cropped scene and a list, per the mobile frame.
  */
-export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobileSvg: string }) {
+export function WhatsHere() {
   const leaders = SPOTS.map((s) => {
     const ax = s.side === 'r' ? s.bx - 6 : s.bx + CARD_W + 6;
     const ay = s.by + 44;
@@ -21,7 +23,7 @@ export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobil
     <section id="whats-here" className="whats" aria-labelledby="whats-h">
       {/* Desktop */}
       <div className="whats__stage">
-        <svg className="whats__art" viewBox="0 0 1280 1300" aria-hidden="true" dangerouslySetInnerHTML={{ __html: desktopSvg }} />
+        <img className="whats__art" src={asset('/whats-scene.svg')} alt="" width={1280} height={1300} loading="lazy" decoding="async" />
         <div className="whats__intro">
           <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
           <h2 id="whats-h">From the ridgetops down to the water.</h2>
@@ -51,26 +53,51 @@ export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobil
         ))}
       </div>
 
-      {/* Mobile / tablet */}
+      {/* Phones and tablets: the whole scene with numbered pins, then the four callouts as swipeable cards */}
       <div className="whats__mobile">
-        <div className="whats__crop">
-          <svg viewBox="420 300 860 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mobileSvg }} />
-          <div className="whats__mintro">
-            <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
-            <h2>From the ridgetops down to the water.</h2>
-          </div>
+        <div className="whats__mintro">
+          <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
+          <h2>From the ridgetops down to the water.</h2>
+          <p>Long views, open land, cabins in the woods and four TVA lakes, all within an easy drive of Murphy.</p>
         </div>
-        <div className="whats__list">
+        <div className="whats__scene">
+          <div className="whats__sceneart">
+          <img
+              src={asset('/whats-scene.svg')}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              style={{ width: `${(1280 / VB.w) * 100}%`, left: `${(-VB.x / VB.w) * 100}%`, top: `${(-VB.y / VB.h) * 100}%` }}
+            />
           {SPOTS.map((s, i) => (
-            <a key={s.title} href={s.href} className="offer">
-              <span>
-                <span className="offer__n">0{i + 1}</span>
-                <span className="offer__t">{s.title}</span>
-              </span>
-              <span className="offer__a" aria-hidden="true">→</span>
+            <a
+              key={s.title + '-pin'}
+              href={`#whats-card-${i + 1}`}
+              className="whats__pin"
+              aria-label={s.title}
+              style={{ left: (((s.x - VB.x) / VB.w) * 100).toFixed(2) + '%', top: (((s.y - VB.y) / VB.h) * 100).toFixed(2) + '%' }}
+            >
+              {i + 1}
             </a>
           ))}
-          {first && (
+          </div>
+        </div>
+        <div className="whats__cards" role="list">
+          {SPOTS.map((s, i) => (
+            <a key={s.title} id={`whats-card-${i + 1}`} href={s.href} className="mcallout" role="listitem">
+              <span className="mcallout__top"><span className="mcallout__n">{i + 1}</span><span className="mcallout__label">{s.label}</span></span>
+              <span className="mcallout__title">{s.title}</span>
+              <span className="mcallout__desc">{s.desc}</span>
+              <span className="callout__foot mcallout__foot">
+                <span>{s.link}</span>
+                <span className="callout__arrow mcallout__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <p className="whats__swipe" aria-hidden="true">Swipe for more →</p>
+        {first && (
+          <div className="whats__list">
             <a href={`#listing-${first.id}`} className="mini-listing">
               <div className="mini-listing__img">{first.photos[0] ? <img src={asset(first.photos[0])} alt="" loading="lazy" /> : <PhotoSlot label={first.photoHint} />}</div>
               <div className="mini-listing__body">
@@ -79,8 +106,8 @@ export function WhatsHere({ desktopSvg, mobileSvg }: { desktopSvg: string; mobil
                 <span className="mini-listing__loc">{[`${first.town}, ${first.state}`, first.beds && `${first.beds} bd`, first.baths && `${first.baths} ba`, !first.beds && `${first.acres} ac`].filter(Boolean).join(' · ')}</span>
               </div>
             </a>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -10,6 +10,8 @@ const MAP_W = 640, MAP_H = 560;
 const PX = (v: number) => ((v / MAP_W) * 100).toFixed(2) + '%';
 const PY = (v: number) => ((v / MAP_H) * 100).toFixed(2) + '%';
 const STATES: StateKey[] = ['NC', 'GA', 'TN'];
+/** Labels that crowd their neighbours on phones; their dots stay tappable and the panel names them. */
+const MINOR = ['Ducktown', 'McCaysville', 'Young Harris', 'Marble'];
 
 export function TownFinder({ geo }: { geo: MapGeo }) {
   const [hov, setHov] = useState('Murphy');
@@ -68,7 +70,7 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
                 const on = t.name === hov;
                 return (
                   <g key={g.name} className="map__town" opacity={t.st !== mapSt ? 0.35 : 1} onMouseEnter={() => pick(t.name)} onClick={() => pick(t.name)}>
-                    <circle cx={g.x} cy={g.y} r="14" fill="transparent" />
+                    <circle cx={g.x} cy={g.y} r="22" fill="transparent" />
                     <circle cx={g.x} cy={g.y} r="18" fill="#D9894A" fillOpacity={on ? 0.25 : 0} className="map__halo" />
                     <circle cx={g.x} cy={g.y} r="5.5" fill={on ? '#D9894A' : '#F1EBDF'} stroke="#1A2316" strokeWidth="2" className="map__dot" />
                   </g>
@@ -112,7 +114,7 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
                 <button
                   key={g.name}
                   type="button"
-                  className="map__townlbl"
+                  className={`map__townlbl ${MINOR.includes(t.name) ? 'map__townlbl--minor' : ''}`}
                   aria-pressed={on}
                   onMouseEnter={() => pick(t.name)}
                   onFocus={() => pick(t.name)}

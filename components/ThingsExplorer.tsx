@@ -10,6 +10,9 @@ const PX = (v: number) => ((v / MAP_W) * 100).toFixed(2) + '%';
 const PY = (v: number) => ((v / MAP_H) * 100).toFixed(2) + '%';
 const STATES: StateKey[] = ['NC', 'GA', 'TN'];
 const EVT = 'ttd:filter';
+const PAGE = 12;
+/** Town labels that crowd their neighbours on small maps. */
+const MINOR = ['Ducktown', 'McCaysville', 'Young Harris', 'Marble', 'Brasstown', 'Andrews'];
 
 /** Header tiles: each one sets a group of categories in the explorer below and scrolls to it. */
 export function ThingsGroups() {
@@ -46,6 +49,7 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
   const [cats, setCats] = useState<CatKey[]>([]);
   const [active, setActive] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
+  const [limit, setLimit] = useState(PAGE);
   const listRef = useRef<HTMLDivElement>(null);
   const xy = useMemo(() => Object.fromEntries(pts.map((p) => [p.id, p])), [pts]);
 
@@ -58,9 +62,22 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
     if (c?.length) setCats(c);
     const s = sp.get('state')?.toUpperCase();
     if (s && (STATES as string[]).includes(s)) setSt(s as StateKey);
-    const on = (e: Event) => { setCats((e as CustomEvent<{ cats: CatKey[] }>).detail.cats); setArea(''); setSt('all'); setQ(''); };
+    const on = (e: Event) => { setCats((e as CustomEvent<{ cats: CatKey[] }>).detail.cats); setArea(''); setSt('all'); setQ(''); setLimit(PAGE); };
+    // "On the map" links (#p-<id>) from the picks and seasons: show everything, then jump to the card.
+    const onHash = () => {
+      const id = window.location.hash.startsWith('#p-') ? window.location.hash.slice(3) : '';
+      if (!PLACES.some((p) => p.id === id)) return;
+      setCats([]); setArea(''); setSt('all'); setQ(''); setLimit(PLACES.length);
+      window.setTimeout(() => {
+        document.getElementById(`p-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setActive(id); setFlash(id);
+        window.setTimeout(() => setFlash((f) => (f === id ? null : f)), 1600);
+      }, 60);
+    };
+    onHash();
     window.addEventListener(EVT, on);
-    return () => window.removeEventListener(EVT, on);
+    window.addEventListener('hashchange', onHash);
+    return () => { window.removeEventListener(EVT, on); window.removeEventListener('hashchange', onHash); };
   }, []);
 
   const needle = q.trim().toLowerCase();
@@ -78,10 +95,14 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
   const toggle = (k: CatKey) => setCats((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
   const activePlace = active ? PLACES.find((p) => p.id === active) : undefined;
 
+  useEffect(() => setLimit((l) => (l === PLACES.length ? l : PAGE)), [q, st, area, cats]);
+
   const goTo = (id: string) => {
+    const idx = shown.findIndex((p) => p.id === id);
+    if (idx >= limit) setLimit(idx + 1);
     setActive(id);
     setFlash(id);
-    document.getElementById(`p-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => document.getElementById(`p-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
     window.setTimeout(() => setFlash((f) => (f === id ? null : f)), 1600);
   };
 
@@ -158,11 +179,16 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
                     <g
                       key={p.id}
                       className={`tdot ${on ? '' : 'tdot--off'}`}
+                      role={on ? 'button' : undefined}
+                      tabIndex={on ? 0 : -1}
+                      aria-label={on ? `${p.name}, ${p.town || p.state}` : undefined}
+                      onFocus={() => on && setActive(p.id)}
+                      onKeyDown={(e) => { if (on && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goTo(p.id); } }}
                       onMouseEnter={() => on && setActive(p.id)}
                       onMouseLeave={() => setActive((a) => (a === p.id ? null : a))}
                       onClick={() => on && goTo(p.id)}
                     >
-                      <circle cx={x} cy={y} r="11" fill="transparent" />
+                      <circle cx={x} cy={y} r="20" fill="transparent" />
                       {hot && <circle cx={x} cy={y} r="15" fill={placeColor(p)} fillOpacity=".28" />}
                       <circle cx={x} cy={y} r={hot ? 7 : p.featured ? 6 : 5} fill={placeColor(p)} stroke="#1A2316" strokeWidth="2" />
                       {p.featured && <circle cx={x} cy={y} r="1.8" fill="#1A2316" />}
@@ -177,7 +203,7 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
                 <span key={s.name} className="map__state" style={{ left: PX(s.x), top: PY(s.y), color: s.fill, opacity: s.o * 0.8, ['--fs' as string]: s.size }}>{s.name}</span>
               ))}
               {geo.towns.map((t) => (
-                <span key={t.name} className="ttd__town" style={{ left: PX(t.x + 5), top: PY(t.y) }}>{t.name}</span>
+                <span key={t.name} className={`ttd__town ${MINOR.includes(t.name) ? 'ttd__town--minor' : ''}`} style={{ left: PX(t.x + 5), top: PY(t.y) }}>{t.name}</span>
               ))}
               {activePlace && xy[activePlace.id] && (
                 <span className="ttd__tip" style={{ left: PX(xy[activePlace.id].x), top: PY(xy[activePlace.id].y - 16) }}>
@@ -199,7 +225,7 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
           </div>
           {shown.length ? (
             <div className="tcards">
-              {shown.map((p) => (
+              {shown.slice(0, limit).map((p) => (
                 <article
                   key={p.id}
                   id={`p-${p.id}`}
@@ -223,7 +249,13 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
                 </article>
               ))}
             </div>
-          ) : (
+          ) : null}
+          {shown.length > limit && (
+            <button type="button" className="btn btn--line ttd__more" onClick={() => setLimit(shown.length)}>
+              Show all {shown.length} places
+            </button>
+          )}
+          {shown.length ? null : (
             <div className="ttd__empty">
               <p>Nothing matches those filters yet.</p>
               <button type="button" className="btn btn--line" onClick={reset}>Show everything</button>
