@@ -163,8 +163,8 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
               {town.st === 'NC' ? '\u00a0' : `${ST_NAME[town.st]} buyers: I\u2019ll connect you with a ${ST_NAME[town.st]} agent I trust.`}
             </span>
             <div className="townpanel__ctas">
-              <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch(town.st === 'NC' ? { town: town.name } : { text: town.name }); }}>Homes in {town.name}</a>
-              <Link className="btn btn--ghost" href={`/things-to-do/?area=${areaKey(town.county, town.st)}`}>Things to do nearby →</Link>
+              <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch(town.st === 'NC' ? { town: town.name } : { text: town.name }); }}>Homes for sale in {town.name}</a>
+              <Link className="btn btn--ghost" href={`/things-to-do/?area=${areaKey(town.county, town.st)}`}>Things to do in {town.name} →</Link>
             </div>
           </div>
         </article>

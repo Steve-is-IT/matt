@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { COPY, hero } from '../../lib/copy';
 import { ContactForm } from '../../components/ContactForm';
@@ -6,7 +7,7 @@ import { Ph } from '../../components/Ph';
 import { SITE, PH } from '../../lib/site';
 import { Section, Steps, Faq } from '../../components/Blocks';
 
-export const metadata: Metadata = { title: 'Contact Matt' };
+export const metadata: Metadata = pageMeta({ title: 'Contact Matt Nicholson | Murphy, NC Real Estate, RE/MAX Mountain Properties', absoluteTitle: true, description: 'Call, text or message Matt Nicholson about buying or selling a mountain home, cabin, lake house or land in Murphy, NC and nearby North Georgia and East Tennessee. Same-day replies.', path: '/contact/' });
 
 const digits = (s: string | null) => (s ? s.replace(/[^\d+]/g, '') : '');
 
@@ -15,6 +16,7 @@ export default function ContactPage() {
   const office = digits(SITE.firmPhone);
   return (
     <main>
+      <JsonLd data={breadcrumbLd('Contact', '/contact/')} />
       <PageHero
         {...hero(COPY.contact)}
         aside={<ContactForm source="website-contact" listen className="contact contact--card contact--hero" />}

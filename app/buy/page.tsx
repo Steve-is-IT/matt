@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { COPY, hero } from '../../lib/copy';
 import { Listings } from '../../components/Listings';
@@ -9,13 +10,14 @@ import { NAME_FIELDS } from '../../lib/leadFields';
 import { Section, Steps, Checklist, Cards, CtaBand, Note, Faq, Reviews, JumpNav } from '../../components/Blocks';
 import { TOWNS } from '../../lib/data';
 
-export const metadata: Metadata = { title: 'Buy a mountain home' };
+export const metadata: Metadata = pageMeta({ title: 'Homes, Cabins & Land for Sale in Murphy, NC', description: 'Search mountain homes, cabins, lakefront property and land for sale in Murphy, Andrews, Hayesville and Robbinsville, NC, plus North Georgia and East Tennessee. Payment calculator, showings and buyer guides.', path: '/buy/' });
 
 const NC_TOWNS = TOWNS.filter((t) => t.st === 'NC').map((t) => t.name);
 
 export default function BuyPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd('Buy', '/buy/')} />
       <PageHero
         {...hero(COPY.buy)}
         aside={<FeaturedHome />}

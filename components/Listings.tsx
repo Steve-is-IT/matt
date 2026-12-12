@@ -170,7 +170,7 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
         {visible.map((l) => (
           <article key={l.id} className="listing" onClick={() => openListing(l)}>
             <div className="listing__img">
-              {l.photos[0] ? <img src={asset(l.photos[0])} alt="" loading="lazy" /> : <PhotoSlot label={l.photoHint} />}
+              {l.photos[0] ? <img src={asset(l.photos[0])} alt={`${l.title}, ${l.town}, ${l.state}`} loading="lazy" /> : <PhotoSlot label={l.photoHint} />}
               <span className="listing__tag">{l.tag}</span>
               {l.sample && <span className="listing__sample">SAMPLE</span>}
             </div>
@@ -199,10 +199,10 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
       <div className="listings__foot">
         <span>Get new listings by email as soon as they hit the market.</span>
         {SITE.idx.searchPageUrl ? (
-          <a href={SITE.idx.searchPageUrl}>Search all homes →</a>
+          <a href={SITE.idx.searchPageUrl}>Search all homes for sale →</a>
         ) : (
           <a href="#listings" onClick={(e) => { e.preventDefault(); setText(''); setQ({ cat: 'all', sort: 'price-asc', minPrice: 0 }); }}>
-            Search all homes →
+            Search all homes for sale →
           </a>
         )}
       </div>

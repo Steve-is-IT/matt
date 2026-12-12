@@ -23,7 +23,7 @@ export function WhatsHere() {
     <section id="whats-here" className="whats" aria-labelledby="whats-h">
       {/* Desktop */}
       <div className="whats__stage">
-        <img className="whats__art" src={asset('/whats-scene.svg')} alt="" width={1280} height={1300} loading="lazy" decoding="async" />
+        <img className="whats__art" src={asset('/whats-scene.svg')} alt="Illustration of a ridgetop home, a farm, cabins and a lake house near Murphy, NC" width={1280} height={1300} loading="lazy" decoding="async" />
         <div className="whats__intro">
           <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
           <h2 id="whats-h">From the ridgetops down to the water.</h2>
@@ -99,7 +99,7 @@ export function WhatsHere() {
         {first && (
           <div className="whats__list">
             <a href={`#listing-${first.id}`} className="mini-listing">
-              <div className="mini-listing__img">{first.photos[0] ? <img src={asset(first.photos[0])} alt="" loading="lazy" /> : <PhotoSlot label={first.photoHint} />}</div>
+              <div className="mini-listing__img">{first.photos[0] ? <img src={asset(first.photos[0])} alt={`${first.title}, ${first.town}, ${first.state}`} loading="lazy" /> : <PhotoSlot label={first.photoHint} />}</div>
               <div className="mini-listing__body">
                 <span className="mini-listing__price">${first.price.toLocaleString('en-US')}</span>
                 <span className="mini-listing__title">{first.title}</span>

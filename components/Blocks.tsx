@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { JsonLd } from '../lib/seo';
 
 /** Building blocks for the inner pages, in the home page's design language. */
 
@@ -80,8 +81,14 @@ export function Note({ children, tone = 'light' }: { children: React.ReactNode; 
 }
 
 export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.filter((f) => typeof f.a === 'string').map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
   return (
     <div className="faq">
+      <JsonLd data={ld} />
       {items.map((f) => (
         <details key={f.q}>
           <summary>{f.q}</summary>

@@ -145,7 +145,8 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 .stats dt { font: 500 10px var(--monof); color: var(--sage); letter-spacing: 0.06em; }
 .stats dd { margin: 0; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; white-space: nowrap; }
 .townpanel__tn { font-size: 13.5px; line-height: 1.5; color: var(--sand); min-height: 20px; transition: opacity 0.3s ease; }
-.townpanel__ctas { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
+.townpanel__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+.townpanel__ctas .btn { white-space: nowrap; flex: 1 1 auto; }
 .statetabs { display: flex; flex-direction: column; gap: 18px; }
 .statetabs__row { display: flex; gap: 32px; border-bottom: 1px solid #33402a; overflow-x: auto; }
 .statetabs__row button { display: flex; align-items: baseline; gap: 8px; padding: 0 0 12px; margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent; font-weight: 700; font-size: 15px; color: var(--sage); white-space: nowrap; min-height: 44px; align-items: flex-end; }

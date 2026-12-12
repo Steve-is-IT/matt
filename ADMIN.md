@@ -46,6 +46,9 @@ GitHub page and make a new one.
   (the first nine picks show). Add **Best seasons** to list it under A Year at a Glance.
 - **Change wording:** Page wording → pick the page → edit → Save. Keep headlines short.
 - **Contact details:** Site settings.
+- **Going live in Google:** only once the broker has approved the site and the custom
+  domain is connected: Site settings → set **Website address** to the new domain and turn
+  on **Let Google and other search engines list the site**.
 - **Sample listings:** when your real listings are in, Site settings → turn off
   **Show sample listings**, or delete the sample entries.
 

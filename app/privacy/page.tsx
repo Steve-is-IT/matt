@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { SITE } from '../../lib/site';
 
-export const metadata: Metadata = { title: 'Privacy policy' };
+export const metadata: Metadata = pageMeta({ title: 'Privacy Policy', description: 'How Matt Nicholson and RE/MAX Mountain Properties collect and use the information you send through this website.', path: '/privacy/' });
 
 export default function PrivacyPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd('Privacy', '/privacy/')} />
       <PageHero eyebrow="PRIVACY" title="Privacy policy" lede="Last updated December 2026." />
       <article className="prose">
         <p><mark className="ph">[DRAFT: to be reviewed by the broker-in-charge before launch]</mark></p>

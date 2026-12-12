@@ -233,7 +233,7 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
                   onMouseEnter={() => setActive(p.id)}
                   onMouseLeave={() => setActive((a) => (a === p.id ? null : a))}
                 >
-                  {p.photo && <div className="tcard__img"><img src={asset(p.photo)} alt="" loading="lazy" /></div>}
+                  {p.photo && <div className="tcard__img"><img src={asset(p.photo)} alt={`${p.name}, ${p.town}, ${p.state}`} loading="lazy" /></div>}
                   <div className="tcard__top">
                     <span className="tcard__cats"><i style={{ background: placeColor(p) }} aria-hidden="true" />{p.cats.slice(0, 2).map((c) => CAT[c].label).join(' · ').toUpperCase()}</span>
                     {p.featured && <span className="tcard__pick">MATT&rsquo;S PICK</span>}
@@ -243,8 +243,8 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
                   <p className="tcard__blurb">{p.blurb}</p>
                   {p.when && <p className="tcard__when"><span>WHEN</span>{p.when}</p>}
                   <div className="tcard__links">
-                    {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Official site ↗</a>}
-                    <a href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+                    {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Official site<span className="sr-only"> for {p.name}</span> ↗</a>}
+                    <a href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`} target="_blank" rel="noopener noreferrer">Directions<span className="sr-only"> to {p.name}</span> ↗</a>
                   </div>
                 </article>
               ))}

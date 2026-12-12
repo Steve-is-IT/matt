@@ -12,7 +12,7 @@ export async function FeaturedHome({ id = SPOTLIGHT_ID, tag = 'FEATURED HOME' }:
   return (
     <a className="fhome" href={`#listing-${l.id}`}>
       <div className="fhome__img">
-        {l.photos[0] ? <img src={asset(l.photos[0])} alt="" /> : <PhotoSlot label={l.photoHint} />}
+        {l.photos[0] ? <img src={asset(l.photos[0])} alt={`${l.title}, ${l.town}, ${l.state}`} /> : <PhotoSlot label={l.photoHint} />}
         <span className="fhome__tag">{tag}</span>
         {l.sample && <span className="listing__sample">SAMPLE</span>}
       </div>

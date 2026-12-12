@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { COPY, hero, paragraphs } from '../../lib/copy';
 import { asset } from '../../lib/asset';
@@ -9,11 +10,12 @@ import Link from 'next/link';
 import { TOWNS, areaKey } from '../../lib/data';
 import { SITE, PH } from '../../lib/site';
 
-export const metadata: Metadata = { title: 'About Matt' };
+export const metadata: Metadata = pageMeta({ title: 'About Matt Nicholson | Murphy, NC Real Estate Broker, RE/MAX', absoluteTitle: true, description: 'Matt Nicholson is a real estate broker in Murphy, NC with The Poltrock Team at RE/MAX Mountain Properties, helping buyers and sellers across Cherokee, Clay and Graham counties and the tri-state mountains.', path: '/about/' });
 
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd('About', '/about/')} />
       <PageHero
         {...hero(COPY.about)}
         aside={<QuickContact />}
@@ -61,7 +63,7 @@ export default function AboutPage() {
           <div><dt>SERVICE AREA</dt><dd>Cherokee, Clay and Graham counties, NC. Georgia and Tennessee through referral partners.</dd></div>
         </dl>
       </Section>
-      <CtaBand title="Let's talk about what you're looking for." primary={['Contact Matt', '/contact/']} secondary={['See listings', '/buy/']} />
+      <CtaBand title="Let's talk about what you're looking for." primary={['Contact Matt', '/contact/']} secondary={['Browse homes for sale', '/buy/']} />
     </main>
   );
 }

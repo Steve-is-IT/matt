@@ -13,7 +13,7 @@ export function AboutContact() {
           I&rsquo;m Matt Nicholson, a broker on The Poltrock Team at RE/MAX Mountain Properties. I&rsquo;ll pull the plat, walk the property line, and find
           the well head with you, and you&rsquo;ll hear back from me the same day.
         </p>
-        <Link href="/sell/" className="about__sell">Selling? Request a home value →</Link>
+        <Link href="/sell/" className="about__sell">Selling? Get a free home value →</Link>
       </div>
       <ContactForm source="website-home" listen />
     </section>

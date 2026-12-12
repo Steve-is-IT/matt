@@ -244,3 +244,5 @@ collections:
           - { name: defaultListingFirm, label: Default listing firm (courtesy of), widget: string, required: false }
           - { name: taxRatesUpdated, label: Tax rates last checked (date shown on the home page), widget: string, required: false }
           - { name: showSampleListings, label: Show sample listings, widget: boolean, hint: "Turn off once real listings are in." }
+          - { name: siteUrl, label: Website address, widget: string, hint: "Full address without a trailing slash, e.g. https://mattnicholsonhomes.com. Used for search engines and link previews." }
+          - { name: allowSearchEngines, label: "Let Google and other search engines list the site (launch switch)", widget: boolean, default: false, hint: "Leave off until the broker has approved the site and the custom domain is connected." }

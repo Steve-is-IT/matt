@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumbLd, JsonLd, abs } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { COPY, hero } from '../../lib/copy';
 import { buildPlaceMap } from '../../lib/geo';
@@ -7,7 +8,7 @@ import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
 import { CtaBand } from '../../components/Blocks';
 import { asset } from '../../lib/asset';
 
-export const metadata: Metadata = { title: 'Things to do' };
+export const metadata: Metadata = pageMeta({ title: 'Things to Do in Murphy, NC, North Georgia & East Tennessee', description: '52 things to do where NC, GA and TN meet: Hiwassee Lake and Lake Chatuge, Ocoee whitewater, waterfalls, the Cherohala Skyway, Blue Ridge Scenic Railway, festivals and small towns, on one map.', path: '/things-to-do/' });
 
 export default function ThingsToDoPage() {
   const { geo, pts } = buildPlaceMap(PLACES);
@@ -16,6 +17,28 @@ export default function ThingsToDoPage() {
 
   return (
     <main>
+      <JsonLd data={breadcrumbLd('Things to Do', '/things-to-do/')} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Things to do around Murphy, NC, North Georgia and East Tennessee',
+          url: abs('/things-to-do/'),
+          numberOfItems: PLACES.length,
+          itemListElement: PLACES.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'TouristAttraction',
+              name: p.name,
+              description: p.blurb,
+              ...(p.url ? { url: p.url } : {}),
+              geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon },
+              address: { '@type': 'PostalAddress', addressLocality: p.town, addressRegion: p.state, addressCountry: 'US' },
+            },
+          })),
+        }}
+      />
       <PageHero {...hero(COPY.thingsToDo)} aside={<ThingsGroups />}>
         <dl className="tstats">
           <div><dt>PLACES</dt><dd>{PLACES.length}</dd></div>
@@ -34,15 +57,15 @@ export default function ThingsToDoPage() {
           <ol className="tpicks__grid">
             {picks.map((p, i) => (
               <li key={p.id} className="tpick">
-                {p.photo && <div className="tpick__img"><img src={asset(p.photo)} alt="" loading="lazy" /></div>}
+                {p.photo && <div className="tpick__img"><img src={asset(p.photo)} alt={`${p.name}, ${p.town}, ${p.state}`} loading="lazy" /></div>}
                 <span className="tpick__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="tpick__cat" style={{ color: placeColor(p) }}>{CAT[p.cats[0]].label.toUpperCase()}</span>
                 <h3>{p.name}</h3>
                 <p className="tpick__where">{p.town ? `${p.town}, ${p.state}` : p.state}</p>
                 <p>{p.blurb}</p>
                 <div className="tpick__links">
-                  <a href={`#p-${p.id}`}>On the map</a>
-                  {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Official site ↗</a>}
+                  <a href={`#p-${p.id}`}>On the map<span className="sr-only">: {p.name}</span></a>
+                  {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Official site<span className="sr-only"> for {p.name}</span> ↗</a>}
                 </div>
               </li>
             ))}
@@ -83,7 +106,7 @@ export default function ThingsToDoPage() {
         title="Want to live closer to all of this?"
         text="Tell Matt what you like to do on a Saturday, and he will point you to the towns, lakes and roads that fit."
         primary={['Talk to Matt', '/contact/']}
-        secondary={['Browse homes', '/buy/']}
+        secondary={['Browse mountain homes for sale', '/buy/']}
       />
     </main>
   );

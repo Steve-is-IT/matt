@@ -46,10 +46,10 @@ export const RATES = [
 
 /** "What's here" Card callouts. x/y = marker on the building, bx/by = card origin, in the 1280×1300 scene. */
 export const SPOTS = [
-  { x: 800, y: 262, bx: 956, by: 150, side: 'r', label: 'VIEWS, PRIVACY & ELEVATION', title: 'Luxury mountain homes', desc: 'Ridgetop estates with long-range views over the Nantahala and the Valley River.', link: 'See luxury homes', href: '#listings-all' },
-  { x: 212, y: 548, bx: 300, by: 326, side: 'r', label: 'HOMESITES, FARMS & HUNTING LAND', title: 'Land & acreage', desc: 'Well, perc and road access checked before you buy, from small lots to hundreds of acres.', link: 'See land', href: '#listings-land' },
-  { x: 1066, y: 643, bx: 610, by: 540, side: 'l', label: 'GETAWAYS & INCOME PROPERTIES', title: 'Cabins & rentals', desc: 'Weekend cabins and short-term rentals, with county rules explained.', link: 'See cabins', href: '#listings-cabin' },
-  { x: 640, y: 908, bx: 860, by: 1010, side: 'r', label: 'LAKES, RIVERS & CREEKS', title: 'Waterfront homes', desc: 'Hiwassee, Chatuge, Apalachia and Fontana: docks, drawdowns and TVA permits.', link: 'See waterfront homes', href: '#listings-lake' },
+  { x: 800, y: 262, bx: 956, by: 150, side: 'r', label: 'VIEWS, PRIVACY & ELEVATION', title: 'Luxury mountain homes', desc: 'Ridgetop estates with long-range views over the Nantahala and the Valley River.', link: 'Buy luxury mountain homes', href: '#listings-all' },
+  { x: 212, y: 548, bx: 300, by: 326, side: 'r', label: 'HOMESITES, FARMS & HUNTING LAND', title: 'Land & acreage', desc: 'Well, perc and road access checked before you buy, from small lots to hundreds of acres.', link: 'Buy land & acreage', href: '#listings-land' },
+  { x: 1066, y: 643, bx: 610, by: 540, side: 'l', label: 'GETAWAYS & INCOME PROPERTIES', title: 'Cabins & rentals', desc: 'Weekend cabins and short-term rentals, with county rules explained.', link: 'Buy cabins & rentals', href: '#listings-cabin' },
+  { x: 640, y: 908, bx: 860, by: 1010, side: 'r', label: 'LAKES, RIVERS & CREEKS', title: 'Waterfront homes', desc: 'Hiwassee, Chatuge, Apalachia and Fontana: docks, drawdowns and TVA permits.', link: 'Buy lake & waterfront homes', href: '#listings-lake' },
 ] as const;
 
 export const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');

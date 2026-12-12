@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { COPY, hero } from '../../lib/copy';
 import { ContactForm } from '../../components/ContactForm';
@@ -6,11 +7,12 @@ import { NetProceedsCalc } from '../../components/Calculators';
 import { PhotoSlot } from '../../components/Ph';
 import { Section, Steps, Cards, Checklist, CtaBand, Faq, Reviews, JumpNav } from '../../components/Blocks';
 
-export const metadata: Metadata = { title: 'Sell your home or land' };
+export const metadata: Metadata = pageMeta({ title: 'Sell Your Mountain Home or Land in Murphy, NC', description: 'Thinking of selling a mountain home, cabin, lake house or land in Cherokee, Clay or Graham County, NC? Get a free home value, a seller net sheet and a marketing plan built for out-of-town buyers.', path: '/sell/' });
 
 export default function SellPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd('Sell', '/sell/')} />
       <PageHero
         {...hero(COPY.sell)}
         aside={<ContactForm mode="value" source="website-sell" heading="Request a home value" placeholder="Anything I should know? (acreage, updates, timing)" className="contact contact--card contact--hero" />}

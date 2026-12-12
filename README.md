@@ -68,3 +68,14 @@ real listings via Lofty IDX (`SITE.idx`), verified tax rates, lead webhook (`SIT
 The firm bar (firm name + firm phone) must stay on every page. The firm name
 must be the same size or larger than Matt's name. Keep "Listing courtesy of"
 on every IDX listing, and the TCPA consent line under every form.
+
+## Search engines (SEO)
+`lib/seo.tsx` holds page titles and descriptions, canonical URLs, social cards
+(`public/og.jpg`) and structured data: the agent and brokerage on every page,
+breadcrumbs, FAQs and the Things to Do list. `app/sitemap.ts` and `app/robots.ts`
+build `sitemap.xml` and `robots.txt`.
+
+**Launch switch:** in `content/settings.json` (or the admin, Site settings), set
+`siteUrl` to the live domain and turn on `allowSearchEngines`. Until then every page
+is `noindex` and robots.txt blocks crawlers. After launch, submit
+`<siteUrl>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.

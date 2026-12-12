@@ -8,5 +8,7 @@
   "officeHours": "",
   "defaultListingFirm": "",
   "taxRatesUpdated": "",
-  "showSampleListings": true
+  "showSampleListings": true,
+  "siteUrl": "https://steve-is-it.github.io/matt",
+  "allowSearchEngines": false
 }
