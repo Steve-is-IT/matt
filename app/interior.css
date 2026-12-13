@@ -278,3 +278,14 @@
 .aboutpage .closer { padding-top: 170px; padding-bottom: 52px; }
 @media (max-width: 900px) { .aboutduo { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
 @media (max-width: 640px) { .aboutduo { padding: 24px 20px 40px; } .aboutduo .ix h2 { font-size: 30px; } .aboutpage .closer { padding-top: 105px; padding-bottom: 32px; } }
+
+/* Home "What's here" on phones and tablets: picture rows */
+.whats__rows { list-style: none; margin: 0; padding: 8px var(--padx) 32px; }
+.wrow { display: flex; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(241, 235, 223, 0.14); color: var(--cream); text-decoration: none; }
+.wrow__img { position: relative; flex: none; width: 104px; height: 104px; overflow: hidden; border-radius: 14px; background: #1f2a1c; }
+.wrow__img img { position: absolute; max-width: none; height: auto; }
+.wrow__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wrow__label { font: 500 10px var(--monof); letter-spacing: 0.1em; color: var(--sun); }
+.wrow__title { font-size: 19px; letter-spacing: -0.02em; }
+.wrow__desc { font-size: 14px; line-height: 1.4; color: var(--sand); }
+.wrow:hover .wrow__title { color: var(--glow); }
