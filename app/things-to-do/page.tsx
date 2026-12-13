@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd, abs } from '../../lib/seo';
-import { PageHero } from '../../components/PageHero';
-import { COPY, hero } from '../../lib/copy';
+import { PageNav } from '../../components/PageNav';
+import { COPY } from '../../lib/copy';
 import { buildPlaceMap } from '../../lib/geo';
 import { PLACES, CAT, SEASONS, AREAS, placeColor } from '../../lib/places';
 import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
@@ -38,14 +38,18 @@ export default function ThingsToDoPage() {
           })),
         }}
       />
-      <PageHero {...hero(COPY.thingsToDo)} aside={<ThingsGroups />}>
-        <dl className="tstats">
-          <div><dt>PLACES</dt><dd>{PLACES.length}</dd></div>
-          <div><dt>COUNTIES</dt><dd>{AREAS.length}</dd></div>
-          <div><dt>STATES</dt><dd>{states}</dd></div>
-          <div><dt>LAKES</dt><dd>{PLACES.filter((p) => p.cats[0] === 'lakes').length}</dd></div>
-        </dl>
-      </PageHero>
+      <PageNav />
+      <Section id="start" wide h1 eyebrow={COPY.thingsToDo.eyebrow} title={COPY.thingsToDo.title} intro={COPY.thingsToDo.lede}>
+        <div className="tstart">
+          <dl className="tstats">
+            <div><dt>PLACES</dt><dd>{PLACES.length}</dd></div>
+            <div><dt>COUNTIES</dt><dd>{AREAS.length}</dd></div>
+            <div><dt>STATES</dt><dd>{states}</dd></div>
+            <div><dt>LAKES</dt><dd>{PLACES.filter((p) => p.cats[0] === 'lakes').length}</dd></div>
+          </dl>
+          <ThingsGroups />
+        </div>
+      </Section>
 
       {picks.length > 0 && (
         <Section id="picks" eyebrow="DON’T MISS" title="Matt's short list for your first year here.">

@@ -12,15 +12,15 @@ import { RIDGES } from '../lib/scene';
  * - Closer: the one call to action at the bottom of a page, with the contact form.
  */
 
-export function Section({ id, eyebrow, title, intro, wide, dark, children }: {
-  id?: string; eyebrow?: string; title: string; intro?: React.ReactNode; wide?: boolean; dark?: boolean; children?: React.ReactNode;
+export function Section({ id, eyebrow, title, intro, wide, dark, h1, children }: {
+  h1?: boolean; id?: string; eyebrow?: string; title: string; intro?: React.ReactNode; wide?: boolean; dark?: boolean; children?: React.ReactNode;
 }) {
   const hid = id ? `${id}-h` : undefined;
   return (
-    <section className={`ix ${wide ? 'ix--wide' : ''} ${dark ? 'ix--dark' : ''}`} id={id} aria-labelledby={hid}>
+    <section className={`ix ${wide ? 'ix--wide' : ''} ${dark ? 'ix--dark' : ''} ${h1 ? 'ix--top' : ''}`} id={id} aria-labelledby={hid}>
       <div className="ix__head">
         {eyebrow && <span className="ix__eyebrow">{eyebrow}</span>}
-        <h2 id={hid}>{title}</h2>
+        {h1 ? <h1 id={hid}>{title}</h1> : <h2 id={hid}>{title}</h2>}
         {intro && <p className="ix__intro">{intro}</p>}
       </div>
       <div className="ix__body">{children}</div>

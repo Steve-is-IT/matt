@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
-import { PageHero } from '../../components/PageHero';
-import { COPY, hero, paragraphs } from '../../lib/copy';
+import { PageNav } from '../../components/PageNav';
+import { COPY, paragraphs } from '../../lib/copy';
 import { asset } from '../../lib/asset';
 import { PhotoSlot, Ph } from '../../components/Ph';
 import { Section, Rows, Closer } from '../../components/Blocks';
@@ -21,13 +21,14 @@ export default function AboutPage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('About Matt', '/about/')} />
-      <PageHero {...hero(COPY.about)} actions={[['Call or text Matt', '#contact'], ['See homes for sale', '/buy/']]} />
+      <PageNav />
 
       <section className="split about" id="bio" aria-labelledby="bio-h">
         <div className="split__photo">{COPY.about.photo ? <img src={asset(COPY.about.photo)} alt="Matt Nicholson, real estate broker in Murphy, NC" /> : <PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" />}</div>
         <div className="split__copy">
-          <span className="ix__eyebrow">HI, I&rsquo;M MATT</span>
-          <h2 id="bio-h">{COPY.about.bioHeading}</h2>
+          <span className="ix__eyebrow">ABOUT MATT NICHOLSON · REAL ESTATE BROKER, MURPHY, NC</span>
+          <h1 id="bio-h">{COPY.about.bioHeading}</h1>
+          <p className="about__lede">{COPY.about.lede}</p>
           {story.map((t, i) => <p key={i}>{t}</p>)}
           {story.length < 3 && <p><mark className="ph">[MATT&rsquo;S STORY: how he came to Murphy, what he did before real estate, what he does on a day off]</mark></p>}
         </div>

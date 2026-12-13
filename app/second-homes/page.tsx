@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
-import { PageHero } from '../../components/PageHero';
+import { PageNav } from '../../components/PageNav';
 import { Section, Rows, Closer } from '../../components/Blocks';
 import { STATE_BG } from '../../lib/compare';
 import { ST_NAME } from '../../lib/data';
@@ -19,9 +19,9 @@ export default function SecondHomesPage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('Second homes & rentals', '/second-homes/')} />
-      <PageHero eyebrow={data.eyebrow} title={data.title} lede={data.lede} actions={[['See the county rules', '#counties'], ['Ask about a property', '#contact']]} />
+      <PageNav />
 
-      <Section id="basics" eyebrow="BEFORE YOU BUY" title="Four things every rental buyer should check.">
+      <Section id="basics" h1 eyebrow={data.eyebrow} title={data.title} intro={<>{data.lede} Start with these four checks, then see the <a href="#counties">rules by county</a>.</>}>
         <Rows numbered cols={2} items={data.basics} />
       </Section>
 

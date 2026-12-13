@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
-import { PageHero } from '../../components/PageHero';
+import { PageNav } from '../../components/PageNav';
 import { CompareStates } from '../../components/CompareStates';
 import { Section, Closer } from '../../components/Blocks';
 import { COMPARE, STATE_BG, pct } from '../../lib/compare';
@@ -26,7 +26,7 @@ export default function ComparePage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('Compare the states', '/compare/')} />
-      <PageHero eyebrow={COMPARE.eyebrow} title={COMPARE.title} lede={COMPARE.lede} actions={[['Compare tax bills', '#compare'], ['See it side by side', '#facts']]} />
+      <PageNav />
 
       <CompareStates full />
 

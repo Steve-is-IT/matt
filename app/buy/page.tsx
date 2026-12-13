@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
-import { PageHero } from '../../components/PageHero';
-import { COPY, hero } from '../../lib/copy';
+import { PageNav } from '../../components/PageNav';
 import { Listings } from '../../components/Listings';
 import { MortgageCalc } from '../../components/Calculators';
 import { IdxWidget } from '../../components/IdxWidget';
@@ -19,9 +18,9 @@ export default function BuyPage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('Homes for sale', '/buy/')} />
-      <PageHero {...hero(COPY.buy)} actions={[['Search homes for sale', '#listings'], ['Get new listings by email', '#contact']]} />
+      <PageNav />
 
-      <Listings browse eyebrow="SEARCH LISTINGS" heading="Mountain homes and land for sale" />
+      <Listings browse titleAs="h1" eyebrow="HOMES FOR SALE · MURPHY, NC" heading="Homes, cabins and land for sale around Murphy, NC" />
       <IdxWidget title="More homes for sale near Murphy" />
 
       <Section id="areas" eyebrow="BROWSE BY AREA" title="Homes for sale by town and lake." intro="Cherokee, Clay and Graham counties, North Carolina. Looking in North Georgia or East Tennessee? Matt connects you with a trusted local agent.">

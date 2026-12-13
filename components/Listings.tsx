@@ -39,9 +39,12 @@ type Props = {
   browse?: boolean;
   eyebrow?: string;
   heading?: string;
+  /** 'h1' when the listings open the page (Buy, area pages). */
+  titleAs?: 'h1' | 'h2';
 };
 
-export function Listings({ initial, browse, eyebrow, heading = 'Homes and land for sale' }: Props = {}) {
+export function Listings({ initial, browse, eyebrow, heading = 'Homes and land for sale', titleAs = 'h2' }: Props = {}) {
+  const Title = titleAs;
   const base: ListingQuery = useMemo(() => ({ cat: 'all', sort: 'featured', ...initial }), [initial]);
   const [q, setQ] = useState<ListingQuery>(base);
   const [text, setText] = useState('');
@@ -111,7 +114,7 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
       <div className="listings__head">
         <div className="listings__title">
           <span className="eyebrow eyebrow--orange">{eyebrow ?? (searching ? 'SEARCH' : 'FEATURED')}</span>
-          <h2 id="listings-h">{heading}</h2>
+          <Title id="listings-h">{heading}</Title>
         </div>
         <div className="pilltabs" role="tablist" aria-label="Filter listings">
           {TABS.map(([k, label]) => (
