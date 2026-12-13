@@ -1,36 +1,34 @@
 /**
- * Small ridgeline under the menu on inner pages, drawn like the home hero ridges:
- * stacked ranges, palest and highest at the back, each one lower and darker in front.
- * Same curve as lib/scene.ts RIDGES. Each range is kept below the one behind it so
- * the layers never cross. `dark` ends in the dark first section (listings); `cream`
- * ends in a cream front range that meets the page.
+ * Small ridgeline under the menu on inner pages: a true miniature of the home hero mountains.
+ * It uses the hero's own ridge formula, bases, heights and colours (lib/scene.ts RIDGES),
+ * scaled evenly by S so the hills keep the hero's proportions, and shows the back ranges.
+ * The front range is cream on cream pages and the dark listings green on dark pages.
  */
 const W = 1280;
-const H = 72;
-const STEP = 8;
-const N = 4;
-const curve = (x: number, seed: number) =>
-  0.5 * Math.sin(x / 140 + seed) + 0.3 * Math.sin(x / 60 + seed * 2.3) + 0.2 * Math.abs(Math.sin(x / 33 + seed * 1.3));
-const TOPS: number[][] = [];
-for (let i = 0; i < N; i++) {
-  const seed = i * 1.7 + 0.4;
-  const row: number[] = [];
-  for (let x = 0, k = 0; x <= W; x += STEP, k++) {
-    const y = 24 + i * 13 - 14 * curve(x, seed);
-    row.push(i ? Math.max(y, TOPS[i - 1][k] + 3) : y);
+const H = 100;
+const S = 0.35; // even scale of the hero scene
+const Y0 = 360; // hero y at the top of the band
+const HERO_FILLS = ['#D3E2CC', '#AFCAA3', '#86AC79', '#5F8C57'];
+const HERO_BASES = [430, 485, 540, 600];
+const FRONT = { cream: '#f1ebdf', dark: '#243a30' };
+
+const PATHS = HERO_BASES.map((base, i) => {
+  const s = i * 1.7 + 0.4;
+  const amp = 70 - i * 4;
+  let d = `M0 ${H}`;
+  for (let X = 0; X <= W; X += 5) {
+    const x = X / S;
+    const n = 0.5 * Math.sin(x / 230 + s) + 0.3 * Math.sin(x / 97 + s * 2.3) + 0.2 * Math.abs(Math.sin(x / 53 + s * 1.3));
+    d += `L${X} ${((base - amp * n - Y0) * S).toFixed(1)}`;
   }
-  TOPS.push(row);
-}
-const PATHS = TOPS.map((row) => `M0 ${H}` + row.map((y, k) => `L${k * STEP} ${y.toFixed(1)}`).join('') + `L${W} ${H}Z`);
-const FILLS = {
-  dark: ['#D3E2CC', '#AFCAA3', '#5F8C57', '#243a30'],
-  cream: ['#D3E2CC', '#AFCAA3', '#86AC79', '#f1ebdf'],
-};
+  return d + `L${W} ${H}Z`;
+});
 
 export function MiniRidge({ tone = 'cream' }: { tone?: 'dark' | 'cream' }) {
+  const last = PATHS.length - 1;
   return (
     <svg className={`mridge mridge--${tone}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      {PATHS.map((d, i) => <path key={i} d={d} fill={FILLS[tone][i]} />)}
+      {PATHS.map((d, i) => <path key={i} d={d} fill={i === last ? FRONT[tone] : HERO_FILLS[i]} />)}
     </svg>
   );
 }
