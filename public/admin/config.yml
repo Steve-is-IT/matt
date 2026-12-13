@@ -300,6 +300,31 @@ collections:
               - { name: rules, label: Rules, widget: text }
               - { name: url, label: Official link, widget: string }
               - { name: source, label: Link text, widget: string }
+  - name: landmarks
+    label: Landmarks (home hero card)
+    files:
+      - name: landmarks
+        label: "Around the Corner landmarks"
+        file: content/landmarks.json
+        fields:
+          - name: items
+            label: Landmarks
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: where, label: Where, widget: string }
+              - { name: fact, label: One-line fact, widget: string }
+              - { name: st, label: "State label (e.g. NC or NC · GA)", widget: string }
+              - { name: href, label: "Link (e.g. /things-to-do/#p-lake-chatuge)", widget: string }
+              - name: photos
+                label: Photos
+                widget: list
+                required: false
+                hint: "Only photos Matt took or has written permission to use. Wide shots work best, at least 1200 px wide. Add one per season if you like; the card shows the photo for the current season."
+                fields:
+                  - { name: src, label: Photo, widget: image }
+                  - { name: season, label: Season, widget: select, options: [any, spring, summer, fall, winter], default: any }
+                  - { name: credit, label: "Photo credit (leave blank for Matt's own)", widget: string, required: false }
   - name: settings
     label: Site settings
     files:

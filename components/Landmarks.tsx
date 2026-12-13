@@ -1,32 +1,49 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import data from '../content/landmarks.json';
+import { asset } from '../lib/asset';
 
-/** Rotating landmark showcase in the home hero: one place at a time from the tri-state corner. */
-const LANDMARKS: { name: string; where: string; fact: string; st: string; href: string }[] = [
-  { name: 'Hiwassee Lake', where: 'Murphy, NC', fact: 'A deep TVA lake ten minutes from town', st: 'NC', href: '/things-to-do/#p-hiwassee-lake' },
-  { name: 'Brasstown Bald', where: 'Towns Co., GA', fact: 'Highest point in Georgia, 4,784 ft', st: 'GA', href: '/things-to-do/#p-brasstown-bald' },
-  { name: 'Cherohala Skyway', where: 'Robbinsville, NC to Tellico Plains, TN', fact: '43 miles of overlooks, climbing past 5,000 ft', st: 'NC · TN', href: '/things-to-do/#p-cherohala-skyway' },
-  { name: 'Fontana Dam', where: 'Graham Co., NC', fact: 'Tallest concrete dam east of the Rockies, 480 ft', st: 'NC', href: '/things-to-do/#p-fontana-dam' },
-  { name: 'Ocoee River', where: 'Polk Co., TN', fact: 'Whitewater from the 1996 Olympic Games', st: 'TN', href: '/things-to-do/#p-ocoee-rafting' },
-  { name: 'Lake Chatuge', where: 'Hayesville, NC & Hiawassee, GA', fact: 'One lake, two states, mountain views all around', st: 'NC · GA', href: '/things-to-do/#p-lake-chatuge' },
-  { name: 'Joyce Kilmer Forest', where: 'Robbinsville, NC', fact: 'Old-growth tulip poplars hundreds of years old', st: 'NC', href: '/things-to-do/#p-joyce-kilmer' },
-  { name: 'Blue Ridge Scenic Railway', where: 'Blue Ridge, GA', fact: 'Vintage train along the Toccoa River', st: 'GA', href: '/things-to-do/#p-blue-ridge-railway' },
-  { name: 'Bald River Falls', where: 'Tellico Plains, TN', fact: 'A 90-foot waterfall right beside the road', st: 'TN', href: '/things-to-do/#p-bald-river-falls' },
-];
+type Photo = { src: string; season?: string; credit?: string };
+type Landmark = { name: string; where: string; fact: string; st: string; href: string; photos?: Photo[] };
+
+/** Rotating landmark showcase in the home hero. Places and photos are edited in the admin ("Landmarks"). */
+const LANDMARKS = (data.items as Landmark[]).filter((l) => l.name);
 const EVERY = 4500;
+
+const seasonNow = () => ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][new Date().getMonth()];
+/** This season's photo if there is one, otherwise an any-season photo, otherwise the first. */
+const pickPhoto = (l: Landmark, season: string | null) => {
+  const ps = (l.photos ?? []).filter((p) => p.src);
+  return (season && ps.find((p) => p.season === season)) || ps.find((p) => !p.season || p.season === 'any') || ps[0] || null;
+};
 
 export function Landmarks() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [season, setSeason] = useState<string | null>(null);
+  useEffect(() => setSeason(seasonNow()), []);
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = window.setInterval(() => setI((n) => (n + 1) % LANDMARKS.length), EVERY);
     return () => window.clearInterval(t);
   }, [paused]);
+  const photos = useMemo(() => LANDMARKS.map((l) => pickPhoto(l, season)), [season]);
+  // Warm the next photo so the crossfade never shows a blank.
+  useEffect(() => {
+    const next = photos[(i + 1) % LANDMARKS.length];
+    if (next) { const im = new Image(); im.src = asset(next.src); }
+  }, [i, photos]);
   const l = LANDMARKS[i];
+  const p = photos[i];
   return (
-    <div className="lmark" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <div className={`lmark ${p ? 'lmark--photo' : ''}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      {p && (
+        <div className="lmark__photo" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={p.src} src={asset(p.src)} alt="" decoding="async" />
+        </div>
+      )}
       <div className="lmark__top">
         <span>AROUND THE CORNER</span>
         <span className="lmark__st">{l.st}</span>
@@ -52,6 +69,7 @@ export function Landmarks() {
           </button>
         ))}
       </div>
+      {p?.credit && <span className="lmark__credit">Photo: {p.credit}</span>}
     </div>
   );
 }

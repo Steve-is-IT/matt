@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "name": "Hiwassee Lake",
+      "where": "Murphy, NC",
+      "fact": "A deep TVA lake ten minutes from town",
+      "st": "NC",
+      "href": "/things-to-do/#p-hiwassee-lake",
+      "photos": []
+    },
+    {
+      "name": "Brasstown Bald",
+      "where": "Towns Co., GA",
+      "fact": "Highest point in Georgia, 4,784 ft",
+      "st": "GA",
+      "href": "/things-to-do/#p-brasstown-bald",
+      "photos": []
+    },
+    {
+      "name": "Cherohala Skyway",
+      "where": "Robbinsville, NC to Tellico Plains, TN",
+      "fact": "43 miles of overlooks, climbing past 5,000 ft",
+      "st": "NC · TN",
+      "href": "/things-to-do/#p-cherohala-skyway",
+      "photos": []
+    },
+    {
+      "name": "Fontana Dam",
+      "where": "Graham Co., NC",
+      "fact": "Tallest concrete dam east of the Rockies, 480 ft",
+      "st": "NC",
+      "href": "/things-to-do/#p-fontana-dam",
+      "photos": []
+    },
+    {
+      "name": "Ocoee River",
+      "where": "Polk Co., TN",
+      "fact": "Whitewater from the 1996 Olympic Games",
+      "st": "TN",
+      "href": "/things-to-do/#p-ocoee-rafting",
+      "photos": []
+    },
+    {
+      "name": "Lake Chatuge",
+      "where": "Hayesville, NC & Hiawassee, GA",
+      "fact": "One lake, two states, mountain views all around",
+      "st": "NC · GA",
+      "href": "/things-to-do/#p-lake-chatuge",
+      "photos": []
+    },
+    {
+      "name": "Joyce Kilmer Forest",
+      "where": "Robbinsville, NC",
+      "fact": "Old-growth tulip poplars hundreds of years old",
+      "st": "NC",
+      "href": "/things-to-do/#p-joyce-kilmer",
+      "photos": []
+    },
+    {
+      "name": "Blue Ridge Scenic Railway",
+      "where": "Blue Ridge, GA",
+      "fact": "Vintage train along the Toccoa River",
+      "st": "GA",
+      "href": "/things-to-do/#p-blue-ridge-railway",
+      "photos": []
+    },
+    {
+      "name": "Bald River Falls",
+      "where": "Tellico Plains, TN",
+      "fact": "A 90-foot waterfall right beside the road",
+      "st": "TN",
+      "href": "/things-to-do/#p-bald-river-falls",
+      "photos": []
+    }
+  ]
+}

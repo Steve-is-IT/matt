@@ -1094,3 +1094,15 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 .str__card a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1000px) { .str__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .str__grid { grid-template-columns: minmax(0, 1fr); } .str__state h2 { font-size: 28px; } .str { gap: 36px; } }
+
+/* Landmark card photos (set in the admin) */
+.lmark { position: relative; overflow: hidden; isolation: isolate; }
+.lmark--photo { min-height: 236px; justify-content: flex-end; }
+.lmark--photo .lmark__top { margin-bottom: auto; }
+.lmark__photo { position: absolute; inset: 0; z-index: -1; }
+.lmark__photo img { width: 100%; height: 100%; object-fit: cover; animation: lmarkphoto 0.9s ease both; }
+.lmark__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 28, 17, 0.55) 0%, rgba(20, 28, 17, 0.1) 32%, rgba(20, 28, 17, 0.35) 55%, rgba(20, 28, 17, 0.88) 100%); }
+.lmark--photo .lmark__body strong, .lmark--photo .lmark__fact { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+.lmark__credit { position: absolute; right: 14px; top: 40px; font: 500 9px var(--monof); letter-spacing: 0.04em; color: rgba(241, 235, 223, 0.7); }
+@keyframes lmarkphoto { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lmark__photo img { animation: none; } }
