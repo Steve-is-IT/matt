@@ -31,8 +31,6 @@ const digits = (s: string | null) => (s ? '+1-' + s.replace(/\D/g, '').replace(/
 
 export const AREAS_SERVED = [
   ['Murphy', 'NC'], ['Andrews', 'NC'], ['Marble', 'NC'], ['Hayesville', 'NC'], ['Brasstown', 'NC'], ['Robbinsville', 'NC'],
-  ['Blairsville', 'GA'], ['Hiawassee', 'GA'], ['Young Harris', 'GA'], ['Blue Ridge', 'GA'], ['McCaysville', 'GA'],
-  ['Copperhill', 'TN'], ['Ducktown', 'TN'],
 ] as const;
 
 /** The agent and the brokerage, on every page. */

@@ -34,7 +34,8 @@ export const feedProvider: ListingProvider = {
       const res = await fetch(`${url}?${params}`);
       if (!res.ok) return mine;
       const body = await res.json();
-      const idx = ((Array.isArray(body) ? body : body.value ?? body.listings ?? []) as Record<string, unknown>[]).map(fromReso);
+      // Matt is licensed in North Carolina only: Georgia and Tennessee listings are left out.
+      const idx = ((Array.isArray(body) ? body : body.value ?? body.listings ?? []) as Record<string, unknown>[]).map(fromReso).filter((l) => l.state === 'NC');
       const seen = new Set(mine.map((l) => l.mlsId).filter(Boolean));
       return [...mine, ...idx.filter((l) => !l.mlsId || !seen.has(l.mlsId))];
     } catch {
@@ -47,7 +48,8 @@ export const feedProvider: ListingProvider = {
     if (own || !url) return own;
     try {
       const res = await fetch(`${url}/${encodeURIComponent(id)}`);
-      return res.ok ? fromReso(await res.json()) : null;
+      const l = res.ok ? fromReso(await res.json()) : null;
+      return l && l.state === 'NC' ? l : null;
     } catch {
       return null;
     }

@@ -33,8 +33,8 @@ export function Footer() {
       <p>
         Matt Nicholson, Broker, NC License <Ph value={SITE.ncLicense} label={PH.ncLicense} /> · <Ph value={SITE.agentPhone} label={PH.agentPhone} />. The
         Poltrock Team at RE/MAX Mountain Properties, <Ph value={SITE.officeAddress} label={PH.officeAddress} />, {SITE.officeCityZip} · Office{' '}
-        <Ph value={SITE.firmPhone} label={PH.firmPhone} />. Each office independently owned and operated. Licensed in North Carolina; Georgia and Tennessee
-        buyers are served through referral partners. Some or all listings may not belong to this firm. Equal Housing Opportunity. Map and illustrations are
+        <Ph value={SITE.firmPhone} label={PH.firmPhone} />. Each office independently owned and operated. Licensed in North Carolina only; Georgia and Tennessee
+        clients are referred to agents licensed in those states. Some or all listings may not belong to this firm. Equal Housing Opportunity. Map and illustrations are
         schematic. <Link href="/privacy/">Privacy</Link> · <a href={SITE.teamSiteUrl}>The Poltrock Team</a>
       </p>
     </footer>

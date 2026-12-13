@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { MapGeo } from '../lib/geo';
 import { TOWNS, ST_NAME, FIPS, areaKey, type StateKey } from '../lib/data';
 import { PhotoSlot } from './Ph';
-import { runListingSearch } from '../lib/listings/bus';
+import { runListingSearch, askMatt } from '../lib/listings/bus';
 
 const MAP_W = 640, MAP_H = 560;
 const PX = (v: number) => ((v / MAP_W) * 100).toFixed(2) + '%';
@@ -163,7 +163,11 @@ export function TownFinder({ geo }: { geo: MapGeo }) {
               {town.st === 'NC' ? '\u00a0' : `${ST_NAME[town.st]} buyers: I\u2019ll connect you with a ${ST_NAME[town.st]} agent I trust.`}
             </span>
             <div className="townpanel__ctas">
-              <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch(town.st === 'NC' ? { town: town.name } : { text: town.name }); }}>Homes for sale in {town.name}</a>
+              {town.st === 'NC' ? (
+                <a className="btn btn--orange" href="#listings" onClick={(e) => { e.preventDefault(); runListingSearch({ town: town.name }); }}>Homes for sale in {town.name}</a>
+              ) : (
+                <a className="btn btn--orange" href="#contact" onClick={(e) => { e.preventDefault(); askMatt(`I'm interested in ${town.name}, ${town.st}. Please connect me with a ${ST_NAME[town.st]} agent you trust.`); }}>Get a {ST_NAME[town.st]} agent referral</a>
+              )}
               <Link className="btn btn--ghost" href={`/things-to-do/?area=${areaKey(town.county, town.st)}`}>Things to do in {town.name} →</Link>
             </div>
           </div>
