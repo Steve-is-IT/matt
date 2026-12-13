@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Brand, Nav } from './Nav';
+import { MiniRidge } from './MiniRidge';
 
 /** Header for inner pages (no hero: that is the home page's alone): brand + nav, the page title, a short lede and at most two actions. */
 export function PageHero({ eyebrow, title, lede, actions, children, aside }: {
@@ -27,6 +28,7 @@ export function PageHero({ eyebrow, title, lede, actions, children, aside }: {
         <Brand />
         <Nav />
       </header>
+      <MiniRidge />
       {aside ? (
         <div className="phero__grid">
           {copy}
