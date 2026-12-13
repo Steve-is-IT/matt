@@ -229,3 +229,17 @@
   .mridge + .compare--full { padding-top: 24px; }
   .mridge + .split.about { margin: 12px 12px 12px; padding-top: 28px; padding-bottom: 40px; }
 }
+
+/* Things to Do: heading left, starting-point panel right; tighter sections */
+.tstart-sec .tstart { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 32px 64px; }
+.tstart-sec .ix__head { display: flex; flex-direction: column; gap: 16px; }
+.ttdpage .ix { padding-top: 52px; padding-bottom: 52px; }
+.ttdpage .mridge + .ix--top { padding-top: 36px; }
+.ttdpage .ttd { padding-top: 24px; padding-bottom: 28px; }
+.ttdpage .closer { padding-top: 170px; padding-bottom: 52px; }
+@media (max-width: 1080px) { .tstart-sec .tstart { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .ttdpage .ix { padding-top: 32px; padding-bottom: 32px; }
+  .ttdpage .mridge + .ix--top { padding-top: 20px; }
+  .ttdpage .closer { padding-top: 105px; padding-bottom: 32px; }
+}

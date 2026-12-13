@@ -3,7 +3,7 @@ import { pageMeta, breadcrumbLd, JsonLd, abs } from '../../lib/seo';
 import { PageNav } from '../../components/PageNav';
 import { COPY } from '../../lib/copy';
 import { buildPlaceMap } from '../../lib/geo';
-import { PLACES, CAT, SEASONS, AREAS, placeColor } from '../../lib/places';
+import { PLACES, CAT, SEASONS, placeColor } from '../../lib/places';
 import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
 import { Section, Closer } from '../../components/Blocks';
 
@@ -11,11 +11,10 @@ export const metadata: Metadata = pageMeta({ title: 'Things to Do in Murphy, NC,
 
 export default function ThingsToDoPage() {
   const { geo, pts } = buildPlaceMap(PLACES);
-  const picks = PLACES.filter((p) => p.featured).slice(0, 9);
-  const states = new Set(PLACES.map((p) => p.state)).size;
+  const picks = PLACES.filter((p) => p.featured).slice(0, 10);
 
   return (
-    <main>
+    <main className="ttdpage">
       <JsonLd data={breadcrumbLd('Things to Do', '/things-to-do/')} />
       <JsonLd
         data={{
@@ -39,20 +38,21 @@ export default function ThingsToDoPage() {
         }}
       />
       <PageNav />
-      <Section id="start" wide h1 eyebrow={COPY.thingsToDo.eyebrow} title={COPY.thingsToDo.title} intro={COPY.thingsToDo.lede}>
+      <section className="ix ix--top tstart-sec" id="start" aria-labelledby="start-h">
         <div className="tstart">
-          <dl className="tstats">
-            <div><dt>PLACES</dt><dd>{PLACES.length}</dd></div>
-            <div><dt>COUNTIES</dt><dd>{AREAS.length}</dd></div>
-            <div><dt>STATES</dt><dd>{states}</dd></div>
-            <div><dt>LAKES</dt><dd>{PLACES.filter((p) => p.cats[0] === 'lakes').length}</dd></div>
-          </dl>
+          <div className="ix__head">
+            <span className="ix__eyebrow">{COPY.thingsToDo.eyebrow}</span>
+            <h1 id="start-h">{COPY.thingsToDo.title}</h1>
+            <p className="ix__intro">{COPY.thingsToDo.lede}</p>
+          </div>
           <ThingsGroups />
         </div>
-      </Section>
+      </section>
+
+      <ThingsExplorer geo={geo} pts={pts} />
 
       {picks.length > 0 && (
-        <Section id="picks" eyebrow="DON’T MISS" title="Matt's short list for your first year here.">
+        <Section id="picks" eyebrow="DON’T MISS" title="Matt's top ten list for your first year here.">
           <ol className="rows rows--num rows--2 picks">
             {picks.map((p, i) => (
               <li key={p.id}>
@@ -71,8 +71,6 @@ export default function ThingsToDoPage() {
           </ol>
         </Section>
       )}
-
-      <ThingsExplorer geo={geo} pts={pts} />
 
       <Section id="seasons" wide eyebrow="A YEAR AT A GLANCE" title="Four real seasons, each with its own reasons to be here." intro="Festival dates move from year to year. Check the official site before you make the drive.">
         <div className="tseasons">
