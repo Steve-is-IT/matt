@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { CompareStates } from '../../components/CompareStates';
-import { Section, CtaBand, JumpNav } from '../../components/Blocks';
+import { Section, Closer } from '../../components/Blocks';
 import { COMPARE, STATE_BG, pct } from '../../lib/compare';
 
 export const metadata: Metadata = pageMeta({
@@ -26,13 +26,11 @@ export default function ComparePage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('Compare the states', '/compare/')} />
-      <PageHero eyebrow={COMPARE.eyebrow} title={COMPARE.title} lede={COMPARE.lede}>
-        <JumpNav items={[['Tax calculator', 'compare'], ['Side by side', 'facts'], ['Drive times', 'drives'], ['Sources', 'sources']]} />
-      </PageHero>
+      <PageHero eyebrow={COMPARE.eyebrow} title={COMPARE.title} lede={COMPARE.lede} actions={[['Compare tax bills', '#compare'], ['See it side by side', '#facts']]} />
 
       <CompareStates full />
 
-      <Section id="facts" tone="card" eyebrow="SIDE BY SIDE" title="What changes when you cross the line" intro="Property tax rates are shown as a share of market value for unincorporated areas. City limits, fire districts and exemptions change the bill, so check the exact parcel before you buy.">
+      <Section id="facts" wide eyebrow="SIDE BY SIDE" title="What changes when you cross the line" intro="Property tax rates are shown as a share of market value for unincorporated areas. City limits, fire districts and exemptions change the bill, so check the exact parcel before you buy.">
         <div className="sxs" role="table" aria-label="North Carolina, Georgia and Tennessee compared">
           <div className="sxs__row sxs__row--head" role="row">
             <span role="columnheader" className="sxs__label" />
@@ -47,7 +45,7 @@ export default function ComparePage() {
         </div>
       </Section>
 
-      <Section id="drives" tone="dark" eyebrow="DRIVE TIMES" title="Close to four cities, from any side" intro="Approximate drive times in normal traffic. Mountain roads are slower than the miles suggest, and snow days happen, so check your own route.">
+      <Section id="drives" wide eyebrow="DRIVE TIMES" title="Close to four cities, from any side" intro="Approximate drive times in normal traffic. Mountain roads are slower than the miles suggest, and snow days happen, so check your own route.">
         <div className="drives">
           <div className="drives__row drives__row--head">
             <span />
@@ -68,11 +66,12 @@ export default function ComparePage() {
         </ol>
       </Section>
 
-      <CtaBand
+      <Closer
         title="Not sure which side of the line?"
-        text="Tell Matt how you'll use the place and he'll walk you through the trade-offs. North Carolina homes he handles himself; for Georgia and Tennessee he connects you with a trusted local agent."
-        primary={['Talk it through with Matt', '/contact/']}
-        secondary={['Buy mountain homes & land', '/buy/']}
+        text="Tell Matt how you'll use the place and he'll walk you through the trade-offs. North Carolina homes he handles himself; in Georgia and Tennessee he connects you with a trusted local agent."
+        source="website-compare"
+        topics={['Help me choose a state', 'Send me NC listings', 'Connect me with a GA or TN agent']}
+        links={[['Homes for sale around Murphy, NC', '/buy/'], ['Second homes & short-term rental rules', '/second-homes/'], ['Things to do in all three states', '/things-to-do/']]}
       />
     </main>
   );

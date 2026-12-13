@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Schibsted_Grotesk, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import './interior.css';
 import { FirmBar } from '../components/FirmBar';
 import { Footer } from '../components/Footer';
 import { MobileContactBar } from '../components/MobileContactBar';
