@@ -272,6 +272,34 @@ collections:
             fields:
               - { name: label, label: Source, widget: string }
               - { name: url, label: Link, widget: string }
+  - name: rentals
+    label: Rental guide
+    files:
+      - name: rentals
+        label: "Second homes & short-term rentals"
+        file: content/rentals.json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+          - { name: checked, label: "Rules last checked (e.g. December 2026)", widget: string }
+          - { name: note, label: "Check-with-the-county note", widget: text }
+          - name: basics
+            label: Before you buy
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: counties
+            label: Counties
+            widget: list
+            fields:
+              - { name: state, label: State, widget: select, options: [NC, GA, TN] }
+              - { name: name, label: County, widget: string }
+              - { name: tax, label: Taxes on nightly stays, widget: text }
+              - { name: rules, label: Rules, widget: text }
+              - { name: url, label: Official link, widget: string }
+              - { name: source, label: Link text, widget: string }
   - name: settings
     label: Site settings
     files:

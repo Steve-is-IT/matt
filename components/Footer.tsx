@@ -23,6 +23,7 @@ export function Footer() {
       <nav className="footer__nav" aria-label="Footer">
         <Link href="/">Home</Link>
         {NAV.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        <Link href="/second-homes/">Second homes &amp; rentals</Link>
         <Link href="/compare/">Compare NC, GA &amp; TN</Link>
         <Link href="/contact/">Contact</Link>
         <Link href="/privacy/">Privacy</Link>

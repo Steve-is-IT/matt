@@ -1,0 +1,23 @@
+{
+  "eyebrow": "SECOND HOMES & RENTALS",
+  "title": "Buying a second home or short-term rental near Murphy",
+  "lede": "Cabins and lake houses here rent well, but every county has its own taxes and rules. Here is what to know before you buy, county by county.",
+  "checked": "December 2026",
+  "basics": [
+    { "title": "Check the rules on that parcel", "text": "County and city zoning, HOA covenants and old deed restrictions can all limit nightly rentals. Matt pulls the restrictions before you make an offer, not after." },
+    { "title": "Taxes you collect", "text": "Nightly stays carry sales tax plus a local occupancy or hotel-motel tax. Airbnb and Vrbo collect some of these for you, but not always all of them, so you may still need to register and file." },
+    { "title": "Insurance and financing", "text": "A standard homeowner's policy usually won't cover paying guests. Lenders treat a rental as a second home or an investment property, which changes the down payment and rate." },
+    { "title": "Running it from afar", "text": "Mountain roads, wells, septic and winter weather mean someone local has to be on call. Line up a cleaner, a handyman or a manager before the first booking." }
+  ],
+  "counties": [
+    { "state": "NC", "name": "Cherokee County", "tax": "Occupancy tax 6% (was 4% until June 30, 2026) on stays under 90 days, plus NC sales tax", "rules": "Register with the county finance office and file a monthly return by the 20th. Murphy and Andrews city limits, HOAs and deed restrictions can add their own rules.", "url": "https://www.cherokeecounty-nc.gov/185/Occupancy-Tax", "source": "Cherokee County: occupancy tax" },
+    { "state": "NC", "name": "Clay County", "tax": "Occupancy tax 3%, plus NC sales tax", "rules": "Register with the county for the occupancy tax. Lake Chatuge lots may also have TVA and HOA rules.", "url": "https://www.claync.us/", "source": "Clay County website" },
+    { "state": "NC", "name": "Graham County", "tax": "Occupancy tax 3% (Robbinsville, Fontana Dam and Lake Santeetlah also 3%), plus NC sales tax", "rules": "Register with the county for the occupancy tax. Check town rules inside Robbinsville or Lake Santeetlah.", "url": "https://www.grahamcounty.org/", "source": "Graham County website" },
+    { "state": "GA", "name": "Fannin County", "tax": "County accommodation excise tax, Georgia's $5 per night fee on stays under 30 nights, plus sales tax", "rules": "Unincorporated Fannin requires a yearly Accommodation Excise Tax Certificate for each rental. New owners must apply right after closing. Inside the City of Blue Ridge, new rental certificates are limited to the downtown business district and older ones end when the home sells.", "url": "https://www.fannincountyga.gov/", "source": "Fannin County website" },
+    { "state": "GA", "name": "Union County", "tax": "County excise tax, Georgia's $5 per night fee, plus sales tax", "rules": "Union County's short-term rental ordinance (in effect since April 2023) requires every rental to register and pay excise taxes. Questions go to the county's short-term rental enforcement officer, 706-439-6000.", "url": "https://www.unioncountyga.gov/274", "source": "Union County: short-term rentals" },
+    { "state": "GA", "name": "Towns County", "tax": "County hotel-motel tax, Georgia's $5 per night fee, plus sales tax", "rules": "A county business license is required to rent. Hiawassee and Young Harris have their own city rules.", "url": "https://www.townscountyga.org/", "source": "Towns County website" },
+    { "state": "GA", "name": "Gilmer County", "tax": "County excise tax, Georgia's $5 per night fee, plus sales tax", "rules": "Hosts need a county short-term rental host license and file excise reports monthly, due by the 20th.", "url": "https://www.gilmercounty-ga.gov/", "source": "Gilmer County website" },
+    { "state": "TN", "name": "Polk & Monroe counties", "tax": "Tennessee sales tax plus any local occupancy tax, which varies by city and county", "rules": "Online platforms collect and remit for many stays. Some Tennessee cities and counties require a short-term rental permit, so check with the county and any city before you buy.", "url": "https://www.ctas.tennessee.edu/", "source": "UT County Technical Assistance Service" }
+  ],
+  "note": "Rules and rates change, sometimes mid-year. Always confirm with the county (and the city, if the home is inside city limits) before you buy a property to rent."
+}

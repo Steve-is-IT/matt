@@ -1075,3 +1075,22 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .drives__from { grid-column: 1 / -1; margin-top: 8px; }
   .drives__t small { display: block; font: 500 10.5px var(--monof); letter-spacing: 0.06em; color: var(--sage); margin-bottom: 4px; text-transform: uppercase; }
 }
+
+/* /second-homes/ county rules */
+.str { display: flex; flex-direction: column; gap: 48px; }
+.str__note { margin: 0; padding: 18px 22px; border-radius: 16px; background: #f7e3c8; border: 1px solid #e9c99d; font-size: 15.5px; line-height: 1.55; color: var(--ink); max-width: 860px; }
+.str__note b { font-weight: 800; }
+.str__state h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font-weight: 800; font-size: 34px; letter-spacing: -0.03em; margin-bottom: 18px; }
+.str__state h2 i { font: 600 12px var(--monof); font-style: normal; color: var(--cream); padding: 6px 9px; border-radius: 8px; }
+.str__state h2 small { font: 500 11px var(--monof); letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); }
+.str__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.str__card { background: var(--cream); border: 1px solid var(--hair); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.str__card:hover { border-color: var(--orange); transform: translateY(-2px); }
+.str__card h3 { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+.str__card dl { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.str__card dt { font: 500 10.5px var(--monof); letter-spacing: 0.08em; color: var(--label); margin-top: 4px; }
+.str__card dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--body); }
+.str__card a { margin-top: auto; font-weight: 700; font-size: 14px; color: var(--green); text-decoration: none; }
+.str__card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) { .str__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .str__grid { grid-template-columns: minmax(0, 1fr); } .str__state h2 { font-size: 28px; } .str { gap: 36px; } }
