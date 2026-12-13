@@ -954,17 +954,6 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .hero__kicker { margin-bottom: 0; }
 }
 
-/* Sun: a slow glow pulse and a shimmer ring (still when reduced motion is requested) */
-.sun-glow { transform-box: fill-box; transform-origin: center; animation: sunglow 6s ease-in-out infinite; }
-.sun-ring { transform-box: fill-box; transform-origin: center; animation: sunring 6s ease-out infinite; }
-.sun-ring--2 { animation-delay: 3s; }
-.sun-rays { transform-box: view-box; animation: sunspin 90s linear infinite; }
-.sun-core { animation: suncore 6s ease-in-out infinite; }
-@keyframes sunglow { 0%, 100% { opacity: 0.1; transform: scale(1); } 50% { opacity: 0.22; transform: scale(1.07); } }
-@keyframes sunring { 0% { opacity: 0.45; transform: scale(1); } 100% { opacity: 0; transform: scale(1.75); } }
-@keyframes sunspin { to { transform: rotate(360deg); } }
-@keyframes suncore { 0%, 100% { fill: #e3a35c; } 50% { fill: #eab06a; } }
-@media (prefers-reduced-motion: reduce) { .sun-glow, .sun-ring, .sun-rays, .sun-core { animation: none; } .sun-ring { opacity: 0; } }
 @media (max-width: 640px) {
   .hero__lede { font-size: 16.5px; margin-top: 108px; }
 }
