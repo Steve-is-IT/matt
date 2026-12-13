@@ -14,6 +14,12 @@ const MODES = [
   ['value', "What's my home worth?"],
 ] as const;
 const PRICES = PRICE_BANDS.map((b) => b.label);
+/**
+ * How much of the desktop sun the front ridge hides, as a share of its height (0 = sits on the ridge line, 0.1 = bottom 10% hidden).
+ * The ridge top behind the sun is at about y 461 in the 1280×820 scene; the sun is drawn at y 350 with radius 96, then moved down by SUN_DY.
+ */
+const SUN_COVER = 0.1;
+const SUN_DY = Math.round(461 - 96 + 2 * 96 * SUN_COVER - 350);
 /** Faint sun rays (18 slim wedges) that turn very slowly behind the glow. */
 const RAYS_D = 'M1114.9 344.4L1240.0 350.0L1114.9 355.6ZM1109.3 387.4L1224.9 435.5L1105.4 398.0ZM1089.3 426.0L1181.5 510.7L1082.0 434.6ZM1057.3 455.3L1115.0 566.5L1047.6 461.0ZM1017.2 472.0L1033.4 596.2L1006.1 474.0ZM973.9 474.0L946.6 596.2L962.8 472.0ZM932.4 461.0L865.0 566.5L922.7 455.3ZM898.0 434.6L798.5 510.7L890.7 426.0ZM874.6 398.0L755.1 435.5L870.7 387.4ZM865.1 355.6L740.0 350.0L865.1 344.4ZM870.7 312.6L755.1 264.5L874.6 302.0ZM890.7 274.0L798.5 189.3L898.0 265.4ZM922.7 244.7L865.0 133.5L932.4 239.0ZM962.8 228.0L946.6 103.8L973.9 226.0ZM1006.1 226.0L1033.4 103.8L1017.2 228.0ZM1047.6 239.0L1115.0 133.5L1057.3 244.7ZM1082.0 265.4L1181.5 189.3L1089.3 274.0ZM1105.4 302.0L1224.9 264.5L1109.3 312.6Z';
 
@@ -37,7 +43,7 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
   return (
     <section className="hero" aria-label="Introduction">
       <svg className="hero__art" viewBox="0 0 1280 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g className="hero__sun--d">
+        <g className="hero__sun--d" transform={`translate(0 ${SUN_DY})`}>
           <g className="sun-rays" style={{ transformOrigin: '990px 350px' }} opacity=".08">
             <path d={RAYS_D} fill="#E3A35C" />
           </g>
