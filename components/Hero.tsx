@@ -1,12 +1,12 @@
 'use client';
 import { useState } from 'react';
 import { Brand, Nav } from './Nav';
+import { Landmarks } from './Landmarks';
 import { COPY } from '../lib/copy';
 import { SITE } from '../lib/site';
 import type { Fill } from '../lib/scene';
 import { runListingSearch, askMatt } from '../lib/listings/bus';
 import { PRICE_BANDS } from '../lib/listings/search';
-import type { ListingQuery } from '../lib/listings';
 
 const MODES = [
   ['buy', 'Buy a home'],
@@ -33,8 +33,6 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
     const band = PRICE_BANDS.find((b) => b.label === price)!;
     runListingSearch({ text: text || undefined, cat: mode === 'land' ? 'land' : 'all', minPrice: band.min, maxPrice: band.max });
   };
-  const chip = (query: ListingQuery) => (e: React.MouseEvent) => { e.preventDefault(); runListingSearch(query); };
-  const CHIPS: [string, ListingQuery][] = [['Lakefront', { cat: 'lake' }], ['Mountain views', { feature: 'views' }], ['5+ acres', { minAcres: 5 }]];
 
   return (
     <section className="hero" aria-label="Introduction">
@@ -111,14 +109,7 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
           </div>
         </form>
         <div className="hero__aside">
-          <div className="hero__chips">
-            {CHIPS.map(([c, query]) => (
-              <button key={c} type="button" className="chip-glass" onClick={chip(query)}>
-                {c}
-              </button>
-            ))}
-          </div>
-          <span className="hero__caption">SNOWBIRD MOUNTAINS · GRAHAM CO., NC · 5,000 FT</span>
+          <Landmarks />
         </div>
       </div>
     </section>

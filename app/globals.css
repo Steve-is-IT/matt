@@ -85,7 +85,7 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 .hero__copy { position: relative; z-index: 1; padding: 8px var(--padx) 0; max-width: 860px; display: flex; flex-direction: column; gap: 20px; }
 .hero__towns { font-size: 12px; }
 .hero h1 { font-weight: 800; font-size: 96px; line-height: 0.9; letter-spacing: -0.045em; text-wrap: balance; }
-.hero__lede { margin: 0; font-size: 20px; line-height: 1.5; max-width: 620px; color: var(--ink); text-wrap: pretty; align-self: flex-start; background: rgba(241, 235, 223, 0.92); padding: 12px 18px; margin-left: -18px; border-radius: 16px; box-shadow: 0 10px 30px rgba(31, 42, 28, 0.12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero__lede { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; max-width: 600px; color: var(--cream); text-wrap: pretty; text-shadow: 0 1px 2px rgba(20, 30, 16, 0.55), 0 2px 14px rgba(20, 30, 16, 0.45); }
 .hero__lede--m { display: none; }
 .hero__bottom { position: absolute; z-index: 1; left: var(--padx); right: var(--padx); bottom: 52px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
 .search { width: 640px; flex: none; background: var(--card); border-radius: 18px; box-shadow: 0 28px 60px rgba(10, 16, 8, 0.4); overflow: hidden; }
@@ -961,5 +961,34 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 @keyframes suncore { 0%, 100% { fill: #e3a35c; } 50% { fill: #eab06a; } }
 @media (prefers-reduced-motion: reduce) { .sun-glow, .sun-ring, .sun-rays, .sun-core { animation: none; } .sun-ring { opacity: 0; } }
 @media (max-width: 640px) {
-  .hero__lede { font-size: 16px; padding: 10px 14px; margin-left: -6px; }
+  .hero__lede { font-size: 16.5px; margin-top: 108px; }
 }
+
+/* Hero landmark showcase (replaces the quick-search chips) */
+.hero__aside { margin-bottom: 0; }
+.lmark { width: 360px; background: rgba(26, 35, 22, 0.58); border: 1px solid rgba(241, 235, 223, 0.22); border-radius: 20px; padding: 16px 20px 14px; color: var(--cream); box-shadow: 0 24px 50px rgba(10, 16, 8, 0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 10px; }
+.lmark__top { display: flex; justify-content: space-between; align-items: center; font: 500 10.5px var(--monof); letter-spacing: 0.12em; color: var(--sun); }
+.lmark__st { color: var(--ink); background: var(--sand); border-radius: 999px; padding: 3px 9px; letter-spacing: 0.08em; }
+.lmark__body { display: flex; flex-direction: column; gap: 3px; color: var(--cream); text-decoration: none; min-height: 74px; animation: lmarkin 0.6s ease both; }
+.lmark__body:hover { color: var(--cream); }
+.lmark__body strong { font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1.05; }
+.lmark__where { font: 500 11px var(--monof); letter-spacing: 0.08em; color: var(--sand); text-transform: uppercase; }
+.lmark__fact { font-size: 14.5px; line-height: 1.4; color: var(--hair); margin-top: 2px; }
+.lmark__bar { display: flex; gap: 4px; }
+.lmark__bar button { flex: 1; height: 18px; padding: 0; border: 0; background: none; display: flex; align-items: center; cursor: pointer; }
+.lmark__bar i { display: block; width: 100%; height: 3px; border-radius: 3px; background: rgba(241, 235, 223, 0.22); position: relative; overflow: hidden; }
+.lmark__bar .is-on i { background: rgba(241, 235, 223, 0.35); }
+.lmark__bar .is-on i::after { content: ''; position: absolute; inset: 0; background: var(--orange); transform-origin: left; animation: lmarkbar var(--dur, 0s) linear both; }
+.lmark__bar button:not([style]).is-on i::after { animation: none; transform: none; }
+@keyframes lmarkin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lmarkbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .lmark__body { animation: none; } .lmark__bar .is-on i::after { animation: none; } }
+@media (max-width: 1180px) and (min-width: 901px) {
+  .hero__bottom { flex-direction: row; align-items: flex-end; gap: 20px; }
+  .hero__bottom .search { width: auto; flex: 1 1 auto; min-width: 0; }
+  .hero__aside { flex: 0 0 300px; }
+  .lmark { width: 300px; padding: 14px 16px 12px; }
+  .lmark__body strong { font-size: 22px; }
+}
+/* Tablets: drop the cream intro line onto the ridges so it stays readable */
+@media (max-width: 900px) and (min-width: 641px) { .hero__lede { margin-top: 150px; } .hero__aside { display: none; } }
