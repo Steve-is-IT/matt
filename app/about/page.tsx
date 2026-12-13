@@ -12,7 +12,7 @@ import { SITE, PH } from '../../lib/site';
 export const metadata: Metadata = pageMeta({
   title: 'Matt Nicholson | Murphy, NC Real Estate Agent, RE/MAX Mountain Properties',
   absoluteTitle: true,
-  description: 'Matt Nicholson is a real estate broker in Murphy, NC with The Poltrock Team at RE/MAX Mountain Properties, helping buyers and sellers across Cherokee, Clay and Graham counties and the tri-state mountains.',
+  description: 'Matt Nicholson is a real estate broker in Murphy, NC with The Poltrock Team at RE/MAX Mountain Properties, helping buyers and sellers across Cherokee, Clay and Graham counties in Western North Carolina.',
   path: '/about/',
 });
 

@@ -4,7 +4,7 @@ import { SITE } from '../lib/site';
 import { sendForm } from '../lib/send';
 import { Consent } from './Consent';
 
-const WATCH = ['Everything new', 'Lake homes', 'Cabins & mountain homes', 'Land & acreage', 'Under $350K', 'North Georgia (referral)', 'East Tennessee (referral)'];
+const WATCH = ['Everything new', 'Lake homes', 'Cabins & mountain homes', 'Land & acreage', 'Under $350K'];
 
 /** One-line "new listings by email" signup band. Same delivery as every other form (lib/send.ts). */
 export function AlertSignup({ source, title = 'New listings, before the weekend crowd.', text = 'One short email when something new fits. No spam, unsubscribe any time.' }: { source: string; title?: string; text?: string }) {

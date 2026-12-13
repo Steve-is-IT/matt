@@ -66,16 +66,6 @@ collections:
               - { label: "Andrews, NC", value: "Andrews" }
               - { label: "Hayesville, NC", value: "Hayesville" }
               - { label: "Brasstown, NC", value: "Brasstown" }
-              - { label: "Blairsville, GA", value: "Blairsville" }
-              - { label: "Young Harris, GA", value: "Young Harris" }
-              - { label: "Hiawassee, GA", value: "Hiawassee" }
-              - { label: "Blue Ridge, GA", value: "Blue Ridge" }
-              - { label: "McCaysville, GA", value: "McCaysville" }
-              - { label: "Ellijay, GA", value: "Ellijay" }
-              - { label: "Copperhill, TN", value: "Copperhill" }
-              - { label: "Ducktown, TN", value: "Ducktown" }
-              - { label: "Benton, TN", value: "Benton" }
-              - { label: "Tellico Plains, TN", value: "Tellico Plains" }
               - { label: "Robbinsville, NC", value: "Robbinsville" }
               - { label: "Marble, NC", value: "Marble" }
       - { name: county, label: County, widget: string, hint: "e.g. Cherokee Co." }
@@ -83,7 +73,8 @@ collections:
         label: State
         widget: select
         default: NC
-        options: [NC, GA, TN]
+        options: [NC]
+        hint: "North Carolina only. Georgia and Tennessee buyers are referred to agents licensed there."
       - { name: zip, label: ZIP, widget: string, required: false }
       - { name: lake, label: Lake, widget: string, required: false, hint: "Only for lake property, e.g. Hiwassee Lake" }
       - { name: beds, label: Bedrooms, widget: number, value_type: int, min: 0, required: false }
