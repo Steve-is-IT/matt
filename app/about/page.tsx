@@ -1,69 +1,70 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageHero } from '../../components/PageHero';
 import { COPY, hero, paragraphs } from '../../lib/copy';
 import { asset } from '../../lib/asset';
 import { PhotoSlot, Ph } from '../../components/Ph';
-import { Section, Cards, CtaBand, Reviews, JumpNav } from '../../components/Blocks';
-import { QuickContact } from '../../components/QuickContact';
-import Link from 'next/link';
-import { TOWNS, areaKey } from '../../lib/data';
+import { Section, Rows, Closer } from '../../components/Blocks';
+import { AREAS_PAGES, areaHref } from '../../lib/areas';
 import { SITE, PH } from '../../lib/site';
 
-export const metadata: Metadata = pageMeta({ title: 'About Matt Nicholson | Murphy, NC Real Estate Broker, RE/MAX', absoluteTitle: true, description: 'Matt Nicholson is a real estate broker in Murphy, NC with The Poltrock Team at RE/MAX Mountain Properties, helping buyers and sellers across Cherokee, Clay and Graham counties and the tri-state mountains.', path: '/about/' });
+export const metadata: Metadata = pageMeta({
+  title: 'Matt Nicholson | Murphy, NC Real Estate Agent, RE/MAX Mountain Properties',
+  absoluteTitle: true,
+  description: 'Matt Nicholson is a real estate broker in Murphy, NC with The Poltrock Team at RE/MAX Mountain Properties, helping buyers and sellers across Cherokee, Clay and Graham counties and the tri-state mountains.',
+  path: '/about/',
+});
 
 export default function AboutPage() {
+  const story = paragraphs(COPY.about.story);
   return (
     <main>
-      <JsonLd data={breadcrumbLd('About', '/about/')} />
-      <PageHero
-        {...hero(COPY.about)}
-        aside={<QuickContact />}
-      >
-        <JumpNav items={[['My story', 'bio'], ['What to expect', 'expect'], ['Areas', 'areas'], ['Reviews', 'reviews'], ['Credentials', 'credentials']]} />
-      </PageHero>
-      <section className="split" id="bio" aria-labelledby="bio-h">
-        <div className="split__photo">{COPY.about.photo ? <img src={asset(COPY.about.photo)} alt="Matt Nicholson" /> : <PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" />}</div>
+      <JsonLd data={breadcrumbLd('About Matt', '/about/')} />
+      <PageHero {...hero(COPY.about)} actions={[['Call or text Matt', '#contact'], ['See homes for sale', '/buy/']]} />
+
+      <section className="split about" id="bio" aria-labelledby="bio-h">
+        <div className="split__photo">{COPY.about.photo ? <img src={asset(COPY.about.photo)} alt="Matt Nicholson, real estate broker in Murphy, NC" /> : <PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" />}</div>
         <div className="split__copy">
-          <span className="eyebrow eyebrow--brown">HI, I&rsquo;M MATT</span>
+          <span className="ix__eyebrow">HI, I&rsquo;M MATT</span>
           <h2 id="bio-h">{COPY.about.bioHeading}</h2>
-          {paragraphs(COPY.about.story).map((t, i) => <p key={i}>{t}</p>)}
-          {paragraphs(COPY.about.story).length < 3 && <p><mark className="ph">[MATT&rsquo;S STORY: how he came to Murphy, what he did before real estate, what he does on a day off]</mark></p>}
+          {story.map((t, i) => <p key={i}>{t}</p>)}
+          {story.length < 3 && <p><mark className="ph">[MATT&rsquo;S STORY: how he came to Murphy, what he did before real estate, what he does on a day off]</mark></p>}
         </div>
       </section>
-      <Section id="expect" tone="card" eyebrow="WORKING TOGETHER" title="What you can count on">
-        <Cards
+
+      <Section id="expect" eyebrow="WORKING TOGETHER" title="What you can count on.">
+        <Rows
+          cols={2}
           items={[
-            { title: 'Same-day answers', text: 'Calls and texts get a reply the same day, including weekends.' },
-            { title: 'Local homework', text: 'Permits, plats, septic records and road agreements checked before you commit.' },
-            { title: 'A team behind me', text: 'The Poltrock Team and RE/MAX Mountain Properties back every deal, with years of local experience.' },
-            { title: 'Straight talk', text: 'If a property has a problem road, a weak well or a steep driveway, you will hear it from me first.' },
-            { title: 'Out-of-town friendly', text: 'Video tours, drone footage, and remote closings for buyers and sellers who live elsewhere.' },
-            { title: 'Local connections', text: 'Lenders, inspectors, surveyors, well and septic pros, and closing attorneys I trust.' },
+            { title: 'Same-day answers', text: 'Calls and texts get a reply the same day, weekends included.' },
+            { title: 'Straight talk', text: 'A problem road, a weak well or a steep driveway: you hear it from me first.' },
+            { title: 'Local homework', text: 'Plats, septic permits and road agreements checked before you commit.' },
+            { title: 'A team behind me', text: 'The Poltrock Team and RE/MAX Mountain Properties back every deal.' },
           ]}
         />
       </Section>
-      <Section id="areas" eyebrow="WHERE I WORK" title="Areas I serve">
-        <div className="tags tags--links">
-          {TOWNS.filter((t) => t.st === 'NC').map((t) => <Link key={t.slug} href={`/things-to-do/?area=${areaKey(t.county, t.st)}`}>{t.name}</Link>)}
-          <Link href="/things-to-do/?cat=lakes">Hiwassee, Chatuge, Santeetlah and Fontana lakes</Link>
-        </div>
-        <p className="sect__body">Cherokee, Clay and Graham counties in North Carolina. Buying in North Georgia or East Tennessee? I&rsquo;ll introduce you to a trusted agent there.</p>
+
+      <Section id="areas" eyebrow="WHERE I WORK" title="Areas I serve." intro="Cherokee, Clay and Graham counties in North Carolina. Buying in North Georgia or East Tennessee? I'll introduce you to a trusted agent there and stay in the loop.">
+        <ul className="arealist">
+          {AREAS_PAGES.map((a) => (
+            <li key={a.slug}>
+              <Link href={areaHref(a)}>{a.kind === 'lake' ? `${a.name} homes for sale` : `${a.name}, NC homes for sale`}</Link>
+              <span>{a.county} Co.</span>
+            </li>
+          ))}
+        </ul>
+        <p className="fine">
+          North Carolina real estate broker, license <Ph value={SITE.ncLicense} label={PH.ncLicense} />. The Poltrock Team, RE/MAX Mountain Properties, {SITE.officeAddress}, {SITE.officeCityZip}.
+        </p>
       </Section>
 
-      <Section id="reviews" tone="card" eyebrow="WHAT CLIENTS SAY" title="Reviews">
-        <Reviews />
-      </Section>
-
-      <Section id="credentials" eyebrow="CREDENTIALS" title="The fine print">
-        <dl className="facts">
-          <div><dt>LICENSE</dt><dd>North Carolina Real Estate Broker, License <Ph value={SITE.ncLicense} label={PH.ncLicense} /></dd></div>
-          <div><dt>TEAM</dt><dd>The Poltrock Team</dd></div>
-          <div><dt>FIRM</dt><dd>RE/MAX Mountain Properties, {SITE.officeAddress}, {SITE.officeCityZip}</dd></div>
-          <div><dt>SERVICE AREA</dt><dd>Cherokee, Clay and Graham counties, NC. Georgia and Tennessee through referral partners.</dd></div>
-        </dl>
-      </Section>
-      <CtaBand title="Let's talk about what you're looking for." primary={['Contact Matt', '/contact/']} secondary={['Browse homes for sale', '/buy/']} />
+      <Closer
+        title="Let's talk about what you're looking for."
+        text="Buying, selling, or just figuring out which side of the state line fits. Same-day replies."
+        source="website-about"
+        links={[['Homes for sale around Murphy, NC', '/buy/'], ['Sell your mountain home', '/sell/'], ['Things to do around Murphy', '/things-to-do/']]}
+      />
     </main>
   );
 }

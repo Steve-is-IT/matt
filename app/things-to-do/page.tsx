@@ -4,10 +4,8 @@ import { PageHero } from '../../components/PageHero';
 import { COPY, hero } from '../../lib/copy';
 import { buildPlaceMap } from '../../lib/geo';
 import { PLACES, CAT, SEASONS, AREAS, placeColor } from '../../lib/places';
-import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
-import { CtaBand } from '../../components/Blocks';
-import { AlertSignup } from '../../components/AlertSignup';
-import { asset } from '../../lib/asset';
+import { ThingsExplorer } from '../../components/ThingsExplorer';
+import { Section, Closer } from '../../components/Blocks';
 
 export const metadata: Metadata = pageMeta({ title: 'Things to Do in Murphy, NC, North Georgia & East Tennessee', description: '52 things to do where NC, GA and TN meet: Hiwassee Lake and Lake Chatuge, Ocoee whitewater, waterfalls, the Cherohala Skyway, Blue Ridge Scenic Railway, festivals and small towns, on one map.', path: '/things-to-do/' });
 
@@ -40,47 +38,32 @@ export default function ThingsToDoPage() {
           })),
         }}
       />
-      <PageHero {...hero(COPY.thingsToDo)} aside={<ThingsGroups />}>
-        <dl className="tstats">
-          <div><dt>PLACES</dt><dd>{PLACES.length}</dd></div>
-          <div><dt>COUNTIES</dt><dd>{AREAS.length}</dd></div>
-          <div><dt>STATES</dt><dd>{states}</dd></div>
-          <div><dt>LAKES</dt><dd>{PLACES.filter((p) => p.cats[0] === 'lakes').length}</dd></div>
-        </dl>
-      </PageHero>
+      <PageHero {...hero(COPY.thingsToDo)} actions={[['See Matt’s short list', '#picks'], ['Explore the map', '#explore']]} />
 
       {picks.length > 0 && (
-        <section className="sect sect--dark tpicks" id="picks" aria-labelledby="picks-h">
-          <div className="sect__head">
-            <span className="eyebrow eyebrow--orange">DON&rsquo;T MISS</span>
-            <h2 id="picks-h">Matt&rsquo;s short list for your first year here.</h2>
-          </div>
-          <ol className="tpicks__grid">
+        <Section id="picks" eyebrow="DON’T MISS" title="Matt's short list for your first year here." intro={`${PLACES.length} places across ${AREAS.length} counties and ${states} states are on the map below. Start with these.`}>
+          <ol className="rows rows--num rows--2 picks">
             {picks.map((p, i) => (
-              <li key={p.id} className="tpick">
-                {p.photo && <div className="tpick__img"><img src={asset(p.photo)} alt={`${p.name}, ${p.town}, ${p.state}`} loading="lazy" /></div>}
-                <span className="tpick__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="tpick__cat" style={{ color: placeColor(p) }}>{CAT[p.cats[0]].label.toUpperCase()}</span>
-                <h3>{p.name}</h3>
-                <p className="tpick__where">{p.town ? `${p.town}, ${p.state}` : p.state}</p>
-                <p>{p.blurb}</p>
-                <div className="tpick__links">
-                  <a href={`#p-${p.id}`}>On the map<span className="sr-only">: {p.name}</span></a>
-                  {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Official site<span className="sr-only"> for {p.name}</span> ↗</a>}
+              <li key={p.id}>
+                <span className="rows__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <span className="picks__cat" style={{ color: placeColor(p) }}>{CAT[p.cats[0]].label} · {p.town ? `${p.town}, ${p.state}` : p.state}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.blurb}</p>
+                  <span className="picks__links">
+                    <a href={`#p-${p.id}`}>On the map<span className="sr-only">: {p.name}</span></a>
+                    {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Official site<span className="sr-only"> for {p.name}</span> ↗</a>}
+                  </span>
                 </div>
               </li>
             ))}
           </ol>
-        </section>
+        </Section>
       )}
 
       <ThingsExplorer geo={geo} pts={pts} />
 
-      <section className="sect sect--card" id="seasons" aria-labelledby="seasons-h">
-        <div className="sect__head">
-          <span className="eyebrow eyebrow--brown">A YEAR AT A GLANCE</span>
-          <h2 id="seasons-h">Four real seasons, each with its own reasons to be here.</h2>
-        </div>
+      <Section id="seasons" wide eyebrow="A YEAR AT A GLANCE" title="Four real seasons, each with its own reasons to be here." intro="Festival dates move from year to year. Check the official site before you make the drive.">
         <div className="tseasons">
           {SEASONS.map((s) => {
             const items = PLACES.filter((p) => p.season.includes(s.key)).sort((a, b) => Number(!!b.when) - Number(!!a.when));
@@ -89,7 +72,7 @@ export default function ThingsToDoPage() {
                 <h3>{s.label}</h3>
                 <p className="tseason__note">{s.note}</p>
                 <ul>
-                  {items.slice(0, 7).map((p) => (
+                  {items.slice(0, 6).map((p) => (
                     <li key={p.id}>
                       <a href={`#p-${p.id}`}>{p.name}</a>
                       {p.when && <span>{p.when}</span>}
@@ -100,15 +83,15 @@ export default function ThingsToDoPage() {
             );
           })}
         </div>
-        <p className="tseasons__foot">Festival dates move from year to year. Check the official site before you make the drive.</p>
-      </section>
+      </Section>
 
-      <AlertSignup source="website-things-alerts" title="Like it here? Watch what comes up for sale." />
-      <CtaBand
+      <Closer
         title="Want to live closer to all of this?"
-        text="Tell Matt what you like to do on a Saturday, and he will point you to the towns, lakes and roads that fit."
-        primary={['Talk to Matt', '/contact/']}
-        secondary={['Browse mountain homes for sale', '/buy/']}
+        text="Tell Matt what you like to do on a Saturday, and he'll point you to the towns, lakes and roads that fit."
+        source="website-things-to-do"
+        placeholder="Lake, trails, small town, close to Atlanta…"
+        topics={['Help me pick a town', 'Send me new listings that fit', 'Just a question']}
+        links={[['Lake homes and cabins for sale', '/buy/'], ['Compare NC, GA & TN taxes', '/compare/'], ['Second homes & short-term rental rules', '/second-homes/']]}
       />
     </main>
   );

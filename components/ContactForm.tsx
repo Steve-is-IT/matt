@@ -13,10 +13,11 @@ type Props = {
   listen?: boolean; // accept "Ask Matt" prefills from listings on the same page
   initialMessage?: string;
   className?: string;
+  topics?: string[]; // optional "I'd like…" choices, sent as `topic`
 };
 
 /** Lead form. Sends through lib/send.ts; until a form key or webhook is set it says plainly that nothing was sent. */
-export function ContactForm({ heading = 'Send Matt a message', placeholder = 'What are you looking for?', source, mode = 'message', listen, initialMessage, className = 'contact' }: Props) {
+export function ContactForm({ heading = 'Send Matt a message', placeholder = 'What are you looking for?', source, mode = 'message', listen, initialMessage, className = 'contact', topics }: Props) {
   const msgRef = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'preview' | 'error'>('idle');
   useEffect(() => {
@@ -53,6 +54,12 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
         <>
           <label className="sr-only" htmlFor="c-address">Property address</label>
           <input id="c-address" name="address" type="text" placeholder="Property address" autoComplete="street-address" required />
+        </>
+      )}
+      {topics && topics.length > 0 && (
+        <>
+          <label className="sr-only" htmlFor="c-topic">What can Matt help with?</label>
+          <select id="c-topic" name="topic" defaultValue={topics[0]}>{topics.map((t) => <option key={t}>{t}</option>)}</select>
         </>
       )}
       <label className="sr-only" htmlFor="c-msg">Message</label>

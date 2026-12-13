@@ -1,66 +1,104 @@
 import Link from 'next/link';
 import { JsonLd } from '../lib/seo';
+import { SITE } from '../lib/site';
+import { ContactForm } from './ContactForm';
+import { RIDGES } from '../lib/scene';
 
-/** Building blocks for the inner pages, in the home page's design language. */
+/**
+ * Building blocks for the inner pages. One system, used the same way everywhere:
+ * - Section: heading on the left, content on the right (or full width with `wide`), divided by a hairline.
+ * - Rows: a ruled list (steps, checklists, promises). No boxes.
+ * - Faq: a ruled accordion.
+ * - Closer: the one call to action at the bottom of a page, with the contact form.
+ */
 
-export function Section({ id, eyebrow, title, intro, tone = 'cream', children }: {
-  id?: string; eyebrow?: string; title: string; intro?: React.ReactNode; tone?: 'cream' | 'dark' | 'card'; children?: React.ReactNode;
+export function Section({ id, eyebrow, title, intro, wide, dark, children }: {
+  id?: string; eyebrow?: string; title: string; intro?: React.ReactNode; wide?: boolean; dark?: boolean; children?: React.ReactNode;
 }) {
   const hid = id ? `${id}-h` : undefined;
   return (
-    <section className={`sect sect--${tone}`} id={id} aria-labelledby={hid}>
-      <div className="sect__head">
-        {eyebrow && <span className={`eyebrow ${tone === 'dark' ? 'eyebrow--orange' : 'eyebrow--brown'}`}>{eyebrow}</span>}
+    <section className={`ix ${wide ? 'ix--wide' : ''} ${dark ? 'ix--dark' : ''}`} id={id} aria-labelledby={hid}>
+      <div className="ix__head">
+        {eyebrow && <span className="ix__eyebrow">{eyebrow}</span>}
         <h2 id={hid}>{title}</h2>
-        {intro && <p className="sect__intro">{intro}</p>}
+        {intro && <p className="ix__intro">{intro}</p>}
       </div>
-      {children}
+      <div className="ix__body">{children}</div>
     </section>
   );
 }
 
-export function Steps({ items }: { items: { title: string; text: React.ReactNode }[] }) {
+/** Ruled list. `numbered` shows 01, 02…; `cols={2}` for short items. */
+export function Rows({ items, numbered, cols = 1 }: { items: { title: string; text: React.ReactNode }[]; numbered?: boolean; cols?: 1 | 2 }) {
+  const Tag = numbered ? 'ol' : 'ul';
   return (
-    <ol className="steps">
-      {items.map((s, i) => (
-        <li key={s.title}>
-          <span className="steps__n">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
+    <Tag className={`rows rows--${cols} ${numbered ? 'rows--num' : ''}`}>
+      {items.map((r, i) => (
+        <li key={r.title}>
+          {numbered && <span className="rows__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
         </li>
       ))}
-    </ol>
+    </Tag>
   );
 }
 
-export function Cards({ items, cols = 3 }: { items: { label?: string; title: string; text: React.ReactNode; href?: string; link?: string }[]; cols?: 2 | 3 | 4 }) {
+export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.filter((f) => typeof f.a === 'string').map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
   return (
-    <div className={`cards cards--${cols}`}>
-      {items.map((c) => (
-        <article key={c.title} className="card">
-          {c.label && <span className="card__label">{c.label}</span>}
-          <h3>{c.title}</h3>
-          <p>{c.text}</p>
-          {c.href && <Link className="card__link" href={c.href}>{c.link ?? 'Learn more'} →</Link>}
-        </article>
+    <div className="qa">
+      <JsonLd data={ld} />
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
       ))}
     </div>
   );
 }
 
-export function Checklist({ items }: { items: { title: string; text: React.ReactNode }[] }) {
+const tel = (s: string | null) => (s ? s.replace(/[^\d+]/g, '') : '');
+
+/** The single call to action at the end of an inner page: a short pitch, call/text, the contact form and a few next links. */
+export function Closer({ title, text, source, mode = 'message', placeholder, topics, links = [], listen }: {
+  listen?: boolean; title: string; text?: string; source: string; mode?: 'message' | 'value'; placeholder?: string; topics?: string[]; links?: [string, string][];
+}) {
+  const t = tel(SITE.agentPhone);
   return (
-    <ul className="check">
-      {items.map((c) => (
-        <li key={c.title}>
-          <span className="check__box" aria-hidden="true" />
-          <div><h3>{c.title}</h3><p>{c.text}</p></div>
-        </li>
-      ))}
-    </ul>
+    <section className="closer" aria-labelledby="closer-h">
+      <svg className="closer__art" viewBox="0 400 1280 420" preserveAspectRatio="none" aria-hidden="true">
+        {RIDGES.map((r, i) => <path key={i} d={r.d} fill={r.fill} />)}
+      </svg>
+      <div className="closer__pitch">
+        <span className="ix__eyebrow">TALK TO MATT</span>
+        <h2 id="closer-h">{title}</h2>
+        {text && <p>{text}</p>}
+        {t && (
+          <div className="closer__call">
+            <a className="btn btn--orange" href={`tel:${t}`}>Call {SITE.agentPhone}</a>
+            <a className="btn btn--ghost" href={`sms:${t}`}>Text Matt</a>
+          </div>
+        )}
+        {links.length > 0 && (
+          <nav className="closer__links" aria-label="Keep exploring">
+            {links.map(([label, href]) => <Link key={href} href={href}>{label} <span aria-hidden="true">→</span></Link>)}
+          </nav>
+        )}
+      </div>
+      <ContactForm listen={listen} source={source} mode={mode} placeholder={placeholder} topics={topics} heading={mode === 'value' ? 'Request a home value' : 'Send Matt a message'} className="contact contact--card closer__form" />
+    </section>
   );
 }
 
+/** Slim end-of-page link band (used where the page already has a form, e.g. articles). */
 export function CtaBand({ title, text, primary, secondary }: { title: string; text?: string; primary: [string, string]; secondary?: [string, string] }) {
   return (
     <section className="ctaband" aria-label={title}>
@@ -73,51 +111,5 @@ export function CtaBand({ title, text, primary, secondary }: { title: string; te
         {secondary && <Link className="btn btn--ghost" href={secondary[1]}>{secondary[0]}</Link>}
       </div>
     </section>
-  );
-}
-
-export function Note({ children, tone = 'light' }: { children: React.ReactNode; tone?: 'light' | 'dark' }) {
-  return <p className={`note note--${tone}`}>{children}</p>;
-}
-
-export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.filter((f) => typeof f.a === 'string').map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-  return (
-    <div className="faq">
-      <JsonLd data={ld} />
-      {items.map((f) => (
-        <details key={f.q}>
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  );
-}
-
-/** Review slots: real reviews only, from clients who agreed to be quoted. */
-export function Reviews({ count = 3 }: { count?: number }) {
-  return (
-    <div className="cards cards--3">
-      {Array.from({ length: count }, (_, i) => (
-        <figure key={i} className="card review">
-          <span className="review__stars" aria-hidden="true">★★★★★</span>
-          <blockquote><mark className="ph">[CLIENT REVIEW {i + 1}: a real quote, used with permission]</mark></blockquote>
-          <figcaption><mark className="ph">[FIRST NAME, TOWN]</mark></figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
-
-export function JumpNav({ items }: { items: [string, string][] }) {
-  return (
-    <nav className="jump" aria-label="On this page">
-      {items.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
-    </nav>
   );
 }
