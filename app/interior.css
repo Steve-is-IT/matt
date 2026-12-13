@@ -196,3 +196,12 @@
 .tstart .tstats div { min-width: 0; padding: 16px 18px; }
 .tstart .tstats dd { font-size: 34px; }
 @media (max-width: 1080px) and (min-width: 641px) { .tstart .tstats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Headings and intros use the full content width (no narrow left column) */
+.ix { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.ix__head, .ix--wide .ix__head { position: static; max-width: none; }
+.ix h1, .ix h2 { text-wrap: wrap; }
+.ix__intro { max-width: 900px; }
+.listings h1 { max-width: none; text-wrap: wrap; }
+.closer h2 { max-width: none; text-wrap: wrap; }
+@media (max-width: 1080px) { .ix__head { max-width: none; } }
