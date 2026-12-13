@@ -172,7 +172,7 @@
 
 /* No hero on inner pages: nav, then the first section carries the H1 */
 .pnav { border-bottom: 1px solid var(--hair); background: var(--cream); }
-.pnav + .listings { padding-top: 56px; }
+.mridge + .listings { padding-top: 56px; }
 .listings h1 { font-weight: 800; font-size: 54px; line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance; max-width: 22ch; }
 .ix--top { padding-top: 72px; }
 .ix h1, .split__copy h1 { font-weight: 800; font-size: 48px; line-height: 0.96; letter-spacing: -0.04em; text-wrap: balance; }
@@ -185,7 +185,7 @@
 .tstart .tstats { margin: 0; }
 @media (max-width: 1080px) { .tstart { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 640px) {
-  .pnav + .listings { padding-top: 36px; }
+  .mridge + .listings { padding-top: 36px; }
   .listings h1 { font-size: 36px; }
   .ix--top, .split.about { padding-top: 40px; }
   .ix h1, .split__copy h1, .prose--top h1 { font-size: 34px; }
@@ -205,3 +205,10 @@
 .listings h1 { max-width: none; text-wrap: wrap; }
 .closer h2 { max-width: none; text-wrap: wrap; }
 @media (max-width: 1080px) { .ix__head { max-width: none; } }
+
+/* Mini ridgeline under the menu on inner pages */
+.pnav { border-bottom: 0; }
+.mridge { display: block; width: 100%; height: 56px; background: var(--cream); }
+.phero { border-bottom: 0; }
+.phero .mridge { margin-bottom: 24px; }
+@media (max-width: 640px) { .mridge { height: 36px; } }

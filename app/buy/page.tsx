@@ -18,7 +18,7 @@ export default function BuyPage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('Homes for sale', '/buy/')} />
-      <PageNav />
+      <PageNav tone="dark" />
 
       <Listings browse titleAs="h1" eyebrow="SEARCH LISTINGS" heading="Mountain homes and land for sale" />
       <IdxWidget title="More homes for sale near Murphy" />

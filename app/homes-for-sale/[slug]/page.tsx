@@ -58,7 +58,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
     <main>
       <JsonLd data={crumbs} />
       <JsonLd data={placeLd} />
-      <PageNav />
+      <PageNav tone="dark" />
 
       <Listings browse titleAs="h1" initial={a.query} eyebrow={`${a.name.toUpperCase()} LISTINGS`} heading={a.kind === 'lake' ? `${a.name} homes and lots` : `Homes and land in ${a.name}`} />
 
