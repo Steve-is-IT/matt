@@ -10,7 +10,7 @@ const PX = (v: number) => ((v / MAP_W) * 100).toFixed(2) + '%';
 const PY = (v: number) => ((v / MAP_H) * 100).toFixed(2) + '%';
 const STATES: StateKey[] = ['NC', 'GA', 'TN'];
 const EVT = 'ttd:filter';
-const PAGE = 12;
+const PAGE = 4;
 /** Town labels that crowd their neighbours on small maps. */
 const MINOR = ['Ducktown', 'McCaysville', 'Young Harris', 'Marble', 'Brasstown', 'Andrews'];
 
