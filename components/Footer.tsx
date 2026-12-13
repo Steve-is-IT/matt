@@ -7,10 +7,13 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__top">
+        <div className="footer__id">
         <div className="footer__lockup">
           <span>Matt Nicholson</span>
           <span className="footer__rule" aria-hidden="true" />
           <span>RE/MAX Mountain Properties</span>
+        </div>
+        {SITE.slogan && <span className="footer__slogan">{SITE.slogan}</span>}
         </div>
         {/* Official artwork only: RE/MAX logo, Equal Housing Opportunity, REALTOR® */}
         <span className="footer__logos">

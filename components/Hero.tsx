@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Brand, Nav } from './Nav';
 import { COPY } from '../lib/copy';
+import { SITE } from '../lib/site';
 import type { Fill } from '../lib/scene';
 import { runListingSearch, askMatt } from '../lib/listings/bus';
 import { PRICE_BANDS } from '../lib/listings/search';
@@ -52,7 +53,16 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
       </header>
 
       <div className="hero__copy">
-        <span className="eyebrow eyebrow--brown hero__towns">{COPY.home.eyebrow}</span>
+        <div className="hero__kicker">
+          {SITE.slogan && (
+            <a className="slogan" href={SITE.agentPhone ? `tel:${SITE.agentPhone.replace(/\D/g, '')}` : '/contact/'}>
+              <span className="slogan__dots" aria-hidden="true"><i /><i /><i /></span>
+              <strong>{SITE.slogan}</strong>
+              {SITE.agentPhone && <span className="slogan__phone">{SITE.agentPhone}</span>}
+            </a>
+          )}
+          <span className="eyebrow eyebrow--brown hero__towns">{COPY.home.eyebrow}</span>
+        </div>
         <h1>{COPY.home.title}</h1>
         <p className="hero__lede hero__lede--d">{COPY.home.lede}</p>
         <p className="hero__lede hero__lede--m">{COPY.home.ledeMobile || COPY.home.lede}</p>

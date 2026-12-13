@@ -235,6 +235,7 @@ collections:
         format: json
         fields:
           - { name: agentPhone, label: Matt's cell, widget: string }
+          - { name: slogan, label: Slogan (home page and footer), widget: string, required: false, hint: "Leave blank to hide it." }
           - { name: agentEmail, label: Matt's email, widget: string, required: false }
           - { name: ncLicense, label: NC license number, widget: string, required: false }
           - { name: firmPhone, label: Office phone, widget: string }

@@ -927,3 +927,24 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .tcard__cats, .tcard__when span, .tcard__pick, .fhome__courtesy, .listing__courtesy, .listing__sample, .tgroup em { font-size: 10.5px; }
   .eyebrow { font-size: 11.5px; }
 }
+
+/* Slogan: hero tagline and footer */
+.hero__kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: -6px; }
+.slogan { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px 6px 14px; border-radius: 999px; background: var(--ink); color: var(--cream); text-decoration: none; box-shadow: 0 8px 20px rgba(31, 42, 28, 0.18); transition: transform 0.2s ease; }
+.slogan:hover { color: var(--cream); transform: translateY(-1px); }
+.slogan strong { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+.slogan__phone { font: 500 13px var(--monof); letter-spacing: 0.03em; background: var(--orange); color: var(--ink); padding: 5px 10px; border-radius: 999px; }
+.slogan__dots { display: inline-flex; gap: 3px; }
+.slogan__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rust); }
+.slogan__dots i:nth-child(2) { background: var(--sun); }
+.slogan__dots i:nth-child(3) { background: var(--sage); }
+.footer__id { display: flex; flex-direction: column; gap: 4px; }
+.footer__slogan { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: var(--orange); }
+@media (max-width: 1180px) and (min-width: 641px) { .hero__copy { padding-top: 28px; } }
+@media (max-width: 1180px) { .hero__kicker .hero__towns { display: none; } }
+@media (max-width: 640px) {
+  .hero__kicker { margin-bottom: 0; }
+  .slogan { min-height: 36px; padding: 5px 6px 5px 12px; }
+  .slogan strong { font-size: 14.5px; }
+  .slogan__phone { font-size: 11.5px; padding: 4px 8px; }
+}

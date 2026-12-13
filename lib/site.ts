@@ -15,6 +15,7 @@ export const SITE = {
   agentName: 'Matt Nicholson',
   firmName: 'RE/MAX Mountain Properties',
   teamName: 'The Poltrock Team',
+  slogan: v((settings as { slogan?: string }).slogan) as string | null,
   firmPhone: v(settings.firmPhone) as string | null,
   agentPhone: v(settings.agentPhone) as string | null,
   agentEmail: v(settings.agentEmail) as string | null,
