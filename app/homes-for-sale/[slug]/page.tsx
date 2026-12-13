@@ -60,9 +60,9 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       <JsonLd data={placeLd} />
       <PageNav />
 
-      <Listings browse titleAs="h1" initial={a.query} eyebrow={`${a.kind === 'lake' ? 'LAKE HOMES' : 'HOMES FOR SALE'} · ${a.county.toUpperCase()} COUNTY, NC`} heading={a.h1} />
+      <Listings browse titleAs="h1" initial={a.query} eyebrow={`${a.name.toUpperCase()} LISTINGS`} heading={a.kind === 'lake' ? `${a.name} homes and lots` : `Homes and land in ${a.name}`} />
 
-      <Section id="facts" eyebrow="AT A GLANCE" intro={a.lede} title={`${a.kind === 'lake' ? a.name : a.name + ', NC'} in five numbers.`}>
+      <Section id="facts" eyebrow="AT A GLANCE" title={`${a.kind === 'lake' ? a.name : a.name + ', NC'} in five numbers.`}>
         <dl className="ruled">
           <div><dt>County</dt><dd>{a.county} County, North Carolina</dd></div>
           <div><dt>Elevation</dt><dd>About {a.town.elev} ft{a.kind === 'lake' ? ` (${a.town.name})` : ''}</dd></div>

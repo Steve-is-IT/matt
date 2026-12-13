@@ -21,7 +21,7 @@ export default function SecondHomesPage() {
       <JsonLd data={breadcrumbLd('Second homes & rentals', '/second-homes/')} />
       <PageNav />
 
-      <Section id="basics" h1 eyebrow={data.eyebrow} title={data.title} intro={<>{data.lede} Start with these four checks, then see the <a href="#counties">rules by county</a>.</>}>
+      <Section id="basics" h1 eyebrow="BEFORE YOU BUY" title="Four things every rental buyer should check.">
         <Rows numbered cols={2} items={data.basics} />
       </Section>
 
