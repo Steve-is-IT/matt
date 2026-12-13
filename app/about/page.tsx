@@ -26,9 +26,8 @@ export default function AboutPage() {
       <section className="split about" id="bio" aria-labelledby="bio-h">
         <div className="split__photo">{COPY.about.photo ? <img src={asset(COPY.about.photo)} alt="Matt Nicholson, real estate broker in Murphy, NC" /> : <PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" />}</div>
         <div className="split__copy">
-          <span className="ix__eyebrow">ABOUT MATT NICHOLSON · REAL ESTATE BROKER, MURPHY, NC</span>
+          <span className="ix__eyebrow">HI, I&rsquo;M MATT</span>
           <h1 id="bio-h">{COPY.about.bioHeading}</h1>
-          <p className="about__lede">{COPY.about.lede}</p>
           {story.map((t, i) => <p key={i}>{t}</p>)}
           {story.length < 3 && <p><mark className="ph">[MATT&rsquo;S STORY: how he came to Murphy, what he did before real estate, what he does on a day off]</mark></p>}
         </div>

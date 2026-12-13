@@ -179,7 +179,6 @@
 .ix--top .ix__intro { font-size: 18px; }
 .compare h1 { font-weight: 800; letter-spacing: -0.04em; }
 .split.about { padding-top: 72px; }
-.about__lede { font-size: 19px !important; color: var(--ink) !important; }
 .prose--top h1 { font-weight: 800; font-size: 48px; letter-spacing: -0.04em; line-height: 1; margin-top: 24px; }
 .prose__date { font: 500 11.5px var(--monof); letter-spacing: 0.08em; color: var(--label); text-transform: uppercase; }
 .tstart { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px 80px; align-items: start; }

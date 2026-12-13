@@ -20,7 +20,7 @@ export default function BuyPage() {
       <JsonLd data={breadcrumbLd('Homes for sale', '/buy/')} />
       <PageNav />
 
-      <Listings browse titleAs="h1" eyebrow="HOMES FOR SALE · MURPHY, NC" heading="Homes, cabins and land for sale around Murphy, NC" />
+      <Listings browse titleAs="h1" eyebrow="SEARCH LISTINGS" heading="Mountain homes and land for sale" />
       <IdxWidget title="More homes for sale near Murphy" />
 
       <Section id="areas" eyebrow="BROWSE BY AREA" title="Homes for sale by town and lake." intro="Cherokee, Clay and Graham counties, North Carolina. Looking in North Georgia or East Tennessee? Matt connects you with a trusted local agent.">

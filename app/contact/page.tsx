@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageNav } from '../../components/PageNav';
-import { COPY } from '../../lib/copy';
 import { Ph } from '../../components/Ph';
 import { SITE, PH } from '../../lib/site';
 import { Section, Faq, Closer } from '../../components/Blocks';
@@ -24,7 +23,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbLd('Contact', '/contact/')} />
       <PageNav />
 
-      <Section id="details" h1 eyebrow={COPY.contact.eyebrow} title={COPY.contact.title} intro={COPY.contact.lede}>
+      <Section id="details" h1 eyebrow="DETAILS" title="Phone, email and office.">
         <dl className="ruled">
           <div><dt>Matt&rsquo;s cell, call or text</dt><dd>{tel ? <a href={`tel:${tel}`}>{SITE.agentPhone}</a> : <Ph value={null} label={PH.agentPhone} />}</dd></div>
           <div><dt>Email</dt><dd>{SITE.agentEmail ? <a href={`mailto:${SITE.agentEmail}`}>{SITE.agentEmail}</a> : <mark className="ph">[AGENT EMAIL]</mark>}</dd></div>

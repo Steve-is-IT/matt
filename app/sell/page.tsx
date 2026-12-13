@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
 import { PageNav } from '../../components/PageNav';
-import { COPY } from '../../lib/copy';
 import { NetProceedsCalc } from '../../components/Calculators';
 import { Section, Rows, Faq, Closer } from '../../components/Blocks';
 
@@ -17,7 +16,7 @@ export default function SellPage() {
       <JsonLd data={breadcrumbLd('Sell', '/sell/')} />
       <PageNav />
 
-      <Section id="net" wide h1 eyebrow={COPY.sell.eyebrow} title={COPY.sell.title} intro={<>{COPY.sell.lede} <a href="#contact">Get a free home value</a>, or start with what you&rsquo;d walk away with below. In North Carolina the seller pays the excise tax ($1 per $500) and usually the deed preparation.</>}>
+      <Section id="net" wide h1 eyebrow="SELLER NET SHEET" title="What you'd walk away with" intro="A rough estimate after the mortgage payoff and costs of sale. In North Carolina the seller pays the excise tax ($1 per $500) and usually the deed preparation.">
         <NetProceedsCalc />
       </Section>
 
