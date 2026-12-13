@@ -51,6 +51,8 @@ export function ThingsExplorer({ geo, pts, h1 }: { geo: MapGeo; pts: { id: strin
   const [active, setActive] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [limit, setLimit] = useState(PAGE);
+  /** A place opened from a link or a map dot is shown first, so the list stays at PAGE cards. */
+  const [pin, setPin] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const xy = useMemo(() => Object.fromEntries(pts.map((p) => [p.id, p])), [pts]);
 
@@ -64,11 +66,11 @@ export function ThingsExplorer({ geo, pts, h1 }: { geo: MapGeo; pts: { id: strin
     const s = sp.get('state')?.toUpperCase();
     if (s && (STATES as string[]).includes(s)) setSt(s as StateKey);
     const on = (e: Event) => { setCats((e as CustomEvent<{ cats: CatKey[] }>).detail.cats); setArea(''); setSt('all'); setQ(''); setLimit(PAGE); };
-    // "On the map" links (#p-<id>) from the picks and seasons: show everything, then jump to the card.
+    // "On the map" links (#p-<id>) from the picks, seasons and landmark card: clear filters and put that place first.
     const onHash = () => {
       const id = window.location.hash.startsWith('#p-') ? window.location.hash.slice(3) : '';
       if (!PLACES.some((p) => p.id === id)) return;
-      setCats([]); setArea(''); setSt('all'); setQ(''); setLimit(PLACES.length);
+      setCats([]); setArea(''); setSt('all'); setQ(''); setPin(id);
       window.setTimeout(() => {
         document.getElementById(`p-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setActive(id); setFlash(id);
@@ -87,7 +89,8 @@ export function ThingsExplorer({ geo, pts, h1 }: { geo: MapGeo; pts: { id: strin
     (!area || placeArea(p) === area) &&
     (!needle || `${p.name} ${p.town} ${p.county} ${p.blurb} ${p.cats.map((c) => CAT[c].label).join(' ')}`.toLowerCase().includes(needle));
   const matchCat = (p: Place) => !cats.length || p.cats.some((c) => cats.includes(c));
-  const shown = PLACES.filter((p) => base(p) && matchCat(p));
+  const matched = PLACES.filter((p) => base(p) && matchCat(p));
+  const shown = pin && matched.some((p) => p.id === pin) ? [matched.find((p) => p.id === pin)!, ...matched.filter((p) => p.id !== pin)] : matched;
   const shownIds = new Set(shown.map((p) => p.id));
   const catCount = (k: CatKey) => PLACES.filter((p) => base(p) && p.cats.includes(k)).length;
   const areaCounty = area ? (() => { const a = AREAS.find((x) => x.key === area)!; return FIPS[a.state] + '-' + a.label.split(' Co.')[0]; })() : '';
@@ -104,11 +107,10 @@ export function ThingsExplorer({ geo, pts, h1 }: { geo: MapGeo; pts: { id: strin
   };
   const activePlace = active ? PLACES.find((p) => p.id === active) : undefined;
 
-  useEffect(() => setLimit((l) => (l === PLACES.length ? l : PAGE)), [q, st, area, cats]);
+  useEffect(() => setLimit(PAGE), [q, st, area, cats]);
 
   const goTo = (id: string) => {
-    const idx = shown.findIndex((p) => p.id === id);
-    if (idx >= limit) setLimit(idx + 1);
+    if (shown.findIndex((p) => p.id === id) >= limit) setPin(id);
     setActive(id);
     setFlash(id);
     window.setTimeout(() => document.getElementById(`p-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
