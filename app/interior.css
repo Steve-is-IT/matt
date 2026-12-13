@@ -243,3 +243,38 @@
   .ttdpage .mridge + .ix--top { padding-top: 20px; }
   .ttdpage .closer { padding-top: 105px; padding-bottom: 32px; }
 }
+
+/* Things to Do filters: a quiet ruled bar of text controls instead of pills */
+.ttd .ttd__bar { gap: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); width: 100%; flex-wrap: nowrap; }
+.ttd .ttd__bar > * { padding: 0 20px; border-left: 1px solid var(--hair); }
+.ttd .ttd__bar > :first-child { padding-left: 0; border-left: 0; flex: 1; }
+.ttd .ttd__search input { width: 100%; height: 52px; border: 0; border-radius: 0; background: none; padding: 0; font-size: 16px; }
+.ttd .ttd__search input:focus { outline: none; }
+.ttd .ttd__search:focus-within { box-shadow: inset 0 -2px 0 var(--orange); }
+.ttd .ttd__area select { height: 52px; border: 0; border-radius: 0; background-color: transparent; padding: 0 26px 0 0; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.ttd .seg { height: 52px; background: none; border: 0; border-left: 1px solid var(--hair); border-radius: 0; padding: 0 20px; gap: 20px; align-items: center; }
+.ttd .seg button { height: 52px; padding: 0; border-radius: 0; font-size: 15px; font-weight: 600; color: var(--muted); box-shadow: inset 0 -2px 0 transparent; }
+.ttd .seg button:hover { color: var(--ink); }
+.ttd .seg button[aria-pressed='true'] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--orange); }
+.ttd .ttd__chips { gap: 6px 22px; padding: 2px 0 6px; }
+.ttd .chip { padding: 4px 0; border: 0; border-radius: 0; background: none; font-size: 14.5px; font-weight: 600; color: var(--body); gap: 7px; box-shadow: inset 0 -2px 0 transparent; }
+.ttd .chip:hover { color: var(--ink); border: 0; }
+.ttd .chip[aria-pressed='true'] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--orange); }
+.ttd .chip[aria-pressed='true'] em { color: var(--muted); }
+.ttd .chip:disabled { opacity: 0.35; }
+.ttd .chip i { width: 7px; height: 7px; }
+@media (max-width: 900px) {
+  .ttd .ttd__bar { flex-wrap: wrap; }
+  .ttd .ttd__bar > :first-child { flex: 1 1 100%; border-bottom: 1px solid var(--hair); }
+  .ttd .seg { border-left: 0; padding-left: 0; flex: 1 1 auto; }
+  .ttd .ttd__area { flex: 1 1 auto; }
+}
+@media (max-width: 640px) {
+  .ttd .ttd__bar { flex-wrap: wrap; }
+  .ttd .seg { flex: 0 0 auto; gap: 16px; padding-right: 16px; }
+  .ttd .seg button { flex: 0 0 auto; min-width: 0; }
+  .ttd .ttd__bar .ttd__area { flex: 1 1 0; min-width: 0; padding: 0 0 0 16px; border-left: 1px solid var(--hair); }
+  .ttd .ttd__area select { width: 100%; }
+  .ttd .ttd__chips { padding: 2px 18px 6px; }
+  .ttd .chip { min-height: 40px; }
+}
