@@ -161,3 +161,11 @@
 .drives__t small { color: var(--label); }
 .nearby h3 a { color: var(--ink); text-decoration: none; }
 .nearby h3 a:hover { color: var(--green); }
+
+/* Inner page header: compact, no ridge band (only the home page has a hero) */
+.phero { padding-bottom: 64px; border-bottom: 1px solid var(--hair); }
+.phero--aside { padding-bottom: 64px; }
+.phero h1 { font-size: clamp(36px, 4vw, 52px); max-width: 18ch; }
+.phero__lede { font-size: 18px; }
+.phero:has(+ .listings) { border-bottom: 0; }
+@media (max-width: 640px) { .phero, .phero--aside { padding-bottom: 40px; } }

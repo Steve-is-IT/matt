@@ -4,7 +4,7 @@ import { PageHero } from '../../components/PageHero';
 import { COPY, hero } from '../../lib/copy';
 import { buildPlaceMap } from '../../lib/geo';
 import { PLACES, CAT, SEASONS, AREAS, placeColor } from '../../lib/places';
-import { ThingsExplorer } from '../../components/ThingsExplorer';
+import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
 import { Section, Closer } from '../../components/Blocks';
 
 export const metadata: Metadata = pageMeta({ title: 'Things to Do in Murphy, NC, North Georgia & East Tennessee', description: '52 things to do where NC, GA and TN meet: Hiwassee Lake and Lake Chatuge, Ocoee whitewater, waterfalls, the Cherohala Skyway, Blue Ridge Scenic Railway, festivals and small towns, on one map.', path: '/things-to-do/' });
@@ -38,10 +38,17 @@ export default function ThingsToDoPage() {
           })),
         }}
       />
-      <PageHero {...hero(COPY.thingsToDo)} actions={[['See Matt’s short list', '#picks'], ['Explore the map', '#explore']]} />
+      <PageHero {...hero(COPY.thingsToDo)} aside={<ThingsGroups />}>
+        <dl className="tstats">
+          <div><dt>PLACES</dt><dd>{PLACES.length}</dd></div>
+          <div><dt>COUNTIES</dt><dd>{AREAS.length}</dd></div>
+          <div><dt>STATES</dt><dd>{states}</dd></div>
+          <div><dt>LAKES</dt><dd>{PLACES.filter((p) => p.cats[0] === 'lakes').length}</dd></div>
+        </dl>
+      </PageHero>
 
       {picks.length > 0 && (
-        <Section id="picks" eyebrow="DON’T MISS" title="Matt's short list for your first year here." intro={`${PLACES.length} places across ${AREAS.length} counties and ${states} states are on the map below. Start with these.`}>
+        <Section id="picks" eyebrow="DON’T MISS" title="Matt's short list for your first year here.">
           <ol className="rows rows--num rows--2 picks">
             {picks.map((p, i) => (
               <li key={p.id}>
