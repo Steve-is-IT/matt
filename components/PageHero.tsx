@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import { RIDGES } from '../lib/scene';
 import { Brand, Nav } from './Nav';
 
-/** Header for inner pages: same brand + nav and ridge band as the home hero, the page title, a short lede and at most two actions. */
+/** Header for inner pages (no hero: that is the home page's alone): brand + nav, the page title, a short lede and at most two actions. */
 export function PageHero({ eyebrow, title, lede, actions, children, aside }: {
   eyebrow: string; title: string; lede?: React.ReactNode; actions?: [string, string][]; children?: React.ReactNode; aside?: React.ReactNode;
 }) {
@@ -24,9 +23,6 @@ export function PageHero({ eyebrow, title, lede, actions, children, aside }: {
   );
   return (
     <section className={`phero ${aside ? 'phero--aside' : ''}`} aria-labelledby="page-h">
-      <svg className="phero__art" viewBox="0 400 1280 420" preserveAspectRatio="none" aria-hidden="true">
-        {RIDGES.map((r, i) => <path key={i} d={r.d} fill={r.fill} />)}
-      </svg>
       <header className="hero__head">
         <Brand />
         <Nav />
