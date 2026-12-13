@@ -27,6 +27,8 @@ export const SITE = {
   showSampleListings: settings.showSampleListings !== false,
   listingFirm: v(settings.defaultListingFirm) as string | null,
   teamSiteUrl: 'https://thepoltrockteam.com',
+  /** Gutter background on wide screens: topo (real terrain map), forest, or forest-parallax. */
+  backdrop: (['topo', 'forest', 'forest-parallax'].includes(S.backdrop as string) ? S.backdrop : 'forest') as 'topo' | 'forest' | 'forest-parallax',
   /** Lofty IDX (The Poltrock Team, Matt as assigned agent). All four are set in the admin under Site settings; blank = off. */
   idx: {
     /** Matt's Lofty search page. May contain {q} {min} {max} {type} {beds} {acres}, filled from the on-site search. */

@@ -4,6 +4,7 @@ import './globals.css';
 import { FirmBar } from '../components/FirmBar';
 import { Footer } from '../components/Footer';
 import { MobileContactBar } from '../components/MobileContactBar';
+import { Backdrop } from '../components/Backdrop';
 import { SITE_URL, INDEXABLE, agentLd, JsonLd } from '../lib/seo';
 
 const sans = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800', '900'], variable: '--font-sans', display: 'swap' });
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <JsonLd data={agentLd()} />
+        <Backdrop />
         <div className="page">
           <FirmBar />
           {children}

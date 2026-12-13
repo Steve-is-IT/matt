@@ -36,10 +36,26 @@ button { cursor: pointer; }
 h1, h2, h3 { margin: 0; }
 .page { max-width: 1280px; margin: 0 auto; background: var(--cream); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 60px rgba(8, 12, 6, 0.45); overflow-x: clip; }
 @media (max-width: 1280px) { .page { box-shadow: none; } }
-/* Wide screens: a quiet forest stays put in the side gutters while the page scrolls.
-   A fixed pseudo-element (not background-attachment: fixed) so it holds still on iOS too. */
+/* Wide screens: a fixed backdrop fills the side gutters while the page scrolls (components/Backdrop.tsx).
+   Fixed elements (not background-attachment: fixed) so it holds still on iOS too. --f is scroll progress 0..1. */
+.backdrop { display: none; }
 @media (min-width: 1281px) {
-  body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #1a2316 url('./forest.svg') center bottom / cover no-repeat; }
+  .backdrop { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #1a2316; --f: 0; }
+  .backdrop i { position: absolute; inset: 0; will-change: transform; }
+  .backdrop--forest { background: #1a2316 url('./forest.svg') center bottom / cover no-repeat; }
+  /* Topo: each half pinned to its outer edge so the state names and elevations always show; drifts up as you scroll. */
+  .backdrop--topo { background: #1b2617; }
+  .bd-map { position: absolute; left: 0; right: 0; top: 0; height: 125%; transform: translate3d(0, calc(var(--f) * -25vh), 0); will-change: transform; }
+  .bd-map i { width: 50%; background: url('./backdrops/topo-corner.svg') no-repeat; background-size: auto 100%; }
+  .bd-map .bd-l { left: 0; right: auto; background-position: left top; }
+  .bd-map .bd-r { left: auto; right: 0; background-position: right top; }
+  /* Forest parallax: front trees climb fastest as you scroll. ::after fills below each moved layer. */
+  .backdrop--forest-parallax { background: #1a2316 url('./backdrops/par-sky.svg') center bottom / cover no-repeat; }
+  .backdrop--forest-parallax i { background: center bottom / cover no-repeat; }
+  .backdrop--forest-parallax i::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--c); }
+  .bd-back { background-image: url('./backdrops/par-back.svg') !important; --c: #2c3c26; transform: translate3d(0, calc(var(--f) * -12vh), 0); }
+  .bd-mid { background-image: url('./backdrops/par-mid.svg') !important; --c: #1f2c1c; transform: translate3d(0, calc(var(--f) * -32vh), 0); }
+  .bd-front { background-image: url('./backdrops/par-front.svg') !important; --c: #192417; transform: translate3d(0, calc(var(--f) * -62vh), 0); }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

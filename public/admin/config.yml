@@ -334,6 +334,7 @@ collections:
         format: json
         fields:
           - { name: agentPhone, label: Matt's cell, widget: string }
+          - { name: backdrop, label: "Background (wide screens)", widget: select, default: forest, options: [{ label: "Topo map of the corner", value: topo }, { label: "Forest", value: forest }, { label: "Forest with parallax", value: forest-parallax }], hint: "Shown beside the page on screens wider than 1280px." }
           - { name: slogan, label: Slogan (home page and footer), widget: string, required: false, hint: "Leave blank to hide it." }
           - { name: agentEmail, label: Matt's email, widget: string, required: false }
           - { name: ncLicense, label: NC license number, widget: string, required: false }
