@@ -110,7 +110,7 @@ ${R.scene4}
 <ellipse cx="1066" cy="738" rx="176" ry="22" fill="#3F5A33"></ellipse>
 <path d="M1060 746 C 1052 786, 1084 820, 1050 858 C 1030 880, 1018 894, 1014 908 L1052 908 C 1056 894, 1066 882, 1076 862 C 1104 820, 1072 786, 1072 746 Z" fill="#8C7A5A" opacity=".5"></path>
 <path d="M1008 909 H1058" stroke="#8C7A5A" stroke-width="3" opacity=".5" stroke-linecap="round"></path>
-<circle cx="1066" cy="686" r="140" fill="url(#${p}glow)"></circle>
+<circle cx="1066" cy="686" r="180" fill="url(#${p}glowSoft)"></circle>
 <g transform="translate(968 694) scale(.72)">
 <rect x="40" y="-102" width="14" height="40" fill="#6C5A46"></rect>
 <circle cx="50" cy="-114" r="6" fill="#C9C3B0" opacity=".35"></circle><circle cx="58" cy="-127" r="8" fill="#C9C3B0" opacity=".24"></circle><circle cx="68" cy="-142" r="10" fill="#C9C3B0" opacity=".14"></circle>
@@ -191,7 +191,7 @@ ${R.scene4}
 </g>
 
 <path d="M482 908 Q640 852 798 908 Z" fill="#4A6A3C"></path>
-<circle cx="640" cy="826" r="126" fill="url(#${p}glow)"></circle>
+<circle cx="640" cy="826" r="165" fill="url(#${p}glowSoft)"></circle>
 <g transform="translate(640 904) scale(1.3)">
 <rect x="-70" y="-14" width="140" height="14" fill="#6C5A46"></rect>
 <path d="M-70 -9H70M-70 -4H70" stroke="#5A4A3A" stroke-width="1"></path>
