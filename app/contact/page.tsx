@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd } from '../../lib/seo';
-import { PageHero } from '../../components/PageHero';
-import { COPY, hero } from '../../lib/copy';
+import { PageNav } from '../../components/PageNav';
+import { COPY } from '../../lib/copy';
 import { Ph } from '../../components/Ph';
 import { SITE, PH } from '../../lib/site';
 import { Section, Faq, Closer } from '../../components/Blocks';
@@ -22,12 +22,9 @@ export default function ContactPage() {
   return (
     <main>
       <JsonLd data={breadcrumbLd('Contact', '/contact/')} />
-      <PageHero
-        {...hero(COPY.contact)}
-        actions={[...(tel ? [[`Call ${SITE.agentPhone}`, `tel:${tel}`], ['Text Matt', `sms:${tel}`]] as [string, string][] : []), ['Send a message', '#contact']]}
-      />
+      <PageNav />
 
-      <Section id="details" eyebrow="DETAILS" title="Phone, email and office.">
+      <Section id="details" h1 eyebrow={COPY.contact.eyebrow} title={COPY.contact.title} intro={COPY.contact.lede}>
         <dl className="ruled">
           <div><dt>Matt&rsquo;s cell, call or text</dt><dd>{tel ? <a href={`tel:${tel}`}>{SITE.agentPhone}</a> : <Ph value={null} label={PH.agentPhone} />}</dd></div>
           <div><dt>Email</dt><dd>{SITE.agentEmail ? <a href={`mailto:${SITE.agentEmail}`}>{SITE.agentEmail}</a> : <mark className="ph">[AGENT EMAIL]</mark>}</dd></div>

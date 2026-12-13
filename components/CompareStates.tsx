@@ -15,7 +15,7 @@ export function CompareStates({ full = false }: { full?: boolean }) {
   });
   const totals = rows.map((r) => r.prop + r.inc);
   const max = Math.max(...totals, 1);
-  const H = full ? 'h2' : 'h2';
+  const H = full ? 'h1' : 'h2';
   return (
     <section className={`compare ${full ? 'compare--full' : ''}`} id="compare" aria-labelledby="compare-h">
       <div className="compare__left">

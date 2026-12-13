@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { pageMeta, JsonLd, abs } from '../../../lib/seo';
-import { PageHero } from '../../../components/PageHero';
+import { PageNav } from '../../../components/PageNav';
 import { Listings } from '../../../components/Listings';
 import { Section, Faq, Closer } from '../../../components/Blocks';
 import { AREAS_PAGES, areaBySlug, areaHref, nearby, countyFacts } from '../../../lib/areas';
@@ -58,16 +58,11 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
     <main>
       <JsonLd data={crumbs} />
       <JsonLd data={placeLd} />
-      <PageHero
-        eyebrow={`${a.kind === 'lake' ? 'LAKE HOMES' : 'HOMES FOR SALE'} · ${a.county.toUpperCase()} COUNTY, NC`}
-        title={a.h1}
-        lede={a.lede}
-        actions={[[`See ${a.name} listings`, '#listings'], ['Get new listings by email', '#contact']]}
-      />
+      <PageNav />
 
-      <Listings browse initial={a.query} eyebrow={`${a.name.toUpperCase()} LISTINGS`} heading={a.kind === 'lake' ? `${a.name} homes and lots` : `Homes and land in ${a.name}`} />
+      <Listings browse titleAs="h1" initial={a.query} eyebrow={`${a.kind === 'lake' ? 'LAKE HOMES' : 'HOMES FOR SALE'} · ${a.county.toUpperCase()} COUNTY, NC`} heading={a.h1} />
 
-      <Section id="facts" eyebrow="AT A GLANCE" title={`${a.kind === 'lake' ? a.name : a.name + ', NC'} in five numbers.`}>
+      <Section id="facts" eyebrow="AT A GLANCE" intro={a.lede} title={`${a.kind === 'lake' ? a.name : a.name + ', NC'} in five numbers.`}>
         <dl className="ruled">
           <div><dt>County</dt><dd>{a.county} County, North Carolina</dd></div>
           <div><dt>Elevation</dt><dd>About {a.town.elev} ft{a.kind === 'lake' ? ` (${a.town.name})` : ''}</dd></div>
