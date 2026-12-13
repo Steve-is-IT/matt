@@ -8,7 +8,7 @@ import type { Metadata } from 'next';
 import settings from '../content/settings.json';
 import { SITE } from './site';
 
-export const SITE_URL = String(settings.siteUrl || 'https://steve-is-it.github.io/matt').replace(/\/+$/, '');
+export const SITE_URL = String(settings.siteUrl || 'https://mattnicholson.homes').replace(/\/+$/, '');
 export const INDEXABLE = settings.allowSearchEngines === true;
 
 /** Absolute URL for a site path, e.g. abs('/buy/'). */

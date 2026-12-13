@@ -1,7 +1,6 @@
 # Editing the website
 
-The site has a simple admin at **https://steve-is-it.github.io/matt/admin/**
-(it moves to `yourdomain.com/admin/` once a custom domain is set).
+The site has a simple admin at **https://mattnicholson.homes/admin/**.
 
 From there Matt can:
 - add, edit or remove listings, with photos

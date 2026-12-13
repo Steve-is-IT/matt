@@ -12,8 +12,8 @@ backend:
     uploadMedia: "Upload “{{path}}”"
     deleteMedia: "Delete “{{path}}”"
 
-site_url: https://steve-is-it.github.io/matt/
-display_url: https://steve-is-it.github.io/matt/
+site_url: https://mattnicholson.homes/
+display_url: https://mattnicholson.homes/
 media_folder: public/uploads
 public_folder: /uploads
 
