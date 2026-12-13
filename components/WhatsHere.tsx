@@ -4,8 +4,9 @@ import { asset } from '../lib/asset';
 import { PhotoSlot } from './Ph';
 
 const CARD_W = 280;
-/** Part of the 1280×1300 scene shown on phones: trims the empty sky and the edges so the houses read bigger. */
-const VB = { x: 110, y: 90, w: 1060, h: 1060 };
+/** Phones: each spot gets a square crop of the scene, ROW px wide, zoomed by ROW_Z. */
+const ROW = 104;
+const ROW_Z = 0.55;
 
 /**
  * "What's here": illustrated ridge-to-lake scene with the approved Card callouts.
@@ -53,49 +54,29 @@ export function WhatsHere() {
         ))}
       </div>
 
-      {/* Phones and tablets: the whole scene with numbered pins, then the four callouts as swipeable cards */}
+      {/* Phones and tablets: one row per spot, each with a crop of the scene beside its text */}
       <div className="whats__mobile">
         <div className="whats__mintro">
           <span className="eyebrow eyebrow--orange">WHAT&rsquo;S HERE</span>
           <h2>From the ridgetops down to the water.</h2>
           <p>Long views, open land, cabins in the woods and four TVA lakes, all within an easy drive of Murphy.</p>
         </div>
-        <div className="whats__scene">
-          <div className="whats__sceneart">
-          <img
-              src={asset('/whats-scene.svg')}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              style={{ width: `${(1280 / VB.w) * 100}%`, left: `${(-VB.x / VB.w) * 100}%`, top: `${(-VB.y / VB.h) * 100}%` }}
-            />
-          {SPOTS.map((s, i) => (
-            <a
-              key={s.title + '-pin'}
-              href={`#whats-card-${i + 1}`}
-              className="whats__pin"
-              aria-label={s.title}
-              style={{ left: (((s.x - VB.x) / VB.w) * 100).toFixed(2) + '%', top: (((s.y - VB.y) / VB.h) * 100).toFixed(2) + '%' }}
-            >
-              {i + 1}
-            </a>
+        <ul className="whats__rows">
+          {SPOTS.map((s) => (
+            <li key={s.title}>
+              <a href={s.href} className="wrow">
+                <span className="wrow__img" aria-hidden="true">
+                  <img src={asset('/whats-scene.svg')} alt="" loading="lazy" decoding="async" style={{ width: `${1280 * ROW_Z}px`, left: `${(ROW / 2 - s.x * ROW_Z).toFixed(1)}px`, top: `${(ROW / 2 - s.y * ROW_Z).toFixed(1)}px` }} />
+                </span>
+                <span className="wrow__text">
+                  <span className="wrow__label">{s.label}</span>
+                  <strong className="wrow__title">{s.title}</strong>
+                  <span className="wrow__desc">{s.desc}</span>
+                </span>
+              </a>
+            </li>
           ))}
-          </div>
-        </div>
-        <div className="whats__cards" role="list">
-          {SPOTS.map((s, i) => (
-            <a key={s.title} id={`whats-card-${i + 1}`} href={s.href} className="mcallout" role="listitem">
-              <span className="mcallout__top"><span className="mcallout__n">{i + 1}</span><span className="mcallout__label">{s.label}</span></span>
-              <span className="mcallout__title">{s.title}</span>
-              <span className="mcallout__desc">{s.desc}</span>
-              <span className="callout__foot mcallout__foot">
-                <span>{s.link}</span>
-                <span className="callout__arrow mcallout__arrow" aria-hidden="true">→</span>
-              </span>
-            </a>
-          ))}
-        </div>
-        <p className="whats__swipe" aria-hidden="true">Swipe for more →</p>
+        </ul>
         {first && (
           <div className="whats__list">
             <a href={`#listing-${first.id}`} className="mini-listing">
