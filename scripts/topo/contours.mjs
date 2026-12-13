@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { contours } from 'd3-contour';
 import { mesh, feature } from 'topojson-client';
-const W = 2560, H = 1440, GW = 640, GH = 360, cell = W / GW;
+const W = 2560, H = 2072, GW = 640, GH = 518, cell = W / GW;
 const [x0, y0, BW, BH, T] = readFileSync('bbox.txt', 'utf8').split(' ').map(Number);
 const raw = new Float32Array(readFileSync('grid.f32').buffer.slice(0));
 const ft = Array.from(raw, (m) => Math.max(m, 150) * 3.28084);
@@ -56,8 +56,8 @@ for (const line of m.coordinates) {
   if (pts.length > 1 && pts.some(([x, y], k) => k && (Math.min(x, pts[k - 1][0]) < W && Math.max(x, pts[k - 1][0]) > 0) && (Math.min(y, pts[k - 1][1]) < H && Math.max(y, pts[k - 1][1]) > 0))) border += 'M' + pts.map(([x, y]) => `${i0(x)} ${i0(y)}`).join('L');
 }
 // highest point in each outer gutter band (x < 560 or x > 2000), for elevation labels
-const peak = (fx) => { let best = [0, 0, -1]; for (let j = 40; j < GH - 40; j++) for (let i = 0; i < GW; i++) { const x = i * cell; if (!fx(x)) continue; const v = ft[j * GW + i]; if (v > best[2]) best = [x, j * cell, v]; } return best; };
-const pk = [peak((x) => x > 60 && x < 290), peak((x) => x > 2170 && x < 2420)];
+const peak = (fx, j0 = 40, j1 = GH - 40) => { let best = [0, 0, -1]; for (let j = j0; j < j1; j++) for (let i = 0; i < GW; i++) { const x = i * cell; if (!fx(x)) continue; const v = ft[j * GW + i]; if (v > best[2]) best = [x, j * cell, v]; } return best; };
+const hh = GH >> 1; const pk = [peak((x) => x > 60 && x < 290, 30, hh), peak((x) => x > 60 && x < 290, hh, GH - 30), peak((x) => x > 2250 && x < 2430, 30, hh), peak((x) => x > 2250 && x < 2430, hh, GH - 30)];
 const tri = (x, y) => `M${i0(x)} ${i0(y - 7)}l7 12h-14z`;
 const lab = (x, y, t, a = 'start', cls = '') => `<text x="${i0(x)}" y="${i0(y)}" text-anchor="${a}"${cls}>${t}</text>`;
 const [, ly] = P([0, 35.16]), [, gy] = P([0, 34.89]), lx = 44, gx = 44, nx = W - 44, ny = ly, g2x = W - 44, g2y = gy, sy = -999;

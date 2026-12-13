@@ -45,7 +45,7 @@ h1, h2, h3 { margin: 0; }
   .backdrop--forest { background: #1a2316 url('./forest.svg') center bottom / cover no-repeat; }
   /* Topo: each half pinned to its outer edge so the state names and elevations always show; drifts up as you scroll. */
   .backdrop--topo { background: #1b2617; }
-  .bd-map { position: absolute; left: 0; right: 0; top: 0; height: 125%; transform: translate3d(0, calc(var(--f) * -25vh), 0); will-change: transform; }
+  .bd-map { position: absolute; left: 0; right: 0; top: 0; height: 180%; transform: translate3d(0, calc(var(--f) * -80vh), 0); will-change: transform; }
   .bd-map i { width: 50%; background: url('./backdrops/topo-corner.svg') no-repeat; background-size: auto 100%; }
   .bd-map .bd-l { left: 0; right: auto; background-position: left top; }
   .bd-map .bd-r { left: auto; right: 0; background-position: right top; }
