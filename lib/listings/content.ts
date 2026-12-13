@@ -14,6 +14,9 @@ const has = (id?: string | null) => !!id && MANUAL_LISTINGS.some((l) => l.id ===
 const first = MANUAL_LISTINGS.find((l) => l.status !== 'sold')?.id ?? '';
 
 /** The cards shown on the home page before anyone searches. */
-export const FEATURED_IDS: string[] = (featured.homePage ?? []).filter(has);
+export const FEATURED_IDS: string[] = [
+  ...MANUAL_LISTINGS.filter((l) => l.featured && l.status !== 'sold').map((l) => l.id),
+  ...(featured.homePage ?? []).filter(has),
+].filter((id, i, a) => a.indexOf(id) === i).slice(0, 3);
 /** The one home spotlighted in the Buy page header. */
 export const SPOTLIGHT_ID: string = has(featured.buyHeader) ? featured.buyHeader : first;

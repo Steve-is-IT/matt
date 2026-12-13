@@ -6,6 +6,7 @@ import { askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
 import { asset } from '../lib/asset';
+import { Price, Badge } from './Price';
 
 const FEATURE_LABEL: Record<string, string> = {
   lakefront: 'Lakefront', 'lake-access': 'Lake access', views: 'Mountain views', creek: 'Creek', river: 'River frontage',
@@ -49,11 +50,12 @@ export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClo
           )}
           <span className="listing__tag">{l.tag}</span>
           {l.sample && <span className="listing__sample">SAMPLE</span>}
+          <Badge l={l} />
         </div>
         <div className="ldetail__body">
           <div className="ldetail__top">
             <div>
-              <span className="listing__price">{fmtPrice(l.price)}</span>
+              <Price l={l} className="listing__price" />
               <h3 id="ld-title">{l.title}</h3>
               <span className="listing__loc">{l.address ? `${l.address}, ` : ''}{l.town}, {l.state} {l.zip} · {l.county}</span>
             </div>

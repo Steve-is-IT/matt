@@ -1,9 +1,10 @@
 import { listings } from '../lib/listings';
 import { SPOTLIGHT_ID, MANUAL_LISTINGS } from '../lib/listings/content';
 import { asset } from '../lib/asset';
-import { factsLine, fmtPrice } from '../lib/listings/search';
+import { factsLine } from '../lib/listings/search';
 import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
+import { Price, Badge } from './Price';
 
 /** One spotlighted listing for a page header. Opens the listing detail on the same page. */
 export async function FeaturedHome({ id = SPOTLIGHT_ID, tag = 'FEATURED HOME' }: { id?: string; tag?: string } = {}) {
@@ -15,9 +16,10 @@ export async function FeaturedHome({ id = SPOTLIGHT_ID, tag = 'FEATURED HOME' }:
         {l.photos[0] ? <img src={asset(l.photos[0])} alt={`${l.title}, ${l.town}, ${l.state}`} /> : <PhotoSlot label={l.photoHint} />}
         <span className="fhome__tag">{tag}</span>
         {l.sample && <span className="listing__sample">SAMPLE</span>}
+        <Badge l={l} />
       </div>
       <div className="fhome__body">
-        <span className="fhome__price">{fmtPrice(l.price)}</span>
+        <Price l={l} className="fhome__price" />
         <span className="fhome__title">{l.title}</span>
         <span className="fhome__loc">{l.town}, {l.state} · {l.county}</span>
         <span className="fhome__facts">{factsLine(l)}</span>

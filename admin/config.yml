@@ -1,5 +1,7 @@
-# Site admin (Sveltia CMS). Matt signs in with a GitHub personal access token;
-# every save is a commit by his own GitHub account, and the site redeploys itself.
+# Matt's admin (Sveltia CMS) at /admin/. scripts/build-admin.mjs turns this into
+# public/admin/config.yml, and adds admin/owner.yml on top for Steve's /admin/owner/.
+# Sign-in: GitHub (username, password, 2FA) once integrations.json cmsAuthUrl is set;
+# a GitHub token until then. Every save is a commit by the signed-in GitHub account.
 backend:
   name: github
   repo: Steve-is-IT/matt
@@ -21,7 +23,7 @@ collections:
   - name: listings
     label: Listings
     label_singular: Listing
-    description: Homes and land Matt adds by hand. Turn off sample listings in Site settings once real ones are in.
+    description: Homes and land Matt adds by hand. Turn off sample listings in Contact details once real ones are in.
     folder: content/listings
     extension: json
     format: json
@@ -42,7 +44,16 @@ collections:
         label: Type
         widget: select
         options: [{ label: Lakefront / lake, value: lake }, { label: Land, value: land }, { label: Cabin, value: cabin }, { label: Home, value: home }]
-      - { name: price, label: Price, widget: number, value_type: int, min: 0 }
+      - { name: price, label: Price, widget: number, value_type: int, min: 0, hint: "Must match the MLS list price." }
+      - { name: featured, label: "Feature on the home page", widget: boolean, default: false, required: false, hint: "Featured homes show first on the home page (up to three)." }
+      - name: badge
+        label: Highlight badge
+        widget: select
+        required: false
+        options: ["New listing", "Price reduced", "Open house", "Coming soon", "Under contract", "Just sold"]
+        hint: "Optional orange badge on the listing photo."
+      - { name: originalPrice, label: "Was (original price)", widget: number, value_type: int, min: 0, required: false, hint: "Only after a real price reduction: shows 'Was $X' crossed out next to the new price." }
+      - { name: priceNote, label: Price note, widget: string, required: false, hint: "Short note under the price, e.g. 'Seller offering $5,000 toward closing costs'. Check with the broker before advertising concessions." }
       - { name: tag, label: Photo badge, widget: string, required: false, hint: "Short label on the photo, e.g. LAKEFRONT or 22 ACRES. Leave blank to use the type." }
       - { name: photos, label: Photos, widget: image, multiple: true, required: false, hint: "First photo is the cover. Landscape photos look best." }
       - { name: description, label: Description, widget: text }
@@ -100,6 +111,28 @@ collections:
       - { name: mlsId, label: MLS number, widget: string, required: false }
       - { name: photoHint, label: Placeholder text when there is no photo, widget: string, required: false }
       - { name: sample, label: Sample listing (not real), widget: boolean, default: false }
+
+  - name: blog
+    label: Blog
+    label_singular: Article
+    description: Articles on the blog. Turn on "Draft" to save without publishing. The Blog link appears in the footer once the first article is published.
+    folder: content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date}}{{draft}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: summary, label: Summary, widget: text, hint: "One or two sentences. Shown on the blog page and in Google." }
+      - { name: cover, label: Cover photo, widget: image, required: false }
+      - { name: coverAlt, label: Cover photo description, widget: string, required: false, hint: "What the photo shows, for screen readers." }
+      - { name: tags, label: Topics, widget: select, multiple: true, required: false, options: [Buying, Selling, Market update, Lakes, Land, Cabins & rentals, Things to do, North Georgia, East Tennessee, Moving here] }
+      - { name: draft, label: Draft (not on the site yet), widget: boolean, default: false, required: false }
+      - { name: body, label: Article, widget: markdown }
 
   - name: places
     label: Things to Do
@@ -326,7 +359,7 @@ collections:
                   - { name: season, label: Season, widget: select, options: [any, spring, summer, fall, winter], default: any }
                   - { name: credit, label: "Photo credit (leave blank for Matt's own)", widget: string, required: false }
   - name: settings
-    label: Site settings
+    label: Contact details
     files:
       - name: settings
         label: Contact details and settings
@@ -335,20 +368,12 @@ collections:
         fields:
           - { name: agentPhone, label: Matt's cell, widget: string }
           - { name: backdrop, label: "Background (wide screens)", widget: select, default: forest, options: [{ label: "Topo map of the corner", value: topo }, { label: "Forest", value: forest }, { label: "Forest with parallax", value: forest-parallax }], hint: "Shown beside the page on screens wider than 1280px." }
-          - { name: slogan, label: Slogan (home page and footer), widget: string, required: false, hint: "Leave blank to hide it." }
+          - { name: slogan, label: Slogan (footer), widget: string, required: false, hint: "Leave blank to hide it." }
           - { name: agentEmail, label: Matt's email, widget: string, required: false }
           - { name: ncLicense, label: NC license number, widget: string, required: false }
-          - { name: formAccessKey, label: "Form key (Web3Forms access key)", widget: string, required: false, hint: "Get a free key at web3forms.com using Matt's email. Every form on the site sends to that inbox. Leave blank and forms only show a preview note." }
-          - { name: leadWebhook, label: "Lead webhook (optional, e.g. Lofty or Zapier)", widget: string, required: false, hint: "A URL that accepts JSON. Every form is also posted here, so leads land in the CRM." }
-          - { name: idxSearchUrl, label: "IDX: Matt's Lofty search page", widget: string, required: false, hint: "Paste the search page address from Matt's Lofty site. Optional placeholders filled from the on-site search: {q} {min} {max} {type} {beds} {acres}. Turns on 'See every match on the MLS' links." }
-          - { name: idxAlertsUrl, label: "IDX: saved-search / alerts page", widget: string, required: false, hint: "Lofty page where buyers register and save a search. Shown under the alert signup." }
-          - { name: idxFeaturedWidget, label: "IDX: Lofty Featured Listings widget code", widget: text, required: false, hint: "Lofty CMS > Widgets > Featured Listings > Generate Code. Paste the whole code. Shows on the home and Buy pages." }
-          - { name: idxFeedUrl, label: "IDX: listings feed URL (advanced)", widget: string, required: false, hint: "Only for a JSON listings proxy. Listings from it appear in the on-site search next to Matt's own." }
           - { name: firmPhone, label: Office phone, widget: string }
           - { name: officeAddress, label: Office street address, widget: string }
           - { name: officeCityZip, label: Office city, state and ZIP, widget: string }
           - { name: officeHours, label: Office hours, widget: string, required: false }
           - { name: defaultListingFirm, label: Default listing firm (courtesy of), widget: string, required: false }
           - { name: showSampleListings, label: Show sample listings, widget: boolean, hint: "Turn off once real listings are in." }
-          - { name: siteUrl, label: Website address, widget: string, hint: "Full address without a trailing slash, e.g. https://mattnicholsonhomes.com. Used for search engines and link previews." }
-          - { name: allowSearchEngines, label: "Let Google and other search engines list the site (launch switch)", widget: boolean, default: false, hint: "Leave off until the broker has approved the site and the custom domain is connected." }

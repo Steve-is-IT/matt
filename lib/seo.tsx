@@ -1,11 +1,11 @@
 // Search engine setup: page titles and descriptions, canonical URLs, social cards
 // and structured data (schema.org JSON-LD).
 //
-// LAUNCH SWITCH: content/settings.json → "allowSearchEngines": true (also in the
-// admin under Site settings). Until then every page is noindex and robots.txt
+// LAUNCH SWITCH: content/integrations.json → "allowSearchEngines": true (also in the
+// owner admin under Integrations). Until then every page is noindex and robots.txt
 // blocks crawlers. Set "siteUrl" to the custom domain when it is connected.
 import type { Metadata } from 'next';
-import settings from '../content/settings.json';
+import settings from '../content/integrations.json';
 import { SITE } from './site';
 
 export const SITE_URL = String(settings.siteUrl || 'https://mattnicholson.homes').replace(/\/+$/, '');

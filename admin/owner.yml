@@ -1,0 +1,21 @@
+# Extra collections only in Steve's owner admin (/admin/owner/). Changes to these
+# files by anyone else are held back from the live site (see .github/workflows).
+collections:
+  - name: integrations
+    label: "Owner: integrations & launch"
+    description: IDX, forms, admin sign-in and the launch switch. Only changes saved by the site owner go live.
+    files:
+      - name: integrations
+        label: Integrations & launch
+        file: content/integrations.json
+        format: json
+        fields:
+          - { name: idxSearchUrl, label: "1. IDX: Matt's Lofty search page", widget: string, required: false, hint: "Paste the address of a search on Matt's Lofty site. Optional placeholders filled from the on-site search: {q} {min} {max} {type} {beds} {acres}. Turns on 'See every match on the MLS' links." }
+          - { name: idxAlertsUrl, label: "2. IDX: saved-search / alerts page", widget: string, required: false, hint: "Lofty page where buyers register and save a search. Shown under every alert signup." }
+          - { name: idxFeaturedWidget, label: "3. IDX: Lofty Featured Listings widget code", widget: text, required: false, hint: "Lofty CMS > Widgets > Featured Listings > Generate Code. Paste all of it. Shows on the home and Buy pages." }
+          - { name: idxFeedUrl, label: "4. IDX: listings feed URL (advanced)", widget: string, required: false, hint: "Only for a JSON listings proxy. Feed listings appear in the site's own search next to Matt's." }
+          - { name: formAccessKey, label: "Form key (Web3Forms access key)", widget: string, required: false, hint: "Free key from web3forms.com, sent to Matt's email. Every form emails him." }
+          - { name: leadWebhook, label: "Lead webhook (Zapier → Lofty)", widget: string, required: false, hint: "A URL that accepts JSON. Every form is also posted here so leads land in Lofty." }
+          - { name: cmsAuthUrl, label: "Admin sign-in service URL", widget: string, required: false, hint: "The Cloudflare Worker address from LAUNCH.md. Once set, the admin signs in with GitHub username, password and 2FA instead of tokens." }
+          - { name: siteUrl, label: Website address, widget: string, hint: "Full address without a trailing slash, e.g. https://mattnicholson.homes" }
+          - { name: allowSearchEngines, label: "LAUNCH SWITCH: let Google and other search engines list the site", widget: boolean, default: false, hint: "Leave off until the broker has approved the site." }

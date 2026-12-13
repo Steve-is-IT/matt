@@ -31,6 +31,11 @@ export type Listing = {
   photoHint: string; // what the placeholder photo should show
   listingFirm: string | null; // IDX: "Listing courtesy of"
   updated?: string;
+  // Matt's own listings only (never IDX listings from other firms):
+  featured?: boolean; // show first on the home page
+  badge?: string; // highlight badge, e.g. "Price reduced"
+  originalPrice?: number; // shown crossed out after a real reduction
+  priceNote?: string; // short note under the price
 };
 
 export type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'acres-desc';

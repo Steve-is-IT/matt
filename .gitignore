@@ -8,3 +8,5 @@ next-env.d.ts
 lib/generated/
 public/admin/sveltia-cms.js
 public/admin/chunks/
+public/admin/config.yml
+public/admin/owner/

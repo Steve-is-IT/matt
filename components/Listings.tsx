@@ -3,12 +3,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { listings as provider, type Listing, type ListingQuery, type ListingCat, type SortKey } from '../lib/listings';
 import { FEATURED_IDS } from '../lib/listings/content';
 import { asset } from '../lib/asset';
-import { PRICE_BANDS, factsLine, fmtPrice } from '../lib/listings/search';
+import { PRICE_BANDS, factsLine } from '../lib/listings/search';
 import { onListingSearch, askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
 import { idxSearchHref } from '../lib/idx';
 import { Ph, PhotoSlot } from './Ph';
 import { ListingDetail } from './ListingDetail';
+import { Price, Badge } from './Price';
 
 type Cat = 'all' | ListingCat;
 const TABS: [Cat, string][] = [['all', 'All'], ['lake', 'Lakefront'], ['land', 'Land'], ['cabin', 'Cabins'], ['home', 'Homes']];
@@ -174,9 +175,10 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
               {l.photos[0] ? <img src={asset(l.photos[0])} alt={`${l.title}, ${l.town}, ${l.state}`} loading="lazy" /> : <PhotoSlot label={l.photoHint} />}
               <span className="listing__tag">{l.tag}</span>
               {l.sample && <span className="listing__sample">SAMPLE</span>}
+              <Badge l={l} />
             </div>
             <div className="listing__body">
-              <span className="listing__price">{fmtPrice(l.price)}</span>
+              <Price l={l} className="listing__price" />
               <h3 className="listing__title">
                 <a href={`#listing-${l.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); openListing(l); }}>{l.title}</a>
               </h3>

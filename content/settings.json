@@ -8,14 +8,6 @@
   "officeHours": "",
   "defaultListingFirm": "",
   "showSampleListings": true,
-  "siteUrl": "https://mattnicholson.homes",
-  "allowSearchEngines": false,
   "backdrop": "topo",
-  "slogan": "Three states. One call.",
-  "formAccessKey": "",
-  "leadWebhook": "",
-  "idxSearchUrl": "",
-  "idxAlertsUrl": "",
-  "idxFeedUrl": "",
-  "idxFeaturedWidget": ""
+  "slogan": "Three states. One call."
 }

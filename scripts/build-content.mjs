@@ -4,12 +4,16 @@
 // Runs automatically before `npm run build` and `npm run dev`.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
+import { existsSync } from 'node:fs';
+import { marked } from 'marked';
+import YAML from 'yaml';
 
 const root = new URL('..', import.meta.url).pathname;
 const dir = join(root, 'content/listings');
 const CATS = ['lake', 'land', 'cabin', 'home'];
 const STATUS = ['active', 'pending', 'sold'];
 const STATES = ['NC', 'GA', 'TN'];
+const BADGES = ['New listing', 'Price reduced', 'Open house', 'Coming soon', 'Under contract', 'Just sold'];
 const FEATURES = ['lakefront', 'lake-access', 'views', 'creek', 'river', 'barn', 'fiber', 'paved-road', 'str-ok', 'dock'];
 
 const num = (v) => (v === '' || v == null ? undefined : Number.isFinite(+v) ? +v : undefined);
@@ -48,6 +52,10 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     photoHint: str(raw.photoHint) ?? str(raw.title) ?? 'Listing photo',
     listingFirm: str(raw.listingFirm) ?? null,
     updated: str(raw.updated),
+    featured: raw.featured === true || undefined,
+    badge: BADGES.includes(raw.badge) ? raw.badge : undefined,
+    originalPrice: num(raw.originalPrice),
+    priceNote: str(raw.priceNote),
   };
   const missing = ['title', 'price', 'town'].filter((k) => l[k] == null);
   if (!CATS.includes(l.cat)) missing.push('type');
@@ -103,4 +111,36 @@ places.sort((a, b) => a.name.localeCompare(b.name));
 writeFileSync(join(root, 'lib/generated/places.json'), JSON.stringify(places, null, 1));
 
 for (const p of problems) console.warn('content warning:', p);
-console.log(`content: ${out.length} listings, ${places.length} places`);
+// Blog: content/posts/*.md (YAML front matter + Markdown) -> lib/generated/posts.json
+const posts = [];
+const bdir = join(root, 'content/posts');
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+if (existsSync(bdir)) {
+  for (const f of readdirSync(bdir).filter((f) => f.endsWith('.md')).sort()) {
+    const src = readFileSync(join(bdir, f), 'utf8');
+    const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+    let fm = {};
+    try { fm = m ? YAML.parse(m[1]) ?? {} : {}; } catch (e) { problems.push(`posts/${f}: front matter error (${e.message})`); continue; }
+    const body = m ? m[2] : src;
+    const title = str(fm.title);
+    const date = fm.date ? new Date(fm.date) : null;
+    if (!title || !date || isNaN(+date)) { problems.push(`posts/${f}: skipped, missing title or date`); continue; }
+    if (fm.draft === true) continue;
+    const text = body.replace(/[#*_>`\[\]()!-]/g, ' ');
+    posts.push({
+      slug: slugify(str(fm.slug) ?? basename(f, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '')),
+      title,
+      date: date.toISOString().slice(0, 10),
+      summary: str(fm.summary) ?? text.replace(/\s+/g, ' ').trim().slice(0, 160),
+      cover: str(fm.cover),
+      coverAlt: str(fm.coverAlt) ?? '',
+      tags: list(fm.tags).map(String).filter(Boolean),
+      minutes: Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220)),
+      html: marked.parse(body, { gfm: true, async: false }),
+    });
+  }
+}
+posts.sort((a, b) => b.date.localeCompare(a.date));
+writeFileSync(join(root, 'lib/generated/posts.json'), JSON.stringify(posts, null, 1));
+
+console.log(`content: ${out.length} listings, ${places.length} places, ${posts.length} posts`);

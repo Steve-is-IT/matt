@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE, PH } from '../lib/site';
 import { Ph } from './Ph';
 import { NAV } from '../lib/nav';
+import { POSTS } from '../lib/posts';
 
 export function Footer() {
   return (
@@ -23,6 +24,7 @@ export function Footer() {
       <nav className="footer__nav" aria-label="Footer">
         <Link href="/">Home</Link>
         {NAV.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        {POSTS.length > 0 && <Link href="/blog/">Blog</Link>}
         <Link href="/second-homes/">Second homes &amp; rentals</Link>
         <Link href="/compare/">Compare NC, GA &amp; TN</Link>
         <Link href="/contact/">Contact</Link>

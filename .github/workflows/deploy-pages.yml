@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -19,6 +20,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Holds back "big changes" not made by the repo owner (Steve). Everyday content
+      # (listings, blog, places, page wording, contact details, uploads) always goes live.
+      # Anything else changed since the last deploy stops the deploy until the owner
+      # opens the failed run and clicks "Re-run jobs", or pushes a commit himself.
+      - name: Owner check (big changes need the owner's OK)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.triggering_actor }}
+        run: |
+          if [ "$ACTOR" = "$OWNER" ]; then echo "Run started by the owner: no check needed."; exit 0; fi
+          LAST=$(gh api "repos/$REPO/actions/workflows/deploy-pages.yml/runs?status=success&branch=main&per_page=1" --jq '.workflow_runs[0].head_sha // empty' || true)
+          if [ -z "$LAST" ] || ! git cat-file -e "$LAST^{commit}" 2>/dev/null; then echo "No earlier deploy found."; exit 0; fi
+          ALLOWED='^(content/(listings|posts|places|pages)/|content/(settings|featured|landmarks|compare|rentals)\.json$|public/uploads/)'
+          BLOCKED=$(git diff --name-only "$LAST" HEAD | grep -Ev "$ALLOWED" || true)
+          if [ -n "$BLOCKED" ]; then
+            echo "::error::These changes need $OWNER's OK before they go live: $(echo $BLOCKED)"
+            echo "$OWNER: open this run and click 'Re-run jobs' to approve, or revert the change."
+            exit 1
+          fi
+          echo "Only everyday content changed since the last deploy."
       - uses: actions/setup-node@v4
         with:
           node-version: 22

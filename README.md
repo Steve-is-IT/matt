@@ -23,6 +23,13 @@ workflow builds with no base path. Without it the site falls back to
 If the domain ever changes, update `public/CNAME`, `siteUrl` in `content/settings.json`
 and `site_url`/`display_url` in `public/admin/config.yml`.
 
+## Admin
+`admin/config.yml` (Matt's panel, /admin/) and `admin/owner.yml` (extra owner collections,
+/admin/owner/) are turned into `public/admin/**/config.yml` by `scripts/build-admin.mjs`
+at build time. Setting `cmsAuthUrl` in content/integrations.json switches both panels
+to GitHub sign-in through a sveltia-cms-auth worker. The deploy workflow holds back
+changes outside everyday content unless the repo owner started the run.
+
 ## Content (edited in the admin at `/admin/`)
 - `content/listings/*.json`: listings entered by hand (file name = listing id). Sample
   listings have `"sample": true` and hide when "Show sample listings" is off.
@@ -32,8 +39,11 @@ and `site_url`/`display_url` in `public/admin/config.yml`.
   an entry missing its name, category, county, state or location is skipped.
 - `content/featured.json`: featured home on Buy, up to three on the home page.
 - `content/pages/*.json`: page headlines and intros, Matt's story and photos.
-- `content/settings.json`: phones, email, license #, office details, sample switch,
-  form key + lead webhook, IDX fields, launch switch.
+- `content/settings.json`: phones, email, license #, office details, sample switch.
+- `content/integrations.json` (owner only): IDX fields, form key, lead webhook, admin
+  sign-in service, site URL, launch switch.
+- `content/posts/*.md`: blog articles (front matter + Markdown), built into
+  `lib/generated/posts.json`; `draft: true` keeps one off the site.
 - `content/compare.json`: /compare/ (NC vs GA vs TN) figures, drive times, sources.
 - `content/rentals.json`: /second-homes/ short-term rental rules by county.
 - `content/landmarks.json`: the home hero's rotating landmark card, with seasonal photos.
@@ -43,11 +53,11 @@ instead of breaking the site.
 
 ## Listings
 `lib/listings/` is the data layer. `index.ts` picks the source: the admin's listings
-until the IDX feed URL is set in Site settings, then the feed provider, which maps
+until the IDX feed URL is set (owner admin → Integrations), then the feed provider, which maps
 RESO-style records in `lib/listings/reso.ts` and shows the admin's listings first.
 `lib/idx.ts` builds "See every match on the MLS" links from the Lofty search page URL
 (placeholders {q} {min} {max} {type} {beds} {acres}). `components/IdxWidget.tsx` lazy-loads
-the Lofty Featured Listings widget code from Site settings. Search, filters, sort,
+the Lofty Featured Listings widget code from content/integrations.json. Search, filters, sort,
 "show more", detail pop-ups (`#listing-<id>` links) and "Ask Matt about this" all
 work against either source. Hero search, quick chips, Town Finder and the
 "What's here" cards all drive the same search.
@@ -77,7 +87,7 @@ on every IDX listing, and the TCPA consent line under every form.
 breadcrumbs, FAQs and the Things to Do list. `app/sitemap.ts` and `app/robots.ts`
 build `sitemap.xml` and `robots.txt`.
 
-**Launch switch:** in `content/settings.json` (or the admin, Site settings), set
+**Launch switch:** in `content/integrations.json` (or the owner admin → Integrations), set
 `siteUrl` to the live domain and turn on `allowSearchEngines`. Until then every page
 is `noindex` and robots.txt blocks crawlers. After launch, submit
 `<siteUrl>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
