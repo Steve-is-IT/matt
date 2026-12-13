@@ -92,7 +92,15 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
   const areaCounty = area ? (() => { const a = AREAS.find((x) => x.key === area)!; return FIPS[a.state] + '-' + a.label.split(' Co.')[0]; })() : '';
   const filtered = !!(q || st !== 'all' || area || cats.length);
   const reset = () => { setQ(''); setSt('all'); setArea(''); setCats([]); };
-  const toggle = (k: CatKey) => setCats((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]));
+  const same = (x: CatKey[], y: CatKey[]) => x.length === y.length && x.every((k) => y.includes(k));
+  const gi = GROUPS.findIndex((g) => same(g.cats, cats));
+  const whatValue = !cats.length ? '' : gi >= 0 ? `g${gi}` : cats.length === 1 ? `c:${cats[0]}` : '';
+  const setWhat = (v: string) => setCats(!v ? [] : v.startsWith('g') ? GROUPS[Number(v.slice(1))].cats : [v.slice(2) as CatKey]);
+  const setWhere = (v: string) => {
+    if (!v) { setSt('all'); setArea(''); }
+    else if (v.startsWith('s:')) { setSt(v.slice(2) as StateKey); setArea(''); }
+    else { const a = AREAS.find((x) => x.key === v.slice(2)); if (a) { setArea(a.key); setSt(a.state); } }
+  };
   const activePlace = active ? PLACES.find((p) => p.id === active) : undefined;
 
   useEffect(() => setLimit((l) => (l === PLACES.length ? l : PAGE)), [q, st, area, cats]);
@@ -118,35 +126,29 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
             <span className="sr-only">Search places</span>
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: waterfall, trout, apples…" />
           </label>
-          <div className="seg" role="group" aria-label="State">
-            {(['all', ...STATES] as const).map((k) => (
-              <button key={k} type="button" aria-pressed={st === k} onClick={() => { setSt(k); if (k !== 'all' && area && !area.endsWith('-' + k.toLowerCase())) setArea(''); }}>
-                {k === 'all' ? 'All' : k}
-              </button>
-            ))}
-          </div>
-          <label className="ttd__area">
-            <span className="sr-only">County</span>
-            <select value={area} onChange={(e) => { setArea(e.target.value); const a = AREAS.find((x) => x.key === e.target.value); if (a) setSt(a.state); }}>
-              <option value="">Every county</option>
-              {AREAS.filter((a) => st === 'all' || a.state === st).map((a) => (
-                <option key={a.key} value={a.key}>{a.label}</option>
+          <label className="ttd__pick">
+            <span className="ttd__lbl">What</span>
+            <select value={whatValue} onChange={(e) => setWhat(e.target.value)}>
+              <option value="">Everything</option>
+              {GROUPS.map((g, i) => <option key={g.label} value={`g${i}`}>{g.label}</option>)}
+              <optgroup label="More specific">
+                {CATS.map((c) => <option key={c.key} value={`c:${c.key}`} disabled={!catCount(c.key)}>{c.label} ({catCount(c.key)})</option>)}
+              </optgroup>
+            </select>
+          </label>
+          <label className="ttd__pick">
+            <span className="ttd__lbl">Where</span>
+            <select value={area ? `a:${area}` : st === 'all' ? '' : `s:${st}`} onChange={(e) => setWhere(e.target.value)}>
+              <option value="">Anywhere</option>
+              {STATES.map((k) => <option key={k} value={`s:${k}`}>{ST_NAME[k]}</option>)}
+              {STATES.map((k) => (
+                <optgroup key={k} label={`${ST_NAME[k]} counties`}>
+                  {AREAS.filter((a) => a.state === k).map((a) => <option key={a.key} value={`a:${a.key}`}>{a.label}</option>)}
+                </optgroup>
               ))}
             </select>
           </label>
         </div>
-      </div>
-
-      <div className="ttd__chips" role="group" aria-label="Categories">
-        <button type="button" className="chip" aria-pressed={!cats.length} onClick={() => setCats([])}>Everything</button>
-        {CATS.map((c) => {
-          const n = catCount(c.key);
-          return (
-            <button key={c.key} type="button" className="chip" aria-pressed={cats.includes(c.key)} disabled={!n && !cats.includes(c.key)} onClick={() => toggle(c.key)}>
-              <i style={{ background: c.color }} aria-hidden="true" />{c.label}<em>{n}</em>
-            </button>
-          );
-        })}
       </div>
 
       <div className="ttd__grid">
