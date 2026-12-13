@@ -7,6 +7,7 @@ import { TownFinder } from '../components/TownFinder';
 import { WhatsHere } from '../components/WhatsHere';
 import { Listings } from '../components/Listings';
 import { CompareStates } from '../components/CompareStates';
+import { AlertSignup } from '../components/AlertSignup';
 import { AboutContact } from '../components/AboutContact';
 
 export const metadata: Metadata = pageMeta({
@@ -26,6 +27,7 @@ export default function HomePage() {
         <TownFinder geo={geo} />
         <WhatsHere />
         <Listings />
+        <AlertSignup source="website-home-alerts" />
         <CompareStates />
         <AboutContact />
       </main>

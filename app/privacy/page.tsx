@@ -25,7 +25,11 @@ export default function PrivacyPage() {
         <h2>How we use it</h2>
         <p>
           We use your information to answer your question, send listings or a home value you asked for, and follow up about your real estate needs. Your information is
-          stored in our customer relationship management (CRM) system, Lofty, which The Poltrock Team uses to manage contacts.
+          delivered to Matt by email through a form service (Web3Forms) and stored in our customer relationship management (CRM) system, Lofty, which The Poltrock Team uses to manage contacts.
+        </p>
+        <h2>Listing alerts and emails</h2>
+        <p>
+          If you sign up for new-listing alerts, we email you listings that match what you asked for and occasional market updates. Every email has a way to unsubscribe, or just reply and ask us to stop.
         </p>
         <h2>Calls and text messages</h2>
         <p>

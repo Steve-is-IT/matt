@@ -11,5 +11,7 @@
   "showSampleListings": true,
   "siteUrl": "https://mattnicholson.homes",
   "allowSearchEngines": false,
-  "slogan": "Three states. One call."
+  "slogan": "Three states. One call.",
+  "formAccessKey": "",
+  "leadWebhook": ""
 }

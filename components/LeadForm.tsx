@@ -1,25 +1,22 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import { SITE } from '../lib/site';
+import { sendForm } from '../lib/send';
+import { Consent } from './Consent';
 import type { Field } from '../lib/leadFields';
 
 type Props = { heading: string; text?: string; fields: Field[]; source: string; submit: string; done?: string; tone?: 'light' | 'dark' };
 
-/** Short lead form (alerts, showings, guide requests). Posts to SITE.leadEndpoint once it is set. */
+/** Short lead form (alerts, showings, guide requests). Sends through lib/send.ts (Web3Forms and/or a CRM webhook, set in content/settings.json). */
 export function LeadForm({ heading, text, fields, source, submit, done = 'Thanks. Matt will be in touch today.', tone = 'light' }: Props) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'preview' | 'error'>('idle');
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!SITE.leadEndpoint) { setStatus('preview'); return; }
     setStatus('sending');
-    try {
-      const res = await fetch(SITE.leadEndpoint, { method: 'POST', body: new FormData(form) });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      setStatus('sent');
-    } catch { setStatus('error'); }
+    const r = await sendForm(form, `${heading} (${source})`);
+    if (r === 'sent') form.reset();
+    setStatus(r);
   };
   const id = (n: string) => `${source}-${n}`;
   return (
@@ -42,13 +39,11 @@ export function LeadForm({ heading, text, fields, source, submit, done = 'Thanks
       </div>
       <input type="hidden" name="agent" value="Matt Nicholson" />
       <input type="hidden" name="source" value={source} />
+      <Consent id={source} kind={source.includes('alerts') ? 'alerts' : 'contact'} />
       <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : submit}</button>
       {status === 'sent' && <p className="lform__status" role="status">{done}</p>}
-      {status === 'preview' && <p className="lform__status" role="status">Preview only: this form isn&rsquo;t connected to Lofty yet, so nothing was sent.</p>}
+      {status === 'preview' && <p className="lform__status" role="status">Preview only: forms aren&rsquo;t switched on yet, so nothing was sent. Call or text Matt at {SITE.agentPhone}.</p>}
       {status === 'error' && <p className="lform__status" role="status">That didn&rsquo;t go through. Please call or text Matt instead.</p>}
-      <p className="lform__tcpa">
-        By sending, you agree to be contacted by email, call, or text. Message and data rates may apply. Reply STOP to opt out. See our <Link href="/privacy/">privacy policy</Link>.
-      </p>
     </form>
   );
 }

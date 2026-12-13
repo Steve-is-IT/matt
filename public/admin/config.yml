@@ -238,6 +238,8 @@ collections:
           - { name: slogan, label: Slogan (home page and footer), widget: string, required: false, hint: "Leave blank to hide it." }
           - { name: agentEmail, label: Matt's email, widget: string, required: false }
           - { name: ncLicense, label: NC license number, widget: string, required: false }
+          - { name: formAccessKey, label: "Form key (Web3Forms access key)", widget: string, required: false, hint: "Get a free key at web3forms.com using Matt's email. Every form on the site sends to that inbox. Leave blank and forms only show a preview note." }
+          - { name: leadWebhook, label: "Lead webhook (optional, e.g. Lofty or Zapier)", widget: string, required: false, hint: "A URL that accepts JSON. Every form is also posted here, so leads land in the CRM." }
           - { name: firmPhone, label: Office phone, widget: string }
           - { name: officeAddress, label: Office street address, widget: string }
           - { name: officeCityZip, label: Office city, state and ZIP, widget: string }

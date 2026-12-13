@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { onAskMatt } from '../lib/listings/bus';
 import { SITE } from '../lib/site';
+import { sendForm } from '../lib/send';
+import { Consent } from './Consent';
 
 type Props = {
   heading?: string;
@@ -14,7 +15,7 @@ type Props = {
   className?: string;
 };
 
-/** Lead form. Posts to SITE.leadEndpoint (Lofty webhook) once it is set; until then it says plainly that nothing was sent. */
+/** Lead form. Sends through lib/send.ts; until a form key or webhook is set it says plainly that nothing was sent. */
 export function ContactForm({ heading = 'Send Matt a message', placeholder = 'What are you looking for?', source, mode = 'message', listen, initialMessage, className = 'contact' }: Props) {
   const msgRef = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'preview' | 'error'>('idle');
@@ -35,16 +36,10 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!SITE.leadEndpoint) { setStatus('preview'); return; }
     setStatus('sending');
-    try {
-      const res = await fetch(SITE.leadEndpoint, { method: 'POST', body: new FormData(form) });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      setStatus('sent');
-    } catch {
-      setStatus('error');
-    }
+    const r = await sendForm(form, `${heading} (${source})`);
+    if (r === 'sent') form.reset();
+    setStatus(r);
   };
 
   return (
@@ -64,13 +59,11 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
       <textarea ref={msgRef} id="c-msg" name="message" rows={3} placeholder={placeholder} defaultValue={initialMessage} />
       <input type="hidden" name="agent" value="Matt Nicholson" />
       <input type="hidden" name="source" value={source} />
+      <Consent id={source} />
       <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : mode === 'value' ? 'Request my home value' : 'Send'}</button>
       {status === 'sent' && <p className="contact__status" role="status">Thanks. Matt will be in touch today.</p>}
-      {status === 'preview' && <p className="contact__status" role="status">Preview only: this form isn&rsquo;t connected to Lofty yet, so nothing was sent.</p>}
+      {status === 'preview' && <p className="contact__status" role="status">Preview only: forms aren&rsquo;t switched on yet, so nothing was sent. Call or text Matt at {SITE.agentPhone}.</p>}
       {status === 'error' && <p className="contact__status" role="status">That didn&rsquo;t go through. Please call or text Matt instead.</p>}
-      <p className="contact__tcpa">
-        By sending, you agree to be contacted by email, call, or text. Message and data rates may apply. Reply STOP to opt out. See our <Link href="/privacy/">privacy policy</Link>.
-      </p>
     </form>
   );
 }

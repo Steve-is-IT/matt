@@ -6,6 +6,7 @@ import { buildPlaceMap } from '../../lib/geo';
 import { PLACES, CAT, SEASONS, AREAS, placeColor } from '../../lib/places';
 import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
 import { CtaBand } from '../../components/Blocks';
+import { AlertSignup } from '../../components/AlertSignup';
 import { asset } from '../../lib/asset';
 
 export const metadata: Metadata = pageMeta({ title: 'Things to Do in Murphy, NC, North Georgia & East Tennessee', description: '52 things to do where NC, GA and TN meet: Hiwassee Lake and Lake Chatuge, Ocoee whitewater, waterfalls, the Cherohala Skyway, Blue Ridge Scenic Railway, festivals and small towns, on one map.', path: '/things-to-do/' });
@@ -102,6 +103,7 @@ export default function ThingsToDoPage() {
         <p className="tseasons__foot">Festival dates move from year to year. Check the official site before you make the drive.</p>
       </section>
 
+      <AlertSignup source="website-things-alerts" title="Like it here? Watch what comes up for sale." />
       <CtaBand
         title="Want to live closer to all of this?"
         text="Tell Matt what you like to do on a Saturday, and he will point you to the towns, lakes and roads that fit."

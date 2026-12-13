@@ -992,3 +992,47 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 }
 /* Tablets: drop the cream intro line onto the ridges so it stays readable */
 @media (max-width: 900px) and (min-width: 641px) { .hero__lede { margin-top: 150px; } .hero__aside { display: none; } }
+
+/* Consent checkbox (all lead forms) */
+.consent { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; font-size: 12px; line-height: 1.5; color: var(--label); }
+.consent input[type='checkbox'] { position: absolute; left: 0; top: 0; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.consent__box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--hair); background: var(--cream); display: grid; place-items: center; transition: background .18s, border-color .18s, transform .18s; }
+.consent__box::after { content: ''; width: 10px; height: 5px; border: 2px solid var(--cream); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .18s cubic-bezier(.3,1.6,.5,1); }
+.consent input:checked + .consent__box { background: var(--orange); border-color: var(--orange); }
+.consent input:checked + .consent__box::after { transform: translateY(-1px) rotate(-45deg) scale(1); border-color: var(--ink); }
+.consent input:focus-visible + .consent__box { outline: 2px solid var(--orange); outline-offset: 2px; }
+.consent:hover .consent__box { border-color: var(--orange); }
+.consent a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lform--dark .consent { color: var(--sand); }
+.lform--dark .consent__box { background: #2e3b25; border-color: #3e4a30; }
+.lform--dark .consent a { color: var(--cream); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* New-listing alerts band */
+.alerts { margin: 0; padding: 40px 56px; background: var(--ink); color: var(--cream); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 36px; align-items: center; }
+.alerts__copy { display: flex; gap: 18px; align-items: flex-start; }
+.alerts__copy h2 { font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -0.03em; }
+.alerts__copy p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--hair); }
+.alerts__ping { flex: none; position: relative; width: 14px; height: 14px; margin-top: 9px; border-radius: 50%; background: var(--orange); }
+.alerts__ping::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--orange); animation: ping 2.4s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+.alerts__form { display: flex; flex-direction: column; gap: 12px; }
+.alerts__row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 8px; padding: 6px; border-radius: 16px; background: #2e3b25; border: 1px solid #3e4a30; transition: border-color .2s; }
+.alerts__row:focus-within { border-color: var(--orange); }
+.alerts__row input, .alerts__row select { min-height: 46px; border: 0; border-radius: 11px; background: transparent; color: var(--cream); padding: 0 14px; font-size: 16px; outline: none; min-width: 0; }
+.alerts__row input::placeholder { color: var(--sage); }
+.alerts__row select { background: #26321e; cursor: pointer; }
+.alerts__row button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 11px; background: var(--orange); color: var(--ink); font-weight: 800; white-space: nowrap; transition: transform .15s, filter .15s; }
+.alerts__row button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.alerts .consent { color: var(--sand); }
+.alerts .consent__box { background: #2e3b25; border-color: #3e4a30; }
+.alerts .consent a { color: var(--cream); }
+.alerts__status { margin: 0; font-size: 14px; font-weight: 600; color: var(--glow); }
+@media (prefers-reduced-motion: reduce) { .alerts__ping::after { animation: none; } }
+@media (max-width: 1000px) { .alerts { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 36px 32px; } }
+@media (max-width: 640px) {
+  .alerts { padding: 32px 20px; }
+  .alerts__copy h2 { font-size: 24px; }
+  .alerts__row { grid-template-columns: minmax(0, 1fr); }
+  .alerts__row select { background: #26321e; }
+}

@@ -34,7 +34,11 @@ export const SITE = {
     /** Full Lofty search page, e.g. the team site's search with Matt's agent id. Used by "Search all homes". */
     searchPageUrl: null as string | null,
   },
-  leadEndpoint: null as string | null,
+  /** Where forms go. Both empty = forms show a "preview only" note and send nothing. */
+  forms: {
+    web3formsKey: v((settings as { formAccessKey?: string }).formAccessKey) as string | null,
+    webhook: v((settings as { leadWebhook?: string }).leadWebhook) as string | null,
+  },
 };
 
 export const PH = {
