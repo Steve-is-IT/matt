@@ -263,3 +263,8 @@
   .ttd__pick select { min-width: 0; width: 100%; font-size: 15px; height: 52px; }
 }
 @media (max-width: 480px) { .ttd__lbl { display: none; } }
+.ix__body:empty { display: none; }
+.ttdpage .mridge + .ttd { padding-top: 36px; }
+.ttd h1 { font-weight: 800; font-size: 48px; line-height: 0.96; letter-spacing: -0.04em; margin: 0; }
+@media (max-width: 640px) { .ttdpage .mridge + .ttd { padding-top: 20px; } .ttd h1 { font-size: 34px; } }
+.ttd .sect__head { max-width: none; }

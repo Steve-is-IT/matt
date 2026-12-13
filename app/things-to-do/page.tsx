@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd, abs } from '../../lib/seo';
 import { PageNav } from '../../components/PageNav';
-import { COPY } from '../../lib/copy';
 import { buildPlaceMap } from '../../lib/geo';
 import { PLACES, CAT, SEASONS, placeColor } from '../../lib/places';
-import { ThingsExplorer, ThingsGroups } from '../../components/ThingsExplorer';
+import { ThingsExplorer } from '../../components/ThingsExplorer';
 import { Section, Closer } from '../../components/Blocks';
 
 export const metadata: Metadata = pageMeta({ title: 'Things to Do in Murphy, NC, North Georgia & East Tennessee', description: '52 things to do where NC, GA and TN meet: Hiwassee Lake and Lake Chatuge, Ocoee whitewater, waterfalls, the Cherohala Skyway, Blue Ridge Scenic Railway, festivals and small towns, on one map.', path: '/things-to-do/' });
@@ -38,18 +37,7 @@ export default function ThingsToDoPage() {
         }}
       />
       <PageNav />
-      <section className="ix ix--top tstart-sec" id="start" aria-labelledby="start-h">
-        <div className="tstart">
-          <div className="ix__head">
-            <span className="ix__eyebrow">{COPY.thingsToDo.eyebrow}</span>
-            <h1 id="start-h">{COPY.thingsToDo.title}</h1>
-            <p className="ix__intro">{COPY.thingsToDo.lede}</p>
-          </div>
-          <ThingsGroups />
-        </div>
-      </section>
-
-      <ThingsExplorer geo={geo} pts={pts} />
+      <ThingsExplorer geo={geo} pts={pts} h1 />
 
       {picks.length > 0 && (
         <Section id="picks" eyebrow="DON’T MISS" title="Matt's top ten list for your first year here.">
