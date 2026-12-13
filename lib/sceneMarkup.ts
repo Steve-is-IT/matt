@@ -6,11 +6,11 @@ export function sceneMarkup(S: SceneData, R: Record<string, string>, p: string):
   return `<defs>
 <linearGradient id="${p}lakeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7866"></stop><stop offset=".45" stop-color="#3D5A4B"></stop><stop offset="1" stop-color="#243A30"></stop></linearGradient>
 <linearGradient id="${p}fallA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB8A8"></stop><stop offset=".35" stop-color="#DCE6DC"></stop><stop offset="1" stop-color="#F4F1E8"></stop></linearGradient>
-<radialGradient id="${p}glow"><stop offset="0" stop-color="#F2B66A" stop-opacity=".45"></stop><stop offset="1" stop-color="#F2B66A" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="${p}glowSoft"><stop offset="0" stop-color="#F2B66A" stop-opacity=".14"></stop><stop offset=".5" stop-color="#F2B66A" stop-opacity=".06"></stop><stop offset="1" stop-color="#F2B66A" stop-opacity="0"></stop></radialGradient><radialGradient id="${p}glow"><stop offset="0" stop-color="#F2B66A" stop-opacity=".45"></stop><stop offset="1" stop-color="#F2B66A" stop-opacity="0"></stop></radialGradient>
 </defs>
 ${R.scene1}
 <path d="M610 432 Q720 368 800 370 Q890 372 990 432 Z" fill="#253620"></path>
-<circle cx="800" cy="320" r="130" fill="url(#${p}glow)"></circle>
+<circle cx="800" cy="320" r="170" fill="url(#${p}glowSoft)"></circle>
 <g transform="translate(800 386)">
 <rect x="-124" y="-18" width="248" height="18" fill="#6C5A46"></rect>
 <path d="M-124 -12H124M-124 -6H124M-90 -18V-12M-40 -12V-6M10 -18V-12M60 -12V-6M100 -18V-12" stroke="#5A4A3A" stroke-width="1"></path>
