@@ -1,0 +1,71 @@
+{
+  "eyebrow": "COMPARE THE STATES",
+  "title": "Which state fits you? North Carolina, Georgia or Tennessee.",
+  "lede": "Three states meet within a few miles of Murphy. Here is how taxes, utilities and drive times compare, with sources, so you can pick the side of the line that suits you.",
+  "checked": "December 2026",
+  "states": [
+    {
+      "k": "NC",
+      "name": "North Carolina",
+      "incomeTax": 0.0399,
+      "incomeNote": "3.99% flat for 2026, set by law to drop to 3.49% in 2027 and keep stepping down. Social Security isn't taxed.",
+      "propertyNote": "County rate on assessed value; most homes also pay a fire district tax. Values are reset at each county revaluation.",
+      "salesNote": "7% in Cherokee, Clay and Graham (4.75% state + 2.25% county). Groceries: 2% local only.",
+      "carNote": "3% highway use tax when you title a vehicle, plus a yearly county tax on its value.",
+      "utilitiesNote": "TVA power through Blue Ridge Mountain EMC, Murphy Electric Power Board and others. BRMEMC has built fiber internet across its service area.",
+      "agentNote": "Matt is licensed in North Carolina and works with you directly.",
+      "counties": [
+        { "name": "Cherokee", "rate": 0.0061, "note": "Last revaluation 2020, next 2028" },
+        { "name": "Clay", "rate": 0.0043, "note": "Last revaluation 2018, next 2026" },
+        { "name": "Graham", "rate": 0.0059, "note": "Last revaluation 2023, next 2027" }
+      ]
+    },
+    {
+      "k": "GA",
+      "name": "Georgia",
+      "incomeTax": 0.0499,
+      "incomeNote": "4.99% flat for 2026, scheduled to step down each year to 3.99%. Social Security isn't taxed, and most retirement income over 62 is largely excluded.",
+      "propertyNote": "Homes are taxed on 40% of fair market value; the rate shown is that converted to a share of market value, before homestead exemptions.",
+      "salesNote": "About 7% in the mountain counties (4% state + local). No state tax on groceries; local tax still applies.",
+      "carNote": "One-time 7% title ad valorem tax (TAVT) when you title a vehicle, then no yearly tax on its value.",
+      "utilitiesNote": "TVA power through Blue Ridge Mountain EMC in Fannin, Union and Towns, with BRMEMC fiber internet across its service area.",
+      "agentNote": "Matt connects you with a trusted Georgia-licensed agent and stays in the loop.",
+      "counties": [
+        { "name": "Fannin", "rate": 0.0036, "note": "2025 county + school millage 9.073" },
+        { "name": "Union", "rate": 0.0043, "note": "2025 county + school millage 10.805" },
+        { "name": "Towns", "rate": 0.0036, "note": "2025 county + school millage 9.016" },
+        { "name": "Gilmer", "rate": 0.0062, "note": "2025 county + school millage 15.450" }
+      ]
+    },
+    {
+      "k": "TN",
+      "name": "Tennessee",
+      "incomeTax": 0,
+      "incomeNote": "No state income tax on wages, and no tax on investment income since 2021.",
+      "propertyNote": "Homes are taxed on 25% of appraised value; the rate shown is that converted to a share of market value.",
+      "salesNote": "Among the highest in the US: 9.75% in Polk County (7% state + 2.75% local). Groceries: 4% state plus local.",
+      "carNote": "Sales tax when you buy a vehicle; no yearly tax on its value. Some counties add a wheel tax at registration.",
+      "utilitiesNote": "TVA power through Tri-State EMC and Volunteer Energy Cooperative. Internet varies by road; check the address.",
+      "agentNote": "Matt connects you with a trusted Tennessee-licensed agent and stays in the loop.",
+      "counties": [
+        { "name": "Polk", "rate": 0.0042, "note": "2026 rate $1.6895 per $100 of assessed value" },
+        { "name": "Monroe", "rate": 0.0038, "note": "2026 rate $1.5228 per $100 of assessed value" }
+      ]
+    }
+  ],
+  "hubs": ["Atlanta", "Chattanooga", "Asheville", "Knoxville"],
+  "drives": [
+    { "from": "Murphy, NC", "k": "NC", "times": ["2 hr", "1 hr 45", "2 hr", "2 hr 15"] },
+    { "from": "Blue Ridge, GA", "k": "GA", "times": ["1 hr 30", "1 hr 30", "2 hr 45", "2 hr 30"] },
+    { "from": "Copperhill, TN", "k": "TN", "times": ["2 hr", "1 hr 15", "2 hr 30", "2 hr 15"] }
+  ],
+  "sources": [
+    { "label": "NC Dept. of Revenue: 2025–2026 county tax rates and revaluation years", "url": "https://www.ncdor.gov/taxes-forms/property-tax/property-tax-rates/county-property-tax-rates-and-reappraisal-schedules/fiscal-year-2025-2026" },
+    { "label": "Georgia Dept. of Revenue: property tax millage rates", "url": "https://dor.georgia.gov/local-government-services/digest-compliance/property-tax-millage-rates" },
+    { "label": "Tennessee Comptroller: county property tax rates", "url": "https://comptroller.tn.gov/office-functions/pa/tax-resources/assessment-information-for-each-county/property-tax-rates.html" },
+    { "label": "NC Dept. of Revenue: individual income tax", "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax" },
+    { "label": "Georgia Dept. of Revenue: individual income tax", "url": "https://dor.georgia.gov/taxes/individual-taxes" },
+    { "label": "Tennessee Dept. of Revenue: local sales tax rates", "url": "https://www.tn.gov/revenue/taxes/sales-and-use-tax/local-sales-tax-rates.html" },
+    { "label": "Blue Ridge Mountain EMC: service area and fiber", "url": "https://www.brmemc.com/" }
+  ]
+}

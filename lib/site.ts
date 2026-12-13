@@ -25,7 +25,6 @@ export const SITE = {
   officeHours: v(settings.officeHours) as string | null,
   showSampleListings: settings.showSampleListings !== false,
   listingFirm: v(settings.defaultListingFirm) as string | null,
-  taxRatesUpdated: v(settings.taxRatesUpdated) as string | null,
   teamSiteUrl: 'https://thepoltrockteam.com',
   /** Lofty IDX (The Poltrock Team, Matt as assigned agent). Fill in when the team admin provides them. */
   idx: {
@@ -47,5 +46,4 @@ export const PH = {
   ncLicense: '[LICENSE #]',
   officeAddress: '[OFFICE ADDRESS]',
   listingFirm: '[LISTING FIRM]',
-  taxRatesUpdated: '[DATE]',
 } as const;

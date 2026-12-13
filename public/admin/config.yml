@@ -226,6 +226,52 @@ collections:
           - { name: title, label: Headline, widget: string }
           - { name: lede, label: Intro sentence, widget: text }
 
+  - name: compare
+    label: State comparison
+    files:
+      - name: compare
+        label: "NC vs GA vs TN (taxes, utilities, drive times)"
+        file: content/compare.json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title, label: Headline, widget: string }
+          - { name: lede, label: Intro sentence, widget: text }
+          - { name: checked, label: "Figures last checked (e.g. December 2026)", widget: string }
+          - name: states
+            label: States
+            widget: list
+            allow_add: false
+            fields:
+              - { name: k, label: State code, widget: string }
+              - { name: name, label: State name, widget: string }
+              - { name: incomeTax, label: "Income tax rate on wages (0.0399 = 3.99%)", widget: number, value_type: float }
+              - { name: incomeNote, label: Income tax note, widget: text }
+              - { name: propertyNote, label: Property tax note, widget: text }
+              - { name: salesNote, label: Sales tax, widget: text }
+              - { name: carNote, label: Buying a car, widget: text }
+              - { name: utilitiesNote, label: Power and internet, widget: text }
+              - { name: agentNote, label: Working with Matt, widget: text }
+              - name: counties
+                label: Counties
+                widget: list
+                fields:
+                  - { name: name, label: County, widget: string }
+                  - { name: rate, label: "Property tax as a share of market value (0.0061 = 0.61%)", widget: number, value_type: float }
+                  - { name: note, label: Note, widget: string, required: false }
+          - { name: hubs, label: Cities for drive times, widget: list }
+          - name: drives
+            label: Drive times
+            widget: list
+            fields:
+              - { name: from, label: From, widget: string }
+              - { name: k, label: State code, widget: string }
+              - { name: times, label: "Times, in the same order as the cities", widget: list }
+          - name: sources
+            label: Sources
+            widget: list
+            fields:
+              - { name: label, label: Source, widget: string }
+              - { name: url, label: Link, widget: string }
   - name: settings
     label: Site settings
     files:
@@ -245,7 +291,6 @@ collections:
           - { name: officeCityZip, label: Office city, state and ZIP, widget: string }
           - { name: officeHours, label: Office hours, widget: string, required: false }
           - { name: defaultListingFirm, label: Default listing firm (courtesy of), widget: string, required: false }
-          - { name: taxRatesUpdated, label: Tax rates last checked (date shown on the home page), widget: string, required: false }
           - { name: showSampleListings, label: Show sample listings, widget: boolean, hint: "Turn off once real listings are in." }
           - { name: siteUrl, label: Website address, widget: string, hint: "Full address without a trailing slash, e.g. https://mattnicholsonhomes.com. Used for search engines and link previews." }
           - { name: allowSearchEngines, label: "Let Google and other search engines list the site (launch switch)", widget: boolean, default: false, hint: "Leave off until the broker has approved the site and the custom domain is connected." }

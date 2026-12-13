@@ -38,11 +38,6 @@ export const areaKey = (county: string, st: string) => county.replace(/ Co\.?$/,
 export const ST_NAME: Record<StateKey, string> = { NC: 'North Carolina', GA: 'Georgia', TN: 'Tennessee' };
 export const FIPS: Record<StateKey, string> = { NC: '37', GA: '13', TN: '47' };
 
-export const RATES = [
-  { k: 'NC' as StateKey, co: 'CHEROKEE COUNTY', pr: 0.0046, ir: 0.0399, bg: '#3E6A3F' },
-  { k: 'GA' as StateKey, co: 'FANNIN COUNTY', pr: 0.0062, ir: 0.0519, bg: '#8A5A35' },
-  { k: 'TN' as StateKey, co: 'POLK COUNTY', pr: 0.0052, ir: 0, bg: '#2A3A22' },
-];
 
 /** "What's here" Card callouts. x/y = marker on the building, bx/by = card origin, in the 1280×1300 scene. */
 export const SPOTS = [
