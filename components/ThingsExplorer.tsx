@@ -42,7 +42,8 @@ export function ThingsGroups() {
   );
 }
 
-export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x: number; y: number }[] }) {
+export function ThingsExplorer({ geo, pts, h1 }: { geo: MapGeo; pts: { id: string; x: number; y: number }[]; h1?: boolean }) {
+  const H = h1 ? 'h1' : 'h2';
   const [q, setQ] = useState('');
   const [st, setSt] = useState<StateKey | 'all'>('all');
   const [area, setArea] = useState('');
@@ -119,7 +120,7 @@ export function ThingsExplorer({ geo, pts }: { geo: MapGeo; pts: { id: string; x
       <div className="ttd__head">
         <div className="sect__head">
           <span className="eyebrow eyebrow--brown">EXPLORE THE CORNER</span>
-          <h2 id="explore-h">Everything worth the drive, on one map.</h2>
+          <H id="explore-h">Everything worth the drive, on one map.</H>
         </div>
         <div className="ttd__bar">
           <label className="ttd__search">
