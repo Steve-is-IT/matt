@@ -212,3 +212,20 @@
 .phero { border-bottom: 0; }
 .phero .mridge { margin-bottom: 24px; }
 @media (max-width: 640px) { .mridge { height: 44px; } }
+
+/* Tighter gap under the ridgeline (half of the earlier spacing) */
+.mridge + .listings { padding-top: 28px; }
+.mridge + .ix--top { padding-top: 36px; }
+.mridge + .compare--full { padding-top: 44px; }
+.mridge + .prose--top { padding-top: 12px; }
+.phero .mridge { margin-bottom: 0; }
+
+/* About: the rounded card panel sits inset from the cream frame */
+.mridge + .split.about { margin: 24px 24px 24px; padding-top: 48px; padding-bottom: 48px; }
+.mridge + .split.about + .ix::before { display: none; }
+@media (max-width: 640px) {
+  .mridge + .listings { padding-top: 18px; }
+  .mridge + .ix--top { padding-top: 20px; }
+  .mridge + .compare--full { padding-top: 24px; }
+  .mridge + .split.about { margin: 12px 12px 12px; padding-top: 28px; padding-bottom: 40px; }
+}
