@@ -76,7 +76,7 @@
   .closer { grid-template-columns: minmax(0, 1fr); padding-bottom: 80px; }
   .closer__form { max-width: 560px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .rows--2 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
@@ -244,37 +244,22 @@
   .ttdpage .closer { padding-top: 105px; padding-bottom: 32px; }
 }
 
-/* Things to Do filters: a quiet ruled bar of text controls instead of pills */
+/* Things to Do filters: one ruled bar with three controls (search, What, Where) */
 .ttd .ttd__bar { gap: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); width: 100%; flex-wrap: nowrap; }
-.ttd .ttd__bar > * { padding: 0 20px; border-left: 1px solid var(--hair); }
-.ttd .ttd__bar > :first-child { padding-left: 0; border-left: 0; flex: 1; }
-.ttd .ttd__search input { width: 100%; height: 52px; border: 0; border-radius: 0; background: none; padding: 0; font-size: 16px; }
+.ttd .ttd__search { flex: 1; min-width: 0; }
+.ttd .ttd__search input { width: 100%; height: 56px; border: 0; border-radius: 0; background: none; padding: 0; font-size: 16px; }
 .ttd .ttd__search input:focus { outline: none; }
 .ttd .ttd__search:focus-within { box-shadow: inset 0 -2px 0 var(--orange); }
-.ttd .ttd__area select { height: 52px; border: 0; border-radius: 0; background-color: transparent; padding: 0 26px 0 0; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
-.ttd .seg { height: 52px; background: none; border: 0; border-left: 1px solid var(--hair); border-radius: 0; padding: 0 20px; gap: 20px; align-items: center; }
-.ttd .seg button { height: 52px; padding: 0; border-radius: 0; font-size: 15px; font-weight: 600; color: var(--muted); box-shadow: inset 0 -2px 0 transparent; }
-.ttd .seg button:hover { color: var(--ink); }
-.ttd .seg button[aria-pressed='true'] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--orange); }
-.ttd .ttd__chips { gap: 6px 22px; padding: 2px 0 6px; }
-.ttd .chip { padding: 4px 0; border: 0; border-radius: 0; background: none; font-size: 14.5px; font-weight: 600; color: var(--body); gap: 7px; box-shadow: inset 0 -2px 0 transparent; }
-.ttd .chip:hover { color: var(--ink); border: 0; }
-.ttd .chip[aria-pressed='true'] { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--orange); }
-.ttd .chip[aria-pressed='true'] em { color: var(--muted); }
-.ttd .chip:disabled { opacity: 0.35; }
-.ttd .chip i { width: 7px; height: 7px; }
+.ttd__pick { display: flex; align-items: center; gap: 10px; padding: 0 0 0 20px; margin-left: 20px; border-left: 1px solid var(--hair); min-width: 0; }
+.ttd__lbl { font: 500 10.5px var(--monof); letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); }
+.ttd__pick select { height: 56px; min-width: 170px; border: 0; background-color: transparent; padding: 0 24px 0 0; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.ttd__pick select:focus { outline: none; }
+.ttd__pick:focus-within { box-shadow: inset 0 -2px 0 var(--orange); }
 @media (max-width: 900px) {
   .ttd .ttd__bar { flex-wrap: wrap; }
-  .ttd .ttd__bar > :first-child { flex: 1 1 100%; border-bottom: 1px solid var(--hair); }
-  .ttd .seg { border-left: 0; padding-left: 0; flex: 1 1 auto; }
-  .ttd .ttd__area { flex: 1 1 auto; }
+  .ttd .ttd__search { flex: 1 1 100%; border-bottom: 1px solid var(--hair); }
+  .ttd__pick { flex: 1 1 40%; margin-left: 0; padding-left: 0; border-left: 0; }
+  .ttd__pick + .ttd__pick { padding-left: 14px; border-left: 1px solid var(--hair); }
+  .ttd__pick select { min-width: 0; width: 100%; font-size: 15px; height: 52px; }
 }
-@media (max-width: 640px) {
-  .ttd .ttd__bar { flex-wrap: wrap; }
-  .ttd .seg { flex: 0 0 auto; gap: 16px; padding-right: 16px; }
-  .ttd .seg button { flex: 0 0 auto; min-width: 0; }
-  .ttd .ttd__bar .ttd__area { flex: 1 1 0; min-width: 0; padding: 0 0 0 16px; border-left: 1px solid var(--hair); }
-  .ttd .ttd__area select { width: 100%; }
-  .ttd .ttd__chips { padding: 2px 18px 6px; }
-  .ttd .chip { min-height: 40px; }
-}
+@media (max-width: 480px) { .ttd__lbl { display: none; } }
