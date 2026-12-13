@@ -930,23 +930,12 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 
 /* Slogan: hero tagline and footer */
 .hero__kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: -6px; }
-.slogan { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px 6px 14px; border-radius: 999px; background: var(--ink); color: var(--cream); text-decoration: none; box-shadow: 0 8px 20px rgba(31, 42, 28, 0.18); transition: transform 0.2s ease; }
-.slogan:hover { color: var(--cream); transform: translateY(-1px); }
-.slogan strong { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
-.slogan__phone { font: 500 13px var(--monof); letter-spacing: 0.03em; background: var(--orange); color: var(--ink); padding: 5px 10px; border-radius: 999px; }
-.slogan__dots { display: inline-flex; gap: 3px; }
-.slogan__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rust); }
-.slogan__dots i:nth-child(2) { background: var(--sun); }
-.slogan__dots i:nth-child(3) { background: var(--sage); }
 .footer__id { display: flex; flex-direction: column; gap: 4px; }
 .footer__slogan { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: var(--orange); }
 @media (max-width: 1180px) and (min-width: 641px) { .hero { height: 830px; } .hero__copy { padding-top: 4px; } .hero__aside { margin-bottom: 0; } }
-@media (max-width: 1180px) { .hero__kicker .hero__towns { display: none; } }
+@media (max-width: 1180px) { .hero__kicker { display: none; } }
 @media (max-width: 640px) {
   .hero__kicker { margin-bottom: 0; }
-  .slogan { min-height: 36px; padding: 5px 6px 5px 12px; }
-  .slogan strong { font-size: 14.5px; }
-  .slogan__phone { font-size: 11.5px; padding: 4px 8px; }
 }
 
 /* Sun: a slow glow pulse and a shimmer ring (still when reduced motion is requested) */
@@ -966,7 +955,7 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 
 /* Hero landmark showcase (replaces the quick-search chips) */
 .hero__aside { margin-bottom: 0; }
-.lmark { width: 360px; background: rgba(26, 35, 22, 0.58); border: 1px solid rgba(241, 235, 223, 0.22); border-radius: 20px; padding: 16px 20px 14px; color: var(--cream); box-shadow: 0 24px 50px rgba(10, 16, 8, 0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 10px; }
+.lmark { width: 385px; background: rgba(26, 35, 22, 0.58); border: 1px solid rgba(241, 235, 223, 0.22); border-radius: 20px; padding: 16px 20px 14px; color: var(--cream); box-shadow: 0 24px 50px rgba(10, 16, 8, 0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 10px; }
 .lmark__top { display: flex; justify-content: space-between; align-items: center; font: 500 10.5px var(--monof); letter-spacing: 0.12em; color: var(--sun); }
 .lmark__st { color: var(--ink); background: var(--sand); border-radius: 999px; padding: 3px 9px; letter-spacing: 0.08em; }
 .lmark__body { display: flex; flex-direction: column; gap: 3px; color: var(--cream); text-decoration: none; min-height: 74px; animation: lmarkin 0.6s ease both; }
@@ -991,7 +980,7 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .lmark__body strong { font-size: 22px; }
 }
 /* Tablets: drop the cream intro line onto the ridges so it stays readable */
-@media (max-width: 900px) and (min-width: 641px) { .hero__lede { margin-top: 150px; } .hero__aside { display: none; } }
+@media (max-width: 900px) and (min-width: 641px) { .hero__lede { margin-top: 200px; } .hero__aside { display: none; } }
 
 /* Consent checkbox (all lead forms) */
 .consent { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; font-size: 12px; line-height: 1.5; color: var(--label); }
@@ -1036,3 +1025,8 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .alerts__row { grid-template-columns: minmax(0, 1fr); }
   .alerts__row select { background: #26321e; }
 }
+
+/* Tap-to-call numbers in the top bar: same look, quiet hover */
+.firmbar__tel { color: inherit; text-decoration: none; background-image: linear-gradient(var(--orange), var(--orange)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: color .2s, background-size .25s; }
+.firmbar__tel:hover, .firmbar__tel:focus-visible { color: var(--cream); background-size: 100% 1px; }
+@media (max-width: 1180px) and (min-width: 901px) { .hero__lede { margin-top: 70px; } }
