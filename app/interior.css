@@ -268,3 +268,13 @@
 .ttd h1 { font-weight: 800; font-size: 48px; line-height: 0.96; letter-spacing: -0.04em; margin: 0; }
 @media (max-width: 640px) { .ttdpage .mridge + .ttd { padding-top: 20px; } .ttd h1 { font-size: 34px; } }
 .ttd .sect__head { max-width: none; }
+
+/* About: the two short sections sit side by side under the bio card, with less space */
+.aboutduo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; padding: 40px var(--padx) 64px; }
+.aboutduo .ix { padding: 0; gap: 20px; background: none; align-content: start; }
+.aboutduo .ix::before { display: none; }
+.aboutduo .ix h2 { font-size: 36px; }
+.aboutduo .arealist { grid-template-columns: minmax(0, 1fr); }
+.aboutpage .closer { padding-top: 170px; padding-bottom: 52px; }
+@media (max-width: 900px) { .aboutduo { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+@media (max-width: 640px) { .aboutduo { padding: 24px 20px 40px; } .aboutduo .ix h2 { font-size: 30px; } .aboutpage .closer { padding-top: 105px; padding-bottom: 32px; } }

@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 export default function AboutPage() {
   const story = paragraphs(COPY.about.story);
   return (
-    <main>
+    <main className="aboutpage">
       <JsonLd data={breadcrumbLd('About Matt', '/about/')} />
       <PageNav />
 
@@ -33,9 +33,10 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <div className="aboutduo">
       <Section id="expect" eyebrow="WORKING TOGETHER" title="What you can count on.">
         <Rows
-          cols={2}
+          cols={1}
           items={[
             { title: 'Same-day answers', text: 'Calls and texts get a reply the same day, weekends included.' },
             { title: 'Straight talk', text: 'A problem road, a weak well or a steep driveway: you hear it from me first.' },
@@ -58,6 +59,7 @@ export default function AboutPage() {
           North Carolina real estate broker, license <Ph value={SITE.ncLicense} label={PH.ncLicense} />. The Poltrock Team, RE/MAX Mountain Properties, {SITE.officeAddress}, {SITE.officeCityZip}.
         </p>
       </Section>
+      </div>
 
       <Closer
         title="Let's talk about what you're looking for."
