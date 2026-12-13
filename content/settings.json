@@ -12,5 +12,9 @@
   "allowSearchEngines": false,
   "slogan": "Three states. One call.",
   "formAccessKey": "",
-  "leadWebhook": ""
+  "leadWebhook": "",
+  "idxSearchUrl": "",
+  "idxAlertsUrl": "",
+  "idxFeedUrl": "",
+  "idxFeaturedWidget": ""
 }

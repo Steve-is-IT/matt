@@ -45,6 +45,18 @@ GitHub page and make a new one.
   (the first nine picks show). Add **Best seasons** to list it under A Year at a Glance.
 - **Change wording:** Page wording → pick the page → edit → Save. Keep headlines short.
 - **Contact details:** Site settings.
+- **Forms:** Site settings → **Form key**. Every form on the site (contact, home value,
+  showings, guide, listing alerts) emails Matt through that key. **Lead webhook** also
+  sends each form to the CRM (see LAUNCH.md for the Zapier → Lofty setup).
+- **State comparison:** State comparison → edit rates, notes, drive times and sources.
+  Rates are decimals: 0.0399 means 3.99%. Update **Figures last checked** when you do.
+- **Rental guide:** Rental guide → one entry per county. Update **Rules last checked**.
+- **Landmarks:** Landmarks → each place in the home page's rotating card. Add photos
+  (only Matt's own or ones you have permission to use) and pick a season for each; the
+  card shows the current season's photo, or an "any" photo.
+- **IDX (Lofty):** Site settings → the four **IDX** fields. All are optional and each
+  turns on one thing: MLS search links, the saved-search link under the alert signup,
+  the Lofty Featured Listings widget, and (advanced) a listings feed.
 - **Going live in Google:** only once the broker has approved the site and the custom
   domain is connected: Site settings → set **Website address** to the new domain and turn
   on **Let Google and other search engines list the site**.

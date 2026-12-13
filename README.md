@@ -32,24 +32,31 @@ and `site_url`/`display_url` in `public/admin/config.yml`.
   an entry missing its name, category, county, state or location is skipped.
 - `content/featured.json`: featured home on Buy, up to three on the home page.
 - `content/pages/*.json`: page headlines and intros, Matt's story and photos.
-- `content/settings.json`: phones, email, license #, office details, sample switch.
+- `content/settings.json`: phones, email, license #, office details, sample switch,
+  form key + lead webhook, IDX fields, launch switch.
+- `content/compare.json`: /compare/ (NC vs GA vs TN) figures, drive times, sources.
+- `content/rentals.json`: /second-homes/ short-term rental rules by county.
+- `content/landmarks.json`: the home hero's rotating landmark card, with seasonal photos.
 - `public/uploads/`: photos uploaded in the admin.
 A listing missing its title, type, price or town is skipped with a build warning
 instead of breaking the site.
 
 ## Listings
 `lib/listings/` is the data layer. `index.ts` picks the source: the admin's listings
-until `SITE.idx.feedUrl` is set, then the Lofty IDX provider (map Lofty's fields in
-`fromLofty`), which shows the admin's listings first and IDX results after. Search, filters, sort,
+until the IDX feed URL is set in Site settings, then the feed provider, which maps
+RESO-style records in `lib/listings/reso.ts` and shows the admin's listings first.
+`lib/idx.ts` builds "See every match on the MLS" links from the Lofty search page URL
+(placeholders {q} {min} {max} {type} {beds} {acres}). `components/IdxWidget.tsx` lazy-loads
+the Lofty Featured Listings widget code from Site settings. Search, filters, sort,
 "show more", detail pop-ups (`#listing-<id>` links) and "Ask Matt about this" all
 work against either source. Hero search, quick chips, Town Finder and the
 "What's here" cards all drive the same search.
 
 ## Where things live
-- `lib/site.ts`: reads `content/settings.json`; also holds the Lofty IDX feed / search
-  page URLs and the lead webhook. Anything left empty shows on the page as a highlighted
+- `lib/site.ts`: reads `content/settings.json` (IDX fields, form key, lead webhook).
+- `lib/send.ts`: form delivery (Web3Forms and/or webhook); `components/Consent.tsx` the consent box. Anything left empty shows on the page as a highlighted
   [PLACEHOLDER].
-- `lib/data.ts`: towns, tax rates, "What's here" callouts.
+- `lib/data.ts`: towns, "What's here" callouts. `lib/compare.ts`: reads content/compare.json.
 - `lib/geo.ts`: Town Finder map, built at build time from us-atlas counties-10m
   (no runtime fetch).
 - `lib/scene.ts`, `lib/sceneMarkup.ts`: hero ridges and the ridge-to-lake
@@ -57,10 +64,7 @@ work against either source. Hero search, quick chips, Town Finder and the
 - `components/`: one file per section. `app/globals.css`: all styles and tokens.
 
 ## Still to fill in
-[FIRM PHONE], [AGENT PHONE], [LICENSE #], [OFFICE ADDRESS], [LISTING FIRM],
-[DATE] (tax disclaimer), official RE/MAX / Equal Housing / REALTOR® logo files,
-photos (hero is illustrated; Matt's portrait, listings, one per town),
-real listings via Lofty IDX (`SITE.idx`), verified tax rates, lead webhook (`SITE.leadEndpoint`).
+See LAUNCH.md for the full go-live list.
 
 ## Compliance notes
 The firm bar (firm name + firm phone) must stay on every page. The firm name

@@ -5,6 +5,7 @@ import { COPY, hero } from '../../lib/copy';
 import { Listings } from '../../components/Listings';
 import { FeaturedHome } from '../../components/FeaturedHome';
 import { MortgageCalc } from '../../components/Calculators';
+import { IdxWidget } from '../../components/IdxWidget';
 import { LeadForm } from '../../components/LeadForm';
 import { NAME_FIELDS } from '../../lib/leadFields';
 import { Section, Steps, Checklist, Cards, CtaBand, Note, Faq, Reviews, JumpNav } from '../../components/Blocks';
@@ -26,6 +27,7 @@ export default function BuyPage() {
       </PageHero>
 
       <Listings browse eyebrow="ALL LISTINGS" heading="Homes and land for sale" />
+      <IdxWidget title="More homes for sale near Murphy" />
 
       <section className="duo" id="showings" aria-label="Open houses and showings">
         <div className="duo__col">

@@ -339,6 +339,10 @@ collections:
           - { name: ncLicense, label: NC license number, widget: string, required: false }
           - { name: formAccessKey, label: "Form key (Web3Forms access key)", widget: string, required: false, hint: "Get a free key at web3forms.com using Matt's email. Every form on the site sends to that inbox. Leave blank and forms only show a preview note." }
           - { name: leadWebhook, label: "Lead webhook (optional, e.g. Lofty or Zapier)", widget: string, required: false, hint: "A URL that accepts JSON. Every form is also posted here, so leads land in the CRM." }
+          - { name: idxSearchUrl, label: "IDX: Matt's Lofty search page", widget: string, required: false, hint: "Paste the search page address from Matt's Lofty site. Optional placeholders filled from the on-site search: {q} {min} {max} {type} {beds} {acres}. Turns on 'See every match on the MLS' links." }
+          - { name: idxAlertsUrl, label: "IDX: saved-search / alerts page", widget: string, required: false, hint: "Lofty page where buyers register and save a search. Shown under the alert signup." }
+          - { name: idxFeaturedWidget, label: "IDX: Lofty Featured Listings widget code", widget: text, required: false, hint: "Lofty CMS > Widgets > Featured Listings > Generate Code. Paste the whole code. Shows on the home and Buy pages." }
+          - { name: idxFeedUrl, label: "IDX: listings feed URL (advanced)", widget: string, required: false, hint: "Only for a JSON listings proxy. Listings from it appear in the on-site search next to Matt's own." }
           - { name: firmPhone, label: Office phone, widget: string }
           - { name: officeAddress, label: Office street address, widget: string }
           - { name: officeCityZip, label: Office city, state and ZIP, widget: string }

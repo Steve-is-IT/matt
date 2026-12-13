@@ -37,6 +37,7 @@ export function AlertSignup({ source, title = 'New listings, before the weekend 
         <input type="hidden" name="agent" value="Matt Nicholson" />
         <input type="hidden" name="source" value={source} />
         <Consent id={source} kind="alerts" />
+        {SITE.idx.alertsUrl && <a className="alerts__more" href={SITE.idx.alertsUrl} rel="noopener">Want exact filters? Build a saved search with instant alerts →</a>}
         {status === 'sent' && <p className="alerts__status" role="status">You&rsquo;re on the list. Matt will send the first matches soon.</p>}
         {status === 'preview' && <p className="alerts__status" role="status">Preview only: forms aren&rsquo;t switched on yet, so nothing was sent. Text Matt at {SITE.agentPhone}.</p>}
         {status === 'error' && <p className="alerts__status" role="status">That didn&rsquo;t go through. Please text Matt at {SITE.agentPhone}.</p>}

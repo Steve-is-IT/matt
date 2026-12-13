@@ -1,7 +1,8 @@
 import { SITE } from '../site';
 import { MANUAL_LISTINGS } from './content';
 import { filterListings } from './search';
-import type { Listing, ListingProvider } from './types';
+import { fromReso } from './reso';
+import type { ListingProvider } from './types';
 
 export * from './types';
 
@@ -14,39 +15,44 @@ export const manualProvider: ListingProvider = {
 };
 
 /**
- * Lofty IDX (The Poltrock Team). TODO when the team admin provides access:
- *  - set SITE.idx.feedUrl to a JSON endpoint (usually a small serverless proxy
- *    that holds the Lofty API key; never put the key in this browser code),
- *  - map each Lofty record into `Listing` in `fromLofty` below,
- *  - keep listingFirm filled from the record ("Listing courtesy of", IDX rule).
- * Manual listings from the admin are always shown first, then IDX results.
+ * IDX feed (The Poltrock Team's Lofty IDX, or any RESO feed). Turned on by
+ * "IDX listings feed URL" in Site settings. The URL should be a small proxy that
+ * holds the API key (never put a key in browser code) and answers:
+ *   GET {feed}?text=&cat=&minPrice=&maxPrice=&minBeds=&minAcres=&town=&sort=  -> JSON array of records
+ *   GET {feed}/{id}                                                           -> one record
+ * Records are mapped by fromReso (lib/listings/reso.ts). Admin listings are shown first.
  */
-export const loftyProvider: ListingProvider = {
-  name: 'lofty',
+export const feedProvider: ListingProvider = {
+  name: 'idx',
   isSample: manualProvider.isSample,
   async search(q) {
     const mine = await manualProvider.search(q);
     const url = SITE.idx.feedUrl;
     if (!url) return mine;
-    const params = new URLSearchParams(Object.entries(q).filter(([, v]) => v != null && v !== '').map(([k, v]) => [k, String(v)]));
-    const res = await fetch(`${url}?${params}`);
-    if (!res.ok) return mine;
-    const idx = ((await res.json()) as unknown[]).map(fromLofty);
-    const seen = new Set(mine.map((l) => l.mlsId).filter(Boolean));
-    return [...mine, ...idx.filter((l) => !l.mlsId || !seen.has(l.mlsId))];
+    try {
+      const params = new URLSearchParams(Object.entries(q).filter(([, v]) => v != null && v !== '').map(([k, v]) => [k, String(v)]));
+      const res = await fetch(`${url}?${params}`);
+      if (!res.ok) return mine;
+      const body = await res.json();
+      const idx = ((Array.isArray(body) ? body : body.value ?? body.listings ?? []) as Record<string, unknown>[]).map(fromReso);
+      const seen = new Set(mine.map((l) => l.mlsId).filter(Boolean));
+      return [...mine, ...idx.filter((l) => !l.mlsId || !seen.has(l.mlsId))];
+    } catch {
+      return mine;
+    }
   },
   async get(id) {
     const own = await manualProvider.get(id);
     const url = SITE.idx.feedUrl;
     if (own || !url) return own;
-    const res = await fetch(`${url}/${encodeURIComponent(id)}`);
-    return res.ok ? fromLofty(await res.json()) : null;
+    try {
+      const res = await fetch(`${url}/${encodeURIComponent(id)}`);
+      return res.ok ? fromReso(await res.json()) : null;
+    } catch {
+      return null;
+    }
   },
 };
 
-function fromLofty(_raw: unknown): Listing {
-  throw new Error('fromLofty: map the Lofty listing fields here once the feed format is known');
-}
-
-/** The one switch: admin listings only until the IDX feed URL is set in lib/site.ts. */
-export const listings: ListingProvider = SITE.idx.feedUrl ? loftyProvider : manualProvider;
+/** The one switch: admin listings only until a feed URL is set in Site settings. */
+export const listings: ListingProvider = SITE.idx.feedUrl ? feedProvider : manualProvider;

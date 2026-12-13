@@ -9,6 +9,7 @@
 import settings from '../content/settings.json';
 
 /** Empty fields in the admin mean "not filled in yet" and show as placeholders. */
+const S = settings as Record<string, unknown>;
 const v = (x: unknown) => (typeof x === 'string' && x.trim() ? x.trim() : null);
 
 export const SITE = {
@@ -26,12 +27,16 @@ export const SITE = {
   showSampleListings: settings.showSampleListings !== false,
   listingFirm: v(settings.defaultListingFirm) as string | null,
   teamSiteUrl: 'https://thepoltrockteam.com',
-  /** Lofty IDX (The Poltrock Team, Matt as assigned agent). Fill in when the team admin provides them. */
+  /** Lofty IDX (The Poltrock Team, Matt as assigned agent). All four are set in the admin under Site settings; blank = off. */
   idx: {
-    /** JSON listings feed (via a small proxy that holds the Lofty key). null = sample listings. */
-    feedUrl: null as string | null,
-    /** Full Lofty search page, e.g. the team site's search with Matt's agent id. Used by "Search all homes". */
-    searchPageUrl: null as string | null,
+    /** Matt's Lofty search page. May contain {q} {min} {max} {type} {beds} {acres}, filled from the on-site search. */
+    searchPageUrl: v(S.idxSearchUrl) as string | null,
+    /** Lofty page where buyers register and save a search (gets listing alerts from Lofty). */
+    alertsUrl: v(S.idxAlertsUrl) as string | null,
+    /** JSON listings feed (via a small proxy that holds the API key). Records are mapped in lib/listings/reso.ts. */
+    feedUrl: v(S.idxFeedUrl) as string | null,
+    /** Embed code from Lofty CMS > Widgets (Featured Listings). */
+    featuredWidget: v(S.idxFeaturedWidget) as string | null,
   },
   /** Where forms go. Both empty = forms show a "preview only" note and send nothing. */
   forms: {

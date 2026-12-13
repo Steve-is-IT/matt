@@ -1106,3 +1106,12 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 .lmark__credit { position: absolute; right: 14px; top: 40px; font: 500 9px var(--monof); letter-spacing: 0.04em; color: rgba(241, 235, 223, 0.7); }
 @keyframes lmarkphoto { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lmark__photo img { animation: none; } }
+
+/* Lofty featured listings widget (only when set in the admin) */
+.idxw { padding: 72px var(--padx); display: flex; flex-direction: column; gap: 14px; background: var(--cream); }
+.idxw h2 { font-weight: 800; font-size: 40px; letter-spacing: -0.035em; line-height: 1; }
+.idxw__frame { min-height: 320px; border-radius: 22px; overflow: hidden; background: var(--card); border: 1px solid var(--hair); }
+.idxw__frame iframe { width: 100%; border: 0; display: block; }
+.idxw__disc { margin: 0; font: 500 10.5px/1.6 var(--monof); color: var(--label); }
+@media (max-width: 640px) { .idxw { padding: 48px 18px; } .idxw h2 { font-size: 30px; } }
+.alerts__more { font-size: 13.5px; font-weight: 700; color: var(--glow); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }

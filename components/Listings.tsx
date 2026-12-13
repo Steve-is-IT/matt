@@ -6,6 +6,7 @@ import { asset } from '../lib/asset';
 import { PRICE_BANDS, factsLine, fmtPrice } from '../lib/listings/search';
 import { onListingSearch, askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
+import { idxSearchHref } from '../lib/idx';
 import { Ph, PhotoSlot } from './Ph';
 import { ListingDetail } from './ListingDetail';
 
@@ -198,8 +199,8 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
 
       <div className="listings__foot">
         <span>Get new listings by email as soon as they hit the market.</span>
-        {SITE.idx.searchPageUrl ? (
-          <a href={SITE.idx.searchPageUrl}>Search all homes for sale →</a>
+        {idxSearchHref(q) ? (
+          <a href={idxSearchHref(q)!} rel="noopener">{searching ? 'See every match on the MLS →' : 'Search all homes for sale →'}</a>
         ) : (
           <a href="#listings" onClick={(e) => { e.preventDefault(); setText(''); setQ({ cat: 'all', sort: 'price-asc', minPrice: 0 }); }}>
             Search all homes for sale →

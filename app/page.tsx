@@ -7,6 +7,7 @@ import { TownFinder } from '../components/TownFinder';
 import { WhatsHere } from '../components/WhatsHere';
 import { Listings } from '../components/Listings';
 import { CompareStates } from '../components/CompareStates';
+import { IdxWidget } from '../components/IdxWidget';
 import { AlertSignup } from '../components/AlertSignup';
 import { AboutContact } from '../components/AboutContact';
 
@@ -27,6 +28,7 @@ export default function HomePage() {
         <TownFinder geo={geo} />
         <WhatsHere />
         <Listings />
+        <IdxWidget />
         <AlertSignup source="website-home-alerts" />
         <CompareStates />
         <AboutContact />
