@@ -1,9 +1,10 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { listings as provider, type Listing, type ListingQuery, type ListingCat, type SortKey } from '../lib/listings';
 import { FEATURED_IDS } from '../lib/listings/content';
 import { asset } from '../lib/asset';
-import { PRICE_BANDS, factsLine } from '../lib/listings/search';
+import { PRICE_BANDS, factsLine, outOfState, parseText } from '../lib/listings/search';
 import { onListingSearch, askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
 import { idxSearchHref } from '../lib/idx';
@@ -15,6 +16,7 @@ type Cat = 'all' | ListingCat;
 const TABS: [Cat, string][] = [['all', 'All'], ['lake', 'Lakefront'], ['land', 'Land'], ['cabin', 'Cabins'], ['home', 'Homes']];
 const SORTS: [SortKey, string][] = [['featured', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['acres-desc', 'Most acreage']];
 const PAGE = 6;
+const FIT_TOPIC = 'Send me new listings that fit';
 
 const isEmpty = (q: ListingQuery) =>
   !q.text && (!q.cat || q.cat === 'all') && q.minPrice == null && q.maxPrice == null && !q.minAcres && !q.minBeds && !q.feature && !q.town;
@@ -54,6 +56,7 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
   const [open, setOpen] = useState<Listing | null>(null);
   const [err, setErr] = useState(false);
   const seq = useRef(0);
+  const pushed = useRef(false); // true while the open listing has its own history step
 
   const searching = !!browse || !isEmpty(q);
 
@@ -81,8 +84,13 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
   }, []);
   useEffect(() => {
     openFromHash();
-    window.addEventListener('hashchange', openFromHash);
-    return () => window.removeEventListener('hashchange', openFromHash);
+    // Closing a listing with Back also changes the hash; keep the search as it was.
+    const onHash = (e: HashChangeEvent) => { if (!/#listing-/.test(e.oldURL) || /#listing-/.test(e.newURL)) openFromHash(); };
+    window.addEventListener('hashchange', onHash);
+    // Back closes an open listing and keeps the search.
+    const onPop = () => { if (!window.location.hash.startsWith('#listing-')) { pushed.current = false; setOpen(null); } };
+    window.addEventListener('popstate', onPop);
+    return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('popstate', onPop); };
   }, [openFromHash]);
 
   const list = useMemo(() => {
@@ -102,12 +110,25 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
 
   const openListing = (l: Listing) => {
     setOpen(l);
-    history.replaceState(null, '', `#listing-${l.id}`);
+    history.pushState(null, '', `#listing-${l.id}`);
+    pushed.current = true;
   };
   const close = () => {
     setOpen(null);
-    history.replaceState(null, '', '#listings');
+    if (pushed.current) { pushed.current = false; history.back(); }
+    else if (window.location.hash.startsWith('#listing-')) history.replaceState(null, '', '#listings');
   };
+  /** A listing's buttons: close it without stepping back, so the page can scroll to the form. */
+  const askAbout = (message: string, topic?: string) => {
+    pushed.current = false;
+    history.replaceState(null, '', '#listings');
+    setOpen(null);
+    askMatt(message, topic);
+  };
+
+  const away = outOfState(q.text);
+  const rentals = q.cat === 'cabin' || q.feature === 'str-ok' || !!parseText(q.text ?? '').rental;
+  const filtered = JSON.stringify(q) !== JSON.stringify(base);
 
   return (
     <section className="listings" id="listings" aria-labelledby="listings-h">
@@ -155,19 +176,41 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
         {searching && results && (
           <span className="lstatus__count">
             {list.length} {list.length === 1 ? 'match' : 'matches'}{describe(q) ? ` for ${describe(q)}` : ''}
-            <button type="button" onClick={clear}>Clear</button>
+            {filtered && <button type="button" onClick={clear}>Clear</button>}
           </span>
         )}
       </div>
 
       {err && <p className="lempty">Listings couldn&rsquo;t load right now. Please try again, or ask Matt directly.</p>}
+      {!err && results && rentals && list.length > 0 && (
+        <p className="lnote">Planning to rent it out? <Link href="/second-homes/">See the rules and taxes by county →</Link></p>
+      )}
       {!err && results && list.length === 0 && (
         <div className="lempty">
-          <p>Nothing matches that yet. New listings come up every week, and plenty sell before they&rsquo;re online.</p>
-          <div className="lempty__ctas">
-            <button type="button" onClick={clear}>Show all listings</button>
-            <button type="button" className="lempty__ask" onClick={() => askMatt(`I'm looking for: ${describe(q) || 'something specific'}. Can you let me know when something comes up?`)}>Ask Matt to watch for it</button>
-          </div>
+          {away ? (
+            <>
+              <p>{away.place} is in {away.state}. Matt is licensed in North Carolina, and he&rsquo;ll introduce you to a {away.state} agent he trusts.</p>
+              <div className="lempty__ctas">
+                <button type="button" onClick={clear}>Show homes on the NC side</button>
+                <button type="button" className="lempty__ask" onClick={() => askMatt(`I'm interested in ${away.place}, ${away.state}. Please connect me with a ${away.state} agent you trust.`, 'Just a question')}>Get a {away.state} agent referral</button>
+              </div>
+            </>
+          ) : all.length === 0 ? (
+            <>
+              <p>Tell Matt your budget and he&rsquo;ll text you what fits.</p>
+              <div className="lempty__ctas">
+                <button type="button" className="lempty__ask" onClick={() => askMatt('Please send me homes that fit. My budget and what matters most: ', FIT_TOPIC)}>Tell Matt what you want</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p>Nothing matches that today. Tell Matt what you&rsquo;re after and he&rsquo;ll watch for it.</p>
+              <div className="lempty__ctas">
+                <button type="button" onClick={clear}>Show all listings</button>
+                <button type="button" className="lempty__ask" onClick={() => askMatt(`I'm looking for: ${describe(q) || 'something specific'}. Can you let me know when something comes up?`, FIT_TOPIC)}>Ask Matt to watch for it</button>
+              </div>
+            </>
+          )}
         </div>
       )}
 
@@ -203,7 +246,11 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
       )}
 
       <div className="listings__foot">
-        <span>Get new listings by email as soon as they hit the market.</span>
+        {browse ? (
+          <button type="button" className="listings__alert" onClick={() => askMatt(`Please email me new listings${describe(q) ? ` like these: ${describe(q)}` : ' as they come up'}.`, FIT_TOPIC)}>Email me new listings like these →</button>
+        ) : (
+          <a className="listings__alert" href="#alerts">Get new listings by email →</a>
+        )}
         {idxSearchHref(q) ? (
           <a href={idxSearchHref(q)!} rel="noopener">{searching ? 'See every match on the MLS →' : 'Search all homes for sale →'}</a>
         ) : (
@@ -213,7 +260,7 @@ export function Listings({ initial, browse, eyebrow, heading = 'Homes and land f
         )}
       </div>
 
-      {open && <ListingDetail listing={open} onClose={close} />}
+      {open && <ListingDetail listing={open} onClose={close} onAsk={askAbout} />}
     </section>
   );
 }

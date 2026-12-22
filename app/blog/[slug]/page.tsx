@@ -59,7 +59,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </span>
         </footer>
       </article>
-      <CtaBand title="Questions about buying or selling here?" text="Matt answers the same day." primary={['Send Matt a message', '/contact/']} secondary={['Buy mountain homes & land', '/buy/']} />
+      <CtaBand title="Questions about buying or selling here?" text="Call, text or send a message." primary={['Send Matt a message', '/contact/']} secondary={['Buy mountain homes & land', '/buy/']} />
     </main>
   );
 }

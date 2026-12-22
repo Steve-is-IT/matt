@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Listing } from '../lib/listings';
 import { factsLine, fmtPrice } from '../lib/listings/search';
-import { askMatt } from '../lib/listings/bus';
 import { SITE, PH } from '../lib/site';
 import { Ph, PhotoSlot } from './Ph';
 import { asset } from '../lib/asset';
@@ -10,10 +9,10 @@ import { Price, Badge } from './Price';
 
 const FEATURE_LABEL: Record<string, string> = {
   lakefront: 'Lakefront', 'lake-access': 'Lake access', views: 'Mountain views', creek: 'Creek', river: 'River frontage',
-  barn: 'Barn', fiber: 'Fiber internet', 'paved-road': 'Paved road', 'str-ok': 'Short-term rental friendly', dock: 'Dock',
+  barn: 'Barn', fiber: 'Fiber internet', 'paved-road': 'Paved road', 'str-ok': 'Ask about short-term rental', dock: 'Dock',
 };
 
-export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClose: () => void }) {
+export function ListingDetail({ listing: l, onClose, onAsk }: { listing: Listing; onClose: () => void; onAsk: (message: string, topic?: string) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [n, setN] = useState(0);
   const count = l.photos.length;
@@ -24,10 +23,10 @@ export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClo
     return () => { document.body.style.overflow = ''; };
   }, []);
 
-  const ask = () => {
-    onClose();
-    askMatt(`I'd like to know more about "${l.title}" in ${l.town} (${fmtPrice(l.price)}).`);
-  };
+  const what = `"${l.title}" in ${l.town} (${fmtPrice(l.price)})`;
+  const ask = () => onAsk(`I'd like to know more about ${what}.`, 'Just a question');
+  const visit = () => onAsk(`I'd like to see ${what}. Good days for me are: `, 'Schedule a showing');
+  const tel = SITE.agentPhone?.replace(/[^\d+]/g, '');
 
   return (
     <dialog
@@ -73,8 +72,9 @@ export function ListingDetail({ listing: l, onClose }: { listing: Listing; onClo
           </ul>
           <span className="listing__meta">{l.meta.join(' · ')}</span>
           <div className="ldetail__ctas">
-            <button type="button" className="btn btn--orange" onClick={ask}>Ask Matt about this property</button>
-            <button type="button" className="btn btn--line" onClick={ask}>Schedule a showing</button>
+            {tel && <a className="btn btn--orange ldetail__text" href={`sms:${tel}?&body=${encodeURIComponent(`Hi Matt, I'd like to know more about ${what}.`)}`}>Text Matt about this one</a>}
+            <button type="button" className={`btn btn--orange ${tel ? 'ldetail__ask' : ''}`} onClick={ask}>Ask Matt about this property</button>
+            <button type="button" className="btn btn--line" onClick={visit}>Schedule a showing</button>
           </div>
           <span className="listing__courtesy">
             LISTING COURTESY OF <Ph value={l.listingFirm ?? SITE.listingFirm} label={PH.listingFirm} />

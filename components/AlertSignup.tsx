@@ -18,7 +18,7 @@ export function AlertSignup({ source, title = 'New listings, before the weekend 
     setStatus(r);
   };
   return (
-    <section className="alerts" aria-labelledby={`${source}-h`}>
+    <section className="alerts" id="alerts" aria-labelledby={`${source}-h`}>
       <div className="alerts__copy">
         <span className="alerts__ping" aria-hidden="true" />
         <div>

@@ -44,7 +44,7 @@ export default function BuyPage() {
           numbered
           items={[
             { title: 'Talk it through, get pre-approved', text: 'Full-time or weekend, lake or land, how far from town. A lender letter early matters here: land and rural homes can need a different loan.' },
-            { title: 'Tour with a plan', text: 'We look at the road, slope, water and neighbors, not just the house. Out of state? I walk it with you on a video call.' },
+            { title: 'Tour with a plan', text: 'We look at the road, the slope, the water and what’s next door, like a barn or a logging road, not just the house. Out of state? I walk it with you on a video call.' },
             { title: 'Offer and due diligence', text: 'You pay the seller a negotiated due diligence fee for time to inspect before you are committed. I help you set the number and the days.' },
             { title: 'Inspect everything', text: 'Home inspection, well flow and water test, septic, survey and a termite report. For land: perc test and legal road access.' },
             { title: 'Close with your attorney', text: 'Your attorney handles title, the deed and the funds. Many buyers sign remotely.' },
@@ -77,7 +77,7 @@ export default function BuyPage() {
             { q: 'How much are closing costs for a buyer?', a: 'Budget around 2 to 4 percent of the price for lender fees, the closing attorney, title insurance, recording, and prepaid taxes and insurance. Your lender’s Loan Estimate gives the exact number.' },
             { q: 'Are there first-time buyer programs in Western NC?', a: 'Yes. Ask a lender about NC Housing Finance Agency down payment help. Much of rural Western NC also qualifies for USDA loans with little or no down payment, and VA and FHA loans are common.' },
             { q: 'Can I buy without coming to the mountains?', a: 'Yes. Many buyers tour by video, have inspections done while away and sign closing documents remotely. Most still like to see the property once before closing.' },
-            { q: 'Can I rent out a cabin?', a: 'It depends on the county, any HOA or restrictive covenants, and the property itself. Matt checks the rules for the specific address before you make an offer. The second homes guide lists the county rules.' },
+            { q: 'Can I rent out a cabin?', a: <>It depends on the county, any HOA or restrictive covenants, and the property itself. Matt checks the rules for the specific address before you make an offer. <Link href="/second-homes/">See the rules and taxes by county</Link>.</> },
             { q: 'Can you help me buy in North Georgia or East Tennessee?', a: 'Matt is licensed in North Carolina. For Blairsville, Blue Ridge, Hiawassee or Copperhill he connects you with a trusted local agent and stays in touch through the search.' },
             { q: 'Does it cost anything to work with Matt?', a: 'How Matt is paid is spelled out in a written buyer agreement you sign before touring. Compensation is negotiable, and it is often paid by the seller as part of the deal.' },
           ]}
@@ -86,10 +86,11 @@ export default function BuyPage() {
 
       <Closer
         title="Tell me what you're looking for."
-        text="Town, budget, lake or land, and when. I'll send listings that fit, including ones that haven't hit the big sites yet."
+        text="Town, budget, lake or land, and when. I'll send what fits, with a straight answer on the road, the water and the slope."
         source="website-buy"
+        listen
         placeholder="Town, budget, lake or land, timing"
-        topics={['Send me new listings that fit', 'Schedule a showing', 'Send the mountain buyer’s guide', 'Just a question']}
+        topics={['Send me new listings that fit', 'Schedule a showing', 'Just a question']}
         links={[['Things to do around Murphy, NC', '/things-to-do/'], ['Compare NC, GA & TN property taxes', '/compare/'], ['Second homes & short-term rental rules', '/second-homes/']]}
       />
     </main>

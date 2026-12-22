@@ -87,7 +87,7 @@ export function MortgageCalc() {
 /** Seller net sheet: what's left after the payoff and costs of sale. */
 export function NetProceedsCalc() {
   const [price, setPrice] = useState('450,000');
-  const [payoff, setPayoff] = useState('180,000');
+  const [payoff, setPayoff] = useState('0');
   const [comm, setComm] = useState('5');
   const [attorney, setAttorney] = useState('750');
   const [repairs, setRepairs] = useState('2,500');

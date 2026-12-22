@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta, breadcrumbLd, JsonLd, abs } from '../../lib/seo';
 import { PageNav } from '../../components/PageNav';
 import { buildPlaceMap } from '../../lib/geo';
-import { PLACES, CAT, SEASONS, placeColor } from '../../lib/places';
+import { PLACES, CAT, SEASONS } from '../../lib/places';
 import { ThingsExplorer } from '../../components/ThingsExplorer';
 import { Section, Closer } from '../../components/Blocks';
 
@@ -46,7 +46,7 @@ export default function ThingsToDoPage() {
               <li key={p.id}>
                 <span className="rows__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <span className="picks__cat" style={{ color: placeColor(p) }}>{CAT[p.cats[0]].label} · {p.town ? `${p.town}, ${p.state}` : p.state}</span>
+                  <span className="picks__cat">{CAT[p.cats[0]].label} · {p.town ? `${p.town}, ${p.state}` : p.state}</span>
                   <h3>{p.name}</h3>
                   <p>{p.blurb}</p>
                   <span className="picks__links">
