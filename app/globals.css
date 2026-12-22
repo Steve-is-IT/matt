@@ -772,7 +772,7 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .qcard__photo { min-height: 200px; }
   .tmatch { padding: 20px 18px; }
 }
-.mini-listing__img img, .split__photo img, .qcard__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mini-listing__img img, .split__photo img, .about__photo img, .qcard__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ldetail__nav { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: rgba(26, 35, 22, 0.85); color: var(--cream); border-radius: 999px; padding: 4px; font: 500 11px var(--monof); }
 .ldetail__nav button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--cream); color: var(--ink); font-size: 20px; line-height: 1; }
 
@@ -1198,3 +1198,11 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
 .sliders__note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
 @media (max-width: 640px) { .taxrow__off { display: none; } }
 @media (max-width: 1180px) and (min-width: 641px) { .taxrow { grid-template-columns: 1.1fr 1fr 1fr 1.2fr; } .taxrow small { white-space: normal; font-size: 11.5px; } }
+
+/* Matt's portrait: keep his head in frame when the slot is wide */
+.split__photo img, .about__photo img { object-position: 50% 40%; }
+@media (min-width: 641px) and (max-width: 1080px) {
+  .about:not(.split) .about__photo { grid-row: auto; align-self: stretch; aspect-ratio: auto; min-height: 460px; }
+  .about:not(.split) > :last-child { grid-column: 1 / -1; }
+  .split.about .split__photo { width: min(440px, 100%); min-height: 0; aspect-ratio: 4 / 5; }
+}
