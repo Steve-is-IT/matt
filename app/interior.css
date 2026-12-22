@@ -18,6 +18,7 @@
 .ix h2 { font-weight: 800; font-size: 42px; line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
 .ix__intro { margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); text-wrap: pretty; }
 .ix__body { min-width: 0; }
+.ix__action { align-self: flex-start; flex: none; margin-top: 6px; }
 .ix--wide { grid-template-columns: minmax(0, 1fr); gap: 44px; }
 .ix--wide .ix__head { position: static; max-width: 720px; }
 .ix--dark { background: var(--ink); color: var(--cream); }
@@ -110,14 +111,14 @@
 .arealist li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--hair); }
 .arealist a { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
 .arealist a:hover { color: var(--green); }
-.arealist span { font: 500 11px var(--monof); letter-spacing: 0.06em; color: var(--label); text-transform: uppercase; white-space: nowrap; }
+.arealist span { font: 500 12px var(--monof); letter-spacing: 0.06em; color: var(--label); text-transform: uppercase; white-space: nowrap; }
 @media (max-width: 1080px) { .split.about { grid-template-columns: minmax(0, 1fr); padding: 80px var(--padx); gap: 40px; } .split.about .split__photo { min-height: 380px; } }
 @media (max-width: 640px) { .split.about { padding: 48px 20px 64px; } .split.about .split__photo { min-height: 300px; } .split.about .split__copy h2 { font-size: 32px; } .split.about .split__copy p { font-size: 16.5px; } .arealist { grid-template-columns: minmax(0, 1fr); } .split.about + .ix::before { left: 20px; right: 20px; } }
 
 /* Ruled definition list (contact details) */
 .ruled { margin: 0; border-bottom: 1px solid var(--hair); }
 .ruled div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding: 22px 0; border-top: 1px solid var(--hair); align-items: baseline; }
-.ruled dt { font: 500 11px var(--monof); letter-spacing: 0.08em; color: var(--label); text-transform: uppercase; }
+.ruled dt { font: 500 12px var(--monof); letter-spacing: 0.08em; color: var(--label); text-transform: uppercase; }
 .ruled dd { margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1.4; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
 .ruled dd > a:first-child { color: var(--ink); text-decoration: none; }
 .ruled dd > a:first-child:hover { color: var(--green); }
@@ -125,7 +126,7 @@
 @media (max-width: 640px) { .ruled div { grid-template-columns: minmax(0, 1fr); padding: 18px 0; } .ruled dd { font-size: 18px; } }
 
 /* Things to do: picks */
-.picks__cat { display: block; margin-bottom: 6px; font: 500 10.5px var(--monof); letter-spacing: 0.08em; text-transform: uppercase; }
+.picks__cat { display: block; margin-bottom: 6px; color: var(--label); font: 500 12px var(--monof); letter-spacing: 0.08em; text-transform: uppercase; }
 .picks__links { display: flex; gap: 18px; margin-top: 10px; font-size: 14.5px; font-weight: 700; }
 .picks__links a { color: var(--green); }
 
@@ -137,7 +138,7 @@
 .strt__rows { border-bottom: 1px solid var(--hair); }
 .strt__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr); gap: 12px 32px; padding: 24px 0; border-top: 1px solid var(--hair); align-items: start; }
 .strt__row h4 { margin: 0; font-weight: 800; font-size: 19px; letter-spacing: -0.015em; }
-.strt__row span { display: block; margin-bottom: 6px; font: 500 10.5px var(--monof); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
+.strt__row span { display: block; margin-bottom: 6px; font: 500 12px var(--monof); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
 .strt__row p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--body); }
 .strt__row a { font-size: 14.5px; font-weight: 700; color: var(--green); justify-self: end; text-align: right; }
 @media (max-width: 1080px) { .strt__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .strt__row h4 { grid-column: 1 / -1; } .strt__row a { grid-column: 1 / -1; justify-self: start; text-align: left; } }
@@ -289,3 +290,5 @@
 .wrow__title { font-size: 19px; letter-spacing: -0.02em; }
 .wrow__desc { font-size: 14px; line-height: 1.4; color: var(--sand); }
 .wrow:hover .wrow__title { color: var(--glow); }
+
+.ruled .ruled__text { font-size: 16px; font-weight: 500; line-height: 1.55; letter-spacing: 0; color: var(--body); }

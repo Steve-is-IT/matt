@@ -12,8 +12,8 @@ import { RIDGES } from '../lib/scene';
  * - Closer: the one call to action at the bottom of a page, with the contact form.
  */
 
-export function Section({ id, eyebrow, title, intro, wide, dark, h1, children }: {
-  h1?: boolean; id?: string; eyebrow?: string; title: string; intro?: React.ReactNode; wide?: boolean; dark?: boolean; children?: React.ReactNode;
+export function Section({ id, eyebrow, title, intro, action, wide, dark, h1, children }: {
+  h1?: boolean; id?: string; eyebrow?: string; title: string; intro?: React.ReactNode; action?: [string, string]; wide?: boolean; dark?: boolean; children?: React.ReactNode;
 }) {
   const hid = id ? `${id}-h` : undefined;
   return (
@@ -22,6 +22,7 @@ export function Section({ id, eyebrow, title, intro, wide, dark, h1, children }:
         {eyebrow && <span className="ix__eyebrow">{eyebrow}</span>}
         {h1 ? <h1 id={hid}>{title}</h1> : <h2 id={hid}>{title}</h2>}
         {intro && <p className="ix__intro">{intro}</p>}
+        {action && <a className="btn btn--orange ix__action" href={action[1]}>{action[0]}</a>}
       </div>
       <div className="ix__body">{children}</div>
     </section>
@@ -93,7 +94,7 @@ export function Closer({ title, text, source, mode = 'message', placeholder, top
           </nav>
         )}
       </div>
-      <ContactForm listen={listen} source={source} mode={mode} placeholder={placeholder} topics={topics} heading={mode === 'value' ? 'Request a home value' : 'Send Matt a message'} className="contact contact--card closer__form" />
+      <ContactForm listen={listen} source={source} mode={mode} placeholder={placeholder} topics={topics} heading={mode === 'value' ? 'Request a value' : 'Send Matt a message'} className="contact contact--card closer__form" />
     </section>
   );
 }

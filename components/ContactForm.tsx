@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { onAskMatt } from '../lib/listings/bus';
+import { onAskMatt, takeAsk, type Ask } from '../lib/listings/bus';
 import { SITE } from '../lib/site';
 import { sendForm } from '../lib/send';
 import { Consent } from './Consent';
@@ -18,20 +18,24 @@ type Props = {
 
 /** Lead form. Sends through lib/send.ts; until a form key or webhook is set it says plainly that nothing was sent. */
 export function ContactForm({ heading = 'Send Matt a message', placeholder = 'What are you looking for?', source, mode = 'message', listen, initialMessage, className = 'contact', topics }: Props) {
+  const formRef = useRef<HTMLFormElement>(null);
   const msgRef = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'preview' | 'error'>('idle');
   useEffect(() => {
-    const m = new URLSearchParams(window.location.search).get('msg');
-    if (listen && m && msgRef.current && !msgRef.current.value) msgRef.current.value = m.slice(0, 500);
-  }, [listen]);
-  useEffect(() => {
     if (!listen) return;
-    return onAskMatt((m) => {
-      if (msgRef.current) {
-        msgRef.current.value = m;
-        setTimeout(() => document.getElementById('c-name')?.focus({ preventScroll: true }), 500);
-      }
-    });
+    const fill = (a: Ask) => {
+      const f = formRef.current;
+      if (!f) return;
+      if (a.message && msgRef.current) msgRef.current.value = a.message;
+      const topic = f.elements.namedItem('topic');
+      if (a.topic && topic instanceof HTMLSelectElement && [...topic.options].some((o) => o.value === a.topic)) topic.value = a.topic;
+      const address = f.elements.namedItem('address');
+      if (a.address && address instanceof HTMLInputElement) address.value = a.address;
+      setTimeout(() => document.getElementById('c-name')?.focus({ preventScroll: true }), 500);
+    };
+    const left = takeAsk();
+    if (left) fill(left);
+    return onAskMatt(fill);
   }, [listen]);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -44,7 +48,7 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
   };
 
   return (
-    <form className={className} id="contact" onSubmit={submit}>
+    <form ref={formRef} className={className} id="contact" onSubmit={submit}>
       <h3>{heading}</h3>
       <label className="sr-only" htmlFor="c-name">Name</label>
       <input id="c-name" name="name" type="text" placeholder="Name" autoComplete="name" required />
@@ -53,7 +57,7 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
       {mode === 'value' && (
         <>
           <label className="sr-only" htmlFor="c-address">Property address</label>
-          <input id="c-address" name="address" type="text" placeholder="Property address" autoComplete="street-address" required />
+          <input id="c-address" name="address" type="text" placeholder="Address, parcel number or nearest road" autoComplete="street-address" required />
         </>
       )}
       {topics && topics.length > 0 && (
@@ -67,8 +71,8 @@ export function ContactForm({ heading = 'Send Matt a message', placeholder = 'Wh
       <input type="hidden" name="agent" value="Matt Nicholson" />
       <input type="hidden" name="source" value={source} />
       <Consent id={source} />
-      <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : mode === 'value' ? 'Request my home value' : 'Send'}</button>
-      {status === 'sent' && <p className="contact__status" role="status">Thanks. Matt will be in touch today.</p>}
+      <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : mode === 'value' ? 'Request my value' : 'Send'}</button>
+      {status === 'sent' && <p className="contact__status" role="status">Got it. Matt will read this himself and get back to you soon.</p>}
       {status === 'preview' && <p className="contact__status" role="status">Preview only: forms aren&rsquo;t switched on yet, so nothing was sent. Call or text Matt at {SITE.agentPhone}.</p>}
       {status === 'error' && <p className="contact__status" role="status">That didn&rsquo;t go through. Please call or text Matt instead.</p>}
     </form>

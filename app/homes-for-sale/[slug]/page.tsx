@@ -30,6 +30,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const place = a.kind === 'town' ? `${a.name}, NC` : `${a.name} (near ${a.town.name}, NC)`;
 
   const faq = [
+    (a.name === 'Murphy' || a.name === 'Hayesville') && { q: 'Murphy or Hayesville: which one fits?', a: 'Choose Hayesville for Lake Chatuge, a smaller town and the lower county tax rate. Choose Murphy for Hiwassee Lake, the hospital, and being in the middle of the three states. They are about 25 minutes apart.' },
     rate != null && { q: `What is the property tax rate in ${a.county} County, NC?`, a: `About ${pct(rate)} of market value a year outside town limits, so roughly $${Math.round((rate * 400000) / 10) * 10} on a $400,000 home. Towns and fire districts add to that. The compare page has a calculator.` },
     { q: `How far is ${a.town.name} from Atlanta?`, a: `About ${a.town.atl} by car in normal traffic. Chattanooga, Asheville and Knoxville are each two to three hours.` },
     str && { q: `Can I rent out a home in ${a.county} County short-term?`, a: `${str.rules} Taxes on nightly stays: ${str.tax}. Matt checks the HOA and deed restrictions for the specific address before you offer.` },
@@ -62,12 +63,14 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
 
       <Listings browse titleAs="h1" initial={a.query} eyebrow={`${a.name.toUpperCase()} LISTINGS`} heading={a.kind === 'lake' ? `${a.name} homes and lots` : `Homes and land in ${a.name}`} />
 
-      <Section id="facts" eyebrow="AT A GLANCE" title={`${a.kind === 'lake' ? a.name : a.name + ', NC'} in five numbers.`}>
+      <Section id="facts" eyebrow="GOOD TO KNOW" title={`${a.kind === 'lake' ? a.name : a.name + ', NC'} at a glance.`}>
         <dl className="ruled">
           <div><dt>County</dt><dd>{a.county} County, North Carolina</dd></div>
-          <div><dt>Elevation</dt><dd>About {a.town.elev} ft{a.kind === 'lake' ? ` (${a.town.name})` : ''}</dd></div>
+          {a.kind === 'town' && <div><dt>Elevation</dt><dd>About {a.town.elev} ft</dd></div>}
+          {a.kind === 'lake' && a.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="ruled__text">{v}</dd></div>)}
           {rate != null && <div><dt>Property tax</dt><dd>About {pct(rate)} of value a year <Link className="ruled__link" href="/compare/">Compare NC, GA &amp; TN taxes</Link></dd></div>}
           <div><dt>Drive to Atlanta</dt><dd>About {a.town.atl}</dd></div>
+          {a.kind === 'town' && a.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="ruled__text">{v}</dd></div>)}
           {str && <div><dt>Short-term rentals</dt><dd>County registration and occupancy tax <Link className="ruled__link" href="/second-homes/">{a.county} County rental rules</Link></dd></div>}
         </dl>
       </Section>
@@ -93,8 +96,9 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
 
       <Closer
         title={`Looking in ${a.name}?`}
-        text={`Tell Matt your budget and what matters: water, acreage, a short drive to town. He'll send ${a.name} listings that fit, including ones that haven't hit the big sites yet.`}
+        text={`Tell Matt your budget and what matters: water, acreage, a short drive to town. He'll send ${a.name} listings that fit, with a straight answer on the road, the water and the slope.`}
         source={`website-area-${a.slug}`}
+        listen
         placeholder="Budget, acreage, lake or land, timing"
         topics={['Send me new listings that fit', 'Schedule a showing', 'Just a question']}
         links={others.map((o) => [o.kind === 'lake' ? `${o.name} homes for sale` : `${o.name}, NC homes for sale`, areaHref(o)] as [string, string])}

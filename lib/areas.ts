@@ -20,6 +20,20 @@ export type Area = {
   query: ListingQuery;
   lat: number;
   lon: number;
+  /** Extra rows for "at a glance". Checked December 2026. */
+  facts: [string, string][];
+};
+
+const HOSPITAL: Record<string, string> = {
+  Hayesville: 'Chatuge Regional in Hiawassee, GA, and Erlanger Western Carolina in Murphy, both with 24-hour emergency care',
+  Robbinsville: 'Erlanger Western Carolina in Murphy, about 45 min, with 24-hour emergency care',
+};
+const HOSPITAL_DEFAULT = 'Erlanger Western Carolina in Murphy, with 24-hour emergency care';
+const TVA_DOCKS = 'TVA approval is needed for docks and shoreline work, and not every lot can have a dock. Permits don’t transfer on their own when a home sells.';
+const LAKE_FACTS: Record<string, [string, string][]> = {
+  'hiwassee-lake-nc': [['Water level', 'Varies about 43 ft between summer and winter in a normal year, so see the dock at both'], ['Docks', TVA_DOCKS]],
+  'lake-chatuge-nc': [['Water level', 'About 1,926 ft in summer and 1,918 ft in winter. TVA is studying dam repairs that could mean lower off-season levels for a time; ask Matt for the latest'], ['Docks', TVA_DOCKS]],
+  'lake-santeetlah-nc': [['Water level', 'Kept high in summer and drawn down from fall into early spring'], ['Docks', 'Not a TVA lake: Brookfield Smoky Mountain Hydropower runs it and has its own pier and shoreline permits']],
 };
 
 const T = (name: string) => TOWNS.find((t) => t.name === name)!;
@@ -39,6 +53,7 @@ const town = (name: string, county: Area['county'], lede: string): Area => {
     query: { town: name },
     lat: t.lat,
     lon: t.lon,
+    facts: [['Hospital', HOSPITAL[name] ?? HOSPITAL_DEFAULT]],
   };
 };
 
@@ -55,6 +70,7 @@ const lake = (slug: string, name: string, near: string, county: Area['county'], 
   query: { text },
   lat,
   lon,
+  facts: LAKE_FACTS[slug],
 });
 
 export const AREAS_PAGES: Area[] = [

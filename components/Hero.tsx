@@ -1,10 +1,11 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { Brand, Nav } from './Nav';
 import { Landmarks } from './Landmarks';
 import { COPY } from '../lib/copy';
 import type { Fill } from '../lib/scene';
-import { runListingSearch, askMatt } from '../lib/listings/bus';
+import { runListingSearch, openForm } from '../lib/listings/bus';
 import { PRICE_BANDS } from '../lib/listings/search';
 
 const MODES = [
@@ -30,7 +31,7 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
     e.preventDefault();
     const text = q.trim();
     if (mode === 'value') {
-      askMatt(`I'd like a home value estimate${text ? ` for ${text}` : ''}.`);
+      openForm('/sell/', { address: text || undefined });
       return;
     }
     const band = PRICE_BANDS.find((b) => b.label === price)!;
@@ -97,6 +98,7 @@ export function Hero({ ridges }: { ridges: Fill[] }) {
             </button>
           </div>
         </form>
+        <Link className="hero__sell" href="/sell/#contact">Selling? See what your place is worth <span aria-hidden="true">→</span></Link>
         <div className="hero__aside">
           <Landmarks />
         </div>

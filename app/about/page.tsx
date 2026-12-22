@@ -38,9 +38,9 @@ export default function AboutPage() {
         <Rows
           cols={1}
           items={[
-            { title: 'Same-day answers', text: 'Calls and texts get a reply the same day, weekends included.' },
+            { title: 'You get Matt', text: 'Calls and texts come to my own phone. I answer as fast as I can, usually the same day.' },
             { title: 'Straight talk', text: 'A problem road, a weak well or a steep driveway: you hear it from me first.' },
-            { title: 'Local homework', text: 'Plats, septic permits and road agreements checked before you commit.' },
+            { title: 'Local homework', text: 'I’ll help you track down the plat, septic permit and road agreement while you can still walk away.' },
             { title: 'A team behind me', text: 'The Poltrock Team and RE/MAX Mountain Properties back every deal.' },
           ]}
         />
@@ -63,7 +63,7 @@ export default function AboutPage() {
 
       <Closer
         title="Let's talk about what you're looking for."
-        text="Buying, selling, or just figuring out which side of the state line fits. Same-day replies."
+        text="Buying, selling, or just figuring out which side of the state line fits."
         source="website-about"
         links={[['Homes for sale around Murphy, NC', '/buy/'], ['Sell your mountain home', '/sell/'], ['Things to do around Murphy', '/things-to-do/']]}
       />

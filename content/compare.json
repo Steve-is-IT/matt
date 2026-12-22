@@ -8,7 +8,7 @@
       "k": "NC",
       "name": "North Carolina",
       "incomeTax": 0.0399,
-      "incomeNote": "3.99% flat for 2026, set by law to drop to 3.49% in 2027 and keep stepping down. Social Security isn't taxed.",
+      "incomeNote": "3.99% flat for 2026, set by law to drop to 3.49% in 2027 and keep stepping down. Social Security isn't taxed, but most IRA, 401(k) and private pension income is. Some government and military pensions are exempt.",
       "propertyNote": "County rate on assessed value; most homes also pay a fire district tax. Values are reset at each county revaluation.",
       "salesNote": "7% in Cherokee, Clay and Graham (4.75% state + 2.25% county). Groceries: 2% local only.",
       "carNote": "3% highway use tax when you title a vehicle, plus a yearly county tax on its value.",
@@ -24,7 +24,7 @@
       "k": "GA",
       "name": "Georgia",
       "incomeTax": 0.0499,
-      "incomeNote": "4.99% flat for 2026, scheduled to step down each year to 3.99%. Social Security isn't taxed, and most retirement income over 62 is largely excluded.",
+      "incomeNote": "4.99% flat for 2026, scheduled to step down each year to 3.99%. Social Security isn't taxed, and from age 62 a large share of other retirement income can be excluded, more from 65.",
       "propertyNote": "Homes are taxed on 40% of fair market value; the rate shown is that converted to a share of market value, before homestead exemptions.",
       "salesNote": "About 7% in the mountain counties (4% state + local). No state tax on groceries; local tax still applies.",
       "carNote": "One-time 7% title ad valorem tax (TAVT) when you title a vehicle, then no yearly tax on its value.",
@@ -41,7 +41,7 @@
       "k": "TN",
       "name": "Tennessee",
       "incomeTax": 0,
-      "incomeNote": "No state income tax on wages, and no tax on investment income since 2021.",
+      "incomeNote": "No state income tax on wages or retirement income, and no tax on investment income since 2021.",
       "propertyNote": "Homes are taxed on 25% of appraised value; the rate shown is that converted to a share of market value.",
       "salesNote": "Among the highest in the US: 9.75% in Polk County (7% state + 2.75% local). Groceries: 4% state plus local.",
       "carNote": "Sales tax when you buy a vehicle; no yearly tax on its value. Some counties add a wheel tax at registration.",
@@ -56,8 +56,8 @@
   "hubs": ["Atlanta", "Chattanooga", "Asheville", "Knoxville"],
   "drives": [
     { "from": "Murphy, NC", "k": "NC", "times": ["2 hr", "1 hr 45", "2 hr", "2 hr 15"] },
-    { "from": "Blue Ridge, GA", "k": "GA", "times": ["1 hr 30", "1 hr 30", "2 hr 45", "2 hr 30"] },
-    { "from": "Copperhill, TN", "k": "TN", "times": ["2 hr", "1 hr 15", "2 hr 30", "2 hr 15"] }
+    { "from": "Blue Ridge, GA", "k": "GA", "times": ["1 hr 40", "1 hr 30", "2 hr 45", "2 hr 30"] },
+    { "from": "Copperhill, TN", "k": "TN", "times": ["1 hr 55", "1 hr 15", "2 hr 30", "2 hr 15"] }
   ],
   "sources": [
     { "label": "NC Dept. of Revenue: 2025–2026 county tax rates and revaluation years", "url": "https://www.ncdor.gov/taxes-forms/property-tax/property-tax-rates/county-property-tax-rates-and-reappraisal-schedules/fiscal-year-2025-2026" },

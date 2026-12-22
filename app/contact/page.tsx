@@ -8,7 +8,7 @@ import { Section, Faq, Closer } from '../../components/Blocks';
 export const metadata: Metadata = pageMeta({
   title: 'Contact Matt Nicholson | Murphy, NC Real Estate Agent',
   absoluteTitle: true,
-  description: 'Call, text or message Matt Nicholson, RE/MAX Mountain Properties in Murphy, NC, about buying or selling a mountain home, cabin, lake house or land. Same-day replies.',
+  description: 'Call, text or message Matt Nicholson, RE/MAX Mountain Properties in Murphy, NC, about buying or selling a mountain home, cabin, lake house or land.',
   path: '/contact/',
 });
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
       <Section id="faq" eyebrow="GOOD TO KNOW" title="Before you reach out">
         <Faq
           items={[
-            { q: 'How fast will Matt reply?', a: 'The same day, by call, text or email, whichever you prefer. Weekends included.' },
+            { q: 'How fast will Matt reply?', a: 'As fast as he can, usually the same day, by call, text or email, whichever you prefer.' },
             { q: 'I live out of state. Can you still help?', a: 'Yes. Video tours, digital signatures and remote closings make it straightforward.' },
             { q: 'Can we meet at the office?', a: 'Sure. Call or text ahead so Matt can make sure he is not out at a property.' },
             { q: 'Do you handle Georgia or Tennessee property?', a: 'Matt is licensed in North Carolina and connects you with a trusted agent across the line.' },
