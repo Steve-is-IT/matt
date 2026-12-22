@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { PhotoSlot } from './Ph';
+import { COPY } from '../lib/copy';
+import { asset } from '../lib/asset';
 import { ContactForm } from './ContactForm';
 
 export function AboutContact() {
   return (
     <section className="about" id="about" aria-labelledby="about-h">
-      <div className="about__photo"><PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" /></div>
+      <div className="about__photo">{COPY.about.photo ? <img src={asset(COPY.about.photo)} alt="Matt Nicholson, real estate broker in Murphy, NC" loading="lazy" /> : <PhotoSlot label="Matt outdoors: an overlook, a dock, a porch" />}</div>
       <div className="about__bio">
         <span className="eyebrow eyebrow--brown">ABOUT MATT</span>
         <h2 id="about-h">Based in Murphy. Out on the roads most days.</h2>
