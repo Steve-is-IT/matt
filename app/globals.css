@@ -1206,3 +1206,4 @@ mark.ph { background: rgba(227, 163, 92, 0.28); color: inherit; outline: 1px das
   .about:not(.split) > :last-child { grid-column: 1 / -1; }
   .split.about .split__photo { width: min(440px, 100%); min-height: 0; aspect-ratio: 4 / 5; }
 }
+@media (max-width: 640px) { .split.about .split__photo { min-height: 0; aspect-ratio: 4 / 5; } }
